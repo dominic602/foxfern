@@ -4,7 +4,6 @@
   const callbar = document.querySelector('.callbar');
   const onScroll = () => {
     const y = window.scrollY;
-    hdr && hdr.classList.toggle('solid', y > 40 || !document.querySelector('.hero,.phero'));
     callbar && callbar.classList.toggle('show', y > 500);
   };
   onScroll();
@@ -22,45 +21,6 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { document.querySelectorAll('.dd.open').forEach(d => d.classList.remove('open')); }
   });
-
-  // hero film: pick a source for the screen, respect reduced motion and save-data
-  const vid = document.querySelector('.hero video');
-  const tog = document.querySelector('.vid-toggle');
-  if (vid) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
-    const small = matchMedia('(max-width: 760px)').matches;
-    if (!reduce && !saveData) {
-      const srcs = small
-        ? [['assets/video/hero-mobile.mp4', 'video/mp4']]
-        : [['assets/video/hero.webm', 'video/webm'], ['assets/video/hero.mp4', 'video/mp4']];
-      for (const [src, type] of srcs) {
-        const s = document.createElement('source');
-        s.src = vid.dataset.base + src; s.type = type; vid.appendChild(s);
-      }
-      vid.load();
-      const p = vid.play(); if (p && p.catch) p.catch(() => {});
-    } else if (tog) {
-      tog.hidden = true;
-    }
-    const icons = {pause: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>',
-                   play: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>'};
-    let wantPlay = !(reduce || saveData);
-    if (tog) {
-      tog.innerHTML = icons.pause;
-      tog.addEventListener('click', () => {
-        if (vid.paused) { wantPlay = true; vid.play(); tog.innerHTML = icons.pause; tog.setAttribute('aria-label', 'Pause background video'); }
-        else { wantPlay = false; vid.pause(); tog.innerHTML = icons.play; tog.setAttribute('aria-label', 'Play background video'); }
-      });
-    }
-    // stop decoding when the hero is off screen
-    const vio = new IntersectionObserver(([en]) => {
-      if (!vid.currentSrc) return;
-      if (!en.isIntersecting) vid.pause();
-      else if (wantPlay) vid.play().catch(() => {});
-    });
-    vio.observe(vid);
-  }
 
   // courses settling into place
   const rvs = document.querySelectorAll('.rv');
