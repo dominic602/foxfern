@@ -57,7 +57,7 @@ function description(s) {
   const lines = [s.scope, ''];
   if (s.includes.length) lines.push('INCLUDES:', ...s.includes.map((x) => '• ' + x), '');
   if (s.excludes.length) lines.push('NOT INCLUDED:', ...s.excludes.map((x) => '• ' + x), '');
-  lines.push(s.price === 0 ? 'No cost, no obligation.' : `Priced per ${s.unit.replace(/^per /, '')}. ${LABOR_NOTE}`);
+  lines.push(s.price === 0 ? 'No cost, no obligation.' : `Priced ${s.unit === 'each' ? 'each' : 'per ' + s.unit.replace(/^per /, '')}. ${LABOR_NOTE}`);
   return lines.join('\n');
 }
 const header = ['Name', 'Description', 'Category', 'Unit Cost', 'Unit Price', 'Taxable'];
