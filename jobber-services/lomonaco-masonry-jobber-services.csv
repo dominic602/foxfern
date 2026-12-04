@@ -1,4 +1,4 @@
-﻿Name,Description,Category,Unit Cost,Unit Price,Taxable
+Name,Description,Category,Unit Price,Unit Cost,Duration Minutes,Quantity Enabled,Minimum Quantity,Maximum Quantity,Taxable
 Inspection - FREE Masonry Inspection & Estimate (each),"A no-cost, no-obligation visit to look over your masonry and give you a written estimate.
 
 INCLUDES:
@@ -13,7 +13,7 @@ NOT INCLUDED:
 • Engineering or structural reports
 • Chimney flue camera inspection
 
-No cost, no obligation.",Service,,0.00,No
+No cost, no obligation.",Service,0.00,,60,FALSE,,,FALSE
 Repair - Brick Repointing / Tuckpointing (per sq ft),"Grind out failing mortar joints and repack them with new mortar matched to the existing color and profile.
 
 INCLUDES:
@@ -28,7 +28,7 @@ NOT INCLUDED:
 • Lifts or scaffolding above 1 story (separate line)
 • Mortar color sample panel if requested
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,12.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,12.00,,60,FALSE,,,FALSE
 Repair - Stone Repointing (per sq ft),"Remove deteriorated mortar from stone masonry and repoint with a compatible mortar (lime-based where needed).
 
 INCLUDES:
@@ -41,7 +41,7 @@ NOT INCLUDED:
 • Resetting loose or missing stones (hourly or separate line)
 • Historic mortar analysis
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,15.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,15.00,,60,FALSE,,,FALSE
 Repair - Brick Replacement (Individual Bricks) (per brick),"Cut out cracked, spalled or missing bricks and set matching replacements.
 
 INCLUDES:
@@ -54,7 +54,7 @@ NOT INCLUDED:
 • Sourcing salvaged/antique brick (material line)
 • Areas over 25 bricks are priced per sq ft as a rebuild
 
-Priced per brick. Labor only. Materials quoted separately.",Service,,35.00,No
+Priced per brick. Labor only. Materials quoted separately.",Service,35.00,,60,FALSE,,,FALSE
 Repair - Masonry Crack Repair (per linear ft),"Repair step cracks and mortar cracks in brick or block walls.
 
 INCLUDES:
@@ -68,7 +68,7 @@ NOT INCLUDED:
 • Foundation or structural repair
 • Engineering
 
-Priced per linear ft. Labor only. Materials quoted separately.",Service,,18.00,No
+Priced per linear ft. Labor only. Materials quoted separately.",Service,18.00,,60,FALSE,,,FALSE
 Repair - Helical Crack Stitching (per linear ft),"Reinforce cracked masonry with stainless helical bars set in bed joints across the crack.
 
 INCLUDES:
@@ -80,7 +80,7 @@ NOT INCLUDED:
 • Helical bars and grout (material line)
 • Structural engineering
 
-Priced per linear ft. Labor only. Materials quoted separately.",Service,,32.00,No
+Priced per linear ft. Labor only. Materials quoted separately.",Service,32.00,,60,FALSE,,,FALSE
 Repair - Steel Lintel Replacement (per opening),"Replace a rusted or sagging steel lintel above a window or door opening.
 
 INCLUDES:
@@ -94,7 +94,7 @@ NOT INCLUDED:
 • Window/door trim or caulking
 • Openings wider than 6 ft (quoted individually)
 
-Priced per opening. Labor only. Materials quoted separately.",Service,,650.00,No
+Priced per opening. Labor only. Materials quoted separately.",Service,650.00,,60,FALSE,,,FALSE
 Repair - Foundation Parging / Stucco Repair (per sq ft),"Remove loose parging from a foundation wall and apply a new cement parge coat.
 
 INCLUDES:
@@ -108,7 +108,7 @@ NOT INCLUDED:
 • Waterproofing membranes
 • Painting
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,9.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,9.00,,60,FALSE,,,FALSE
 Repair - Masonry Cleaning & Efflorescence Removal (per sq ft),"Clean brick or stone with the gentlest method that works: masonry cleaner and low-pressure rinse.
 
 INCLUDES:
@@ -122,7 +122,7 @@ NOT INCLUDED:
 • Graffiti removal
 • Sandblasting
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,2.50,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,2.50,,60,FALSE,,,FALSE
 Repair - Masonry Water-Repellent Sealing (per sq ft),"Apply a breathable, penetrating water repellent to clean, dry masonry.
 
 INCLUDES:
@@ -134,7 +134,7 @@ NOT INCLUDED:
 • Cleaning or repointing beforehand (separate lines)
 • Sealer (material line)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,1.25,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,1.25,,60,FALSE,,,FALSE
 Chimney - Chimney Repointing (per sq ft),"Repoint the exposed chimney stack above the roofline.
 
 INCLUDES:
@@ -148,7 +148,7 @@ NOT INCLUDED:
 • Roofing repairs
 • Steep or 3-story roofs may need staging (separate line)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,16.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,16.00,,60,FALSE,,,FALSE
 Chimney - Chimney Crown Rebuild (each),"Remove a cracked chimney crown and pour or form a new one that sheds water.
 
 INCLUDES:
@@ -162,7 +162,7 @@ NOT INCLUDED:
 • Chimney cap (separate line)
 • Concrete mix (material line)
 
-Priced each. Labor only. Materials quoted separately.",Service,,650.00,No
+Priced each. Labor only. Materials quoted separately.",Service,650.00,,60,FALSE,,,FALSE
 Chimney - Chimney Crown Repair & Seal (each),"Patch hairline cracks and seal a chimney crown that is still structurally sound.
 
 INCLUDES:
@@ -173,7 +173,7 @@ INCLUDES:
 NOT INCLUDED:
 • Crowns with large cracks or loose pieces (rebuild line)
 
-Priced each. Labor only. Materials quoted separately.",Service,,275.00,No
+Priced each. Labor only. Materials quoted separately.",Service,275.00,,60,FALSE,,,FALSE
 Chimney - Chimney Rebuild Above Roofline (per vertical ft),"Tear down and rebuild a deteriorated chimney stack from the roofline up.
 
 INCLUDES:
@@ -188,7 +188,7 @@ NOT INCLUDED:
 • Brick (material line)
 • Debris haul-away (separate line)
 
-Priced per vertical ft. Labor only. Materials quoted separately.",Service,,175.00,No
+Priced per vertical ft. Labor only. Materials quoted separately.",Service,175.00,,60,FALSE,,,FALSE
 Chimney - Chimney Cap Installation (each),"Install a chimney cap with spark screen to keep out rain and animals.
 
 INCLUDES:
@@ -200,7 +200,7 @@ NOT INCLUDED:
 • Cap (material line)
 • Custom multi-flue caps quoted separately
 
-Priced each. Labor only. Materials quoted separately.",Service,,150.00,No
+Priced each. Labor only. Materials quoted separately.",Service,150.00,,60,FALSE,,,FALSE
 Chimney - Chimney Flashing Reseal (each),"Reseal existing chimney flashing where it meets the masonry to stop leaks.
 
 INCLUDES:
@@ -212,7 +212,7 @@ NOT INCLUDED:
 • Full flashing replacement
 • Roof shingle repair
 
-Priced each. Labor only. Materials quoted separately.",Service,,250.00,No
+Priced each. Labor only. Materials quoted separately.",Service,250.00,,60,FALSE,,,FALSE
 Steps - Brick / Stone Step Repair (per step),"Reset loose treads and caps, replace damaged brick and repoint steps.
 
 INCLUDES:
@@ -224,7 +224,7 @@ NOT INCLUDED:
 • Rebuilding the step base (rebuild line)
 • Railings
 
-Priced per step. Labor only. Materials quoted separately.",Service,,225.00,No
+Priced per step. Labor only. Materials quoted separately.",Service,225.00,,60,FALSE,,,FALSE
 Steps - Step / Stoop Rebuild (per step),"Tear down and rebuild masonry steps or a stoop on a sound base.
 
 INCLUDES:
@@ -238,7 +238,7 @@ NOT INCLUDED:
 • Railings
 • Demo haul-away (separate line)
 
-Priced per step. Labor only. Materials quoted separately.",Service,,450.00,No
+Priced per step. Labor only. Materials quoted separately.",Service,450.00,,60,FALSE,,,FALSE
 Hardscape - Paver Patio / Walkway Installation (per sq ft),"Install a new interlocking paver patio or walkway on a compacted base.
 
 INCLUDES:
@@ -252,7 +252,7 @@ NOT INCLUDED:
 • Pavers, base, sand (material lines)
 • Steps and walls
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,12.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,12.00,,60,FALSE,,,FALSE
 Hardscape - Paver Reset & Re-Level (per sq ft),"Lift sunken or heaved pavers, fix the base and relay them.
 
 INCLUDES:
@@ -263,7 +263,7 @@ INCLUDES:
 NOT INCLUDED:
 • Replacement pavers (material line)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,7.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,7.00,,60,FALSE,,,FALSE
 Hardscape - Polymeric Sand Refill (per sq ft),"Clean out paver joints and refill with polymeric sand to lock pavers and block weeds.
 
 INCLUDES:
@@ -274,7 +274,7 @@ INCLUDES:
 NOT INCLUDED:
 • Polymeric sand (material line)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,1.50,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,1.50,,60,FALSE,,,FALSE
 Hardscape - Flagstone Patio / Walk (Mortar Set) (per sq ft),"Set natural flagstone in a mortar bed over a concrete slab.
 
 INCLUDES:
@@ -287,7 +287,7 @@ NOT INCLUDED:
 • Concrete slab (separate line or quote)
 • Flagstone and mortar (material lines)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,20.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,20.00,,60,FALSE,,,FALSE
 Walls - Brick Veneer Installation (per sq ft),"Lay new brick veneer over a prepared wall.
 
 INCLUDES:
@@ -301,7 +301,7 @@ NOT INCLUDED:
 • Footing or ledge (separate line)
 • Scaffolding (separate line)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,16.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,16.00,,60,FALSE,,,FALSE
 Walls - Natural Stone Veneer Installation (per sq ft),"Install natural thin stone veneer on walls, foundations or fireplaces.
 
 INCLUDES:
@@ -314,7 +314,7 @@ NOT INCLUDED:
 • Stone, lath and mortar (material lines)
 • Corners priced at 1.5x per linear ft
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,22.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,22.00,,60,FALSE,,,FALSE
 Walls - Manufactured Stone Veneer Installation (per sq ft),"Install manufactured (cultured) stone veneer following manufacturer specs.
 
 INCLUDES:
@@ -326,7 +326,7 @@ NOT INCLUDED:
 • Stone and setting materials (material lines)
 • Corner pieces priced per linear ft
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,15.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,15.00,,60,FALSE,,,FALSE
 Walls - CMU Block Wall (per sq ft),"Build a concrete block (CMU) wall on a prepared footing.
 
 INCLUDES:
@@ -340,7 +340,7 @@ NOT INCLUDED:
 • Block, rebar, grout (material lines)
 • Engineering
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,10.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,10.00,,60,FALSE,,,FALSE
 Walls - Segmental Retaining Wall (per face sq ft),"Build a segmental block retaining wall with proper base and drainage.
 
 INCLUDES:
@@ -354,7 +354,7 @@ NOT INCLUDED:
 • Block, gravel, pipe, grid (material lines)
 • Soil haul-away
 
-Priced per face sq ft. Labor only. Materials quoted separately.",Service,,25.00,No
+Priced per face sq ft. Labor only. Materials quoted separately.",Service,25.00,,60,FALSE,,,FALSE
 Walls - Garden / Seat Wall (per linear ft),"Build a freestanding garden or seat wall (up to 24"" tall) in block, brick or stone.
 
 INCLUDES:
@@ -366,7 +366,7 @@ NOT INCLUDED:
 • Materials (material lines)
 • Lighting
 
-Priced per linear ft. Labor only. Materials quoted separately.",Service,,85.00,No
+Priced per linear ft. Labor only. Materials quoted separately.",Service,85.00,,60,FALSE,,,FALSE
 Walls - Brick / Stone Column or Mailbox Pillar (each),"Build a brick or stone column, gate pier or mailbox pillar on a footing.
 
 INCLUDES:
@@ -380,7 +380,7 @@ NOT INCLUDED:
 • Electrical connection
 • Columns over 5 ft quoted separately
 
-Priced each. Labor only. Materials quoted separately.",Service,,950.00,No
+Priced each. Labor only. Materials quoted separately.",Service,950.00,,60,FALSE,,,FALSE
 Outdoor - Fire Pit Build (each),"Build a round or square masonry fire pit on a compacted base.
 
 INCLUDES:
@@ -392,7 +392,7 @@ NOT INCLUDED:
 • Gas line or burner
 • Materials (material lines)
 
-Priced each. Labor only. Materials quoted separately.",Service,,850.00,No
+Priced each. Labor only. Materials quoted separately.",Service,850.00,,60,FALSE,,,FALSE
 Outdoor - Outdoor Kitchen / Grill Island Masonry (per linear ft),"Build the masonry structure for an outdoor kitchen or grill island.
 
 INCLUDES:
@@ -404,7 +404,7 @@ NOT INCLUDED:
 • Countertops, appliances, gas, electric, plumbing
 • Materials (material lines)
 
-Priced per linear ft. Labor only. Materials quoted separately.",Service,,250.00,No
+Priced per linear ft. Labor only. Materials quoted separately.",Service,250.00,,60,FALSE,,,FALSE
 Outdoor - Outdoor Fireplace Build (each),"Build a masonry outdoor fireplace on a reinforced footing. Final price set after design.
 
 INCLUDES:
@@ -417,7 +417,7 @@ NOT INCLUDED:
 • Materials (material lines)
 • Gas
 
-Priced each. Labor only. Materials quoted separately.",Service,,4500.00,No
+Priced each. Labor only. Materials quoted separately.",Service,4500.00,,60,FALSE,,,FALSE
 Site - Masonry Demolition & Removal (per sq ft),"Break out and remove existing brick, block, stone or concrete.
 
 INCLUDES:
@@ -428,7 +428,7 @@ INCLUDES:
 NOT INCLUDED:
 • Haul-away and dump fees (separate line)
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,6.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,6.00,,60,FALSE,,,FALSE
 Site - Excavation & Base Prep (per sq ft),"Excavate and prepare a compacted gravel base for patios, walks and walls.
 
 INCLUDES:
@@ -442,7 +442,7 @@ NOT INCLUDED:
 • Soil haul-away (separate line)
 • Machine rental if access is limited
 
-Priced per sq ft. Labor only. Materials quoted separately.",Service,,4.00,No
+Priced per sq ft. Labor only. Materials quoted separately.",Service,4.00,,60,FALSE,,,FALSE
 Site - Concrete Footing (per linear ft),"Dig, form and pour a concrete footing for a new wall, steps or column.
 
 INCLUDES:
@@ -454,7 +454,7 @@ NOT INCLUDED:
 • Concrete and rebar (material lines)
 • Inspections or permits
 
-Priced per linear ft. Labor only. Materials quoted separately.",Service,,38.00,No
+Priced per linear ft. Labor only. Materials quoted separately.",Service,38.00,,60,FALSE,,,FALSE
 Site - Debris Haul-Away (per load),"Load and haul masonry debris to a disposal site.
 
 INCLUDES:
@@ -465,7 +465,7 @@ INCLUDES:
 NOT INCLUDED:
 • Hazardous materials
 
-Priced per load. Labor only. Materials quoted separately.",Service,,275.00,No
+Priced per load. Labor only. Materials quoted separately.",Service,275.00,,60,FALSE,,,FALSE
 Site - Scaffold / Staging Setup & Teardown (per setup),"Set up and remove scaffolding or staging for work above 6 ft.
 
 INCLUDES:
@@ -477,7 +477,7 @@ NOT INCLUDED:
 • Scaffold rental over 2 weeks (material line)
 • Lift rental
 
-Priced per setup. Labor only. Materials quoted separately.",Service,,350.00,No
+Priced per setup. Labor only. Materials quoted separately.",Service,350.00,,60,FALSE,,,FALSE
 Labor - Mason – Hourly (per hour),"Skilled mason labor for small repairs, add-ons and time-and-material work.
 
 INCLUDES:
@@ -486,7 +486,7 @@ INCLUDES:
 NOT INCLUDED:
 • Materials
 
-Priced per hour. Labor only. Materials quoted separately.",Service,,85.00,No
+Priced per hour. Labor only. Materials quoted separately.",Service,85.00,,60,FALSE,,,FALSE
 Labor - Mason Helper – Hourly (per hour),"Mason tender / laborer time: mixing, carrying, cleanup.
 
 INCLUDES:
@@ -495,16 +495,16 @@ INCLUDES:
 NOT INCLUDED:
 • Materials
 
-Priced per hour. Labor only. Materials quoted separately.",Service,,45.00,No
+Priced per hour. Labor only. Materials quoted separately.",Service,45.00,,60,FALSE,,,FALSE
 Labor - Small Job Minimum (each),"Minimum charge for small jobs. Covers travel, setup, mixing and cleanup.
 
 INCLUDES:
 • Use when the line items total less than the minimum
 
-Priced each. Labor only. Materials quoted separately.",Service,,450.00,No
+Priced each. Labor only. Materials quoted separately.",Service,450.00,,60,FALSE,,,FALSE
 Labor - Mobilization / Trip Charge (each),"Covers extra trips, equipment moves or return visits not included in the original scope.
 
 INCLUDES:
 • Travel, loading and setup for one additional trip
 
-Priced each. Labor only. Materials quoted separately.",Service,,150.00,No
+Priced each. Labor only. Materials quoted separately.",Service,150.00,,60,FALSE,,,FALSE

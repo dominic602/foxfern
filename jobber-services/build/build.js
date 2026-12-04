@@ -60,9 +60,10 @@ function description(s) {
   lines.push(s.price === 0 ? 'No cost, no obligation.' : `Priced ${s.unit === 'each' ? 'each' : 'per ' + s.unit.replace(/^per /, '')}. ${LABOR_NOTE}`);
   return lines.join('\n');
 }
-const header = ['Name', 'Description', 'Category', 'Unit Cost', 'Unit Price', 'Taxable'];
-const rows = services.map((s) => [s.jobberName, description(s), 'Service', '', s.price.toFixed(2), 'No']);
-fs.writeFileSync(path.join(OUT, 'lomonaco-masonry-jobber-services.csv'), '﻿' + [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n');
+// Matches Jobber's own sample file (product-and-services-import-example.csv)
+const JOBBER_HEADER = ['Name', 'Description', 'Category', 'Unit Price', 'Unit Cost', 'Duration Minutes', 'Quantity Enabled', 'Minimum Quantity', 'Maximum Quantity', 'Taxable'];
+const rows = services.map((s) => [s.jobberName, description(s), 'Service', s.price.toFixed(2), '', s.duration || 60, 'FALSE', '', '', 'FALSE']);
+fs.writeFileSync(path.join(OUT, 'lomonaco-masonry-jobber-services.csv'), [JOBBER_HEADER, ...rows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n');
 
 // ── HTML pieces ──
 function cardHtml(s) {
@@ -159,10 +160,10 @@ function guideHtml() {
 
   <h2>2 · One-Time Setup in Jobber</h2>
   <ol style="margin:4px 0 0 18px;padding:0">
-  <li><b>Import the CSV.</b> Gear icon → Settings → <b>Products &amp; Services</b> → Import. Download Jobber's sample file and check that its column names match this file's header row (<i>Name, Description, Category, Unit Cost, Unit Price, Taxable</i>). Rename a header if Jobber's sample spells it differently. Then upload <b>lomonaco-masonry-jobber-services.csv</b>.</li>
+  <li><b>Import the CSV.</b> Gear icon → Settings → <b>Products &amp; Services</b> → Import. The file uses the same columns as Jobber's own sample file. Upload <b>lomonaco-masonry-jobber-services.csv</b>.</li>
   <li><b>Add the photos.</b> Open each service and upload its image from the <b>images</b> folder. File names start with the same number as the menu, e.g. <i>01-free-masonry-inspection-and-estimate.jpg</i>. Swap in your own job photos as you finish jobs: real work sells better.</li>
   <li><b>Unit cost.</b> Left blank on purpose. Enter your wage cost per unit to see job profit on quotes.</li>
-  <li><b>Taxable.</b> Set to "No" (labor). Check your state's rules: some states tax labor on real property.</li>
+  <li><b>Taxable.</b> Labor is set to not taxable; materials are set to taxable. Check your state's rules: some states tax labor on real property.</li>
   <li><b>Free inspection booking.</b> Settings → <b>Requests</b> / <b>Online Booking</b>: turn on the request form, name it "Free Masonry Inspection," and add questions: <i>What needs work? (brick, chimney, steps, walls, patio)</i> · <i>Photos</i> · <i>Best time for a visit</i>. Put the booking link on your website, Google Business Profile and texts.</li>
   <li><b>Quote template.</b> Save a quote with your intro, warranty and payment terms (e.g. deposit, balance on completion) so every quote looks the same.</li></ol>
 
@@ -194,7 +195,8 @@ function guideHtml() {
   </body></html>`;
 }
 
-(async () => {
+module.exports = { JOBBER_HEADER, archIcon, docCss, lockup, fontCss, csvCell, slug, esc };
+if (require.main === module) (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   for (const s of services) {

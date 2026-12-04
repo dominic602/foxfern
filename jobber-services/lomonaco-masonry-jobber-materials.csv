@@ -1,0 +1,306 @@
+Name,Description,Category,Unit Price,Unit Cost,Duration Minutes,Quantity Enabled,Minimum Quantity,Maximum Quantity,Taxable
+"Mortar - Type S Mortar Mix, 80 lb (pre-blended) (bag)","Type S Mortar Mix, 80 lb (pre-blended).
+Lays ~35 modular brick or ~13 CMU block. Repoints ~35–45 sq ft at 3/4"" joint depth.
+Priced per bag. Material only, labor quoted separately.",Material,15.00,11.50,15,FALSE,,,TRUE
+"Mortar - Type N Mortar Mix, 80 lb (pre-blended) (bag)","Type N Mortar Mix, 80 lb (pre-blended).
+Softer mortar for above-grade veneer and older brick. Lays ~35 modular brick.
+Priced per bag. Material only, labor quoted separately.",Material,14.00,10.75,15,FALSE,,,TRUE
+"Mortar - Masonry Cement Type S, 70 lb (mix with sand) (bag)","Masonry Cement Type S, 70 lb (mix with sand).
+1 bag + ~2.5 cu ft sand lays ~125 modular brick (about 8 bags per 1,000 brick).
+Priced per bag. Material only, labor quoted separately.",Material,22.75,17.50,15,FALSE,,,TRUE
+"Mortar - Masonry Cement Type N, 70 lb (mix with sand) (bag)","Masonry Cement Type N, 70 lb (mix with sand).
+1 bag + ~2.5 cu ft sand lays ~125 modular brick.
+Priced per bag. Material only, labor quoted separately.",Material,21.50,16.50,15,FALSE,,,TRUE
+"Mortar - Portland Cement Type I/II, 94 lb (bag)","Portland Cement Type I/II, 94 lb.
+For job-mixed mortar, parging and crowns.
+Priced per bag. Material only, labor quoted separately.",Material,24.00,18.50,15,FALSE,,,TRUE
+"Mortar - Hydrated Lime Type S, 50 lb (bag)","Hydrated Lime Type S, 50 lb.
+For lime-rich or historic repointing mortars and parging.
+Priced per bag. Material only, labor quoted separately.",Material,22.00,17.00,15,FALSE,,,TRUE
+"Mortar - Natural Hydraulic Lime NHL 3.5, 55 lb (bag)","Natural Hydraulic Lime NHL 3.5, 55 lb.
+Historic and soft brick/stone repointing. Mix 1 part NHL : 2.5 parts sand.
+Priced per bag. Material only, labor quoted separately.",Material,80.50,62.00,15,FALSE,,,TRUE
+Mortar - Mortar Color Pigment (bag),"Mortar Color Pigment.
+One bag colors one batch (~1 bag cement). Order a sample first.
+Priced per bag. Material only, labor quoted separately.",Material,28.50,22.00,15,FALSE,,,TRUE
+"Mortar - Veneer Stone Mortar, 80 lb (bag)","Veneer Stone Mortar, 80 lb.
+Sets and grouts ~8–10 sq ft of stone veneer.
+Priced per bag. Material only, labor quoted separately.",Material,21.50,16.50,15,FALSE,,,TRUE
+"Mortar - Polymer-Modified Veneer Mortar, 80 lb (bag)","Polymer-Modified Veneer Mortar, 80 lb.
+Required by some manufactured-stone warranties. Sets ~8–10 sq ft.
+Priced per bag. Material only, labor quoted separately.",Material,30.00,23.00,15,FALSE,,,TRUE
+"Mortar - Refractory Mortar (Heat Stop), 50 lb (bag)","Refractory Mortar (Heat Stop), 50 lb.
+For firebrick and flue tile. Lays ~100 firebrick.
+Priced per bag. Material only, labor quoted separately.",Material,111.00,85.00,15,FALSE,,,TRUE
+"Mortar - Fast-Setting Cement Patch, 20 lb (bag)","Fast-Setting Cement Patch, 20 lb.
+Spot repairs, setting posts and anchors.
+Priced per bag. Material only, labor quoted separately.",Material,18.25,14.00,15,FALSE,,,TRUE
+Mortar - Tuckpointing / Grout Bag (each),"Tuckpointing / Grout Bag.
+Consumable.
+Priced per each. Material only, labor quoted separately.",Material,11.75,9.00,15,FALSE,,,TRUE
+Aggregate - Mason Sand (ton),"Mason Sand.
+~1 ton per 1,000 brick when job-mixing mortar.
+Priced per ton. Material only, labor quoted separately.",Material,67.50,52.00,15,FALSE,,,TRUE
+Aggregate - Concrete Sand (Paver Bedding) (ton),"Concrete Sand (Paver Bedding).
+Covers ~200 sq ft at 1"" bedding depth.
+Priced per ton. Material only, labor quoted separately.",Material,59.75,46.00,15,FALSE,,,TRUE
+"Aggregate - Crushed Stone Base 3/4"" (QP / Crusher Run) (ton)","Crushed Stone Base 3/4"" (QP / Crusher Run).
+Covers ~55 sq ft at 4"" or ~38 sq ft at 6"" compacted.
+Priced per ton. Material only, labor quoted separately.",Material,54.50,42.00,15,FALSE,,,TRUE
+"Aggregate - Clean Drainage Stone 3/4"" (ton)","Clean Drainage Stone 3/4"".
+Retaining wall backfill: ~0.05 ton per face sq ft (12"" zone behind wall).
+Priced per ton. Material only, labor quoted separately.",Material,71.50,55.00,15,FALSE,,,TRUE
+"Aggregate - Polymeric Joint Sand, 50 lb (bag)","Polymeric Joint Sand, 50 lb.
+Covers ~40–60 sq ft of standard pavers (narrow joints). Less on wide joints.
+Priced per bag. Material only, labor quoted separately.",Material,49.50,38.00,15,FALSE,,,TRUE
+"Aggregate - Bagged All-Purpose Sand, 50 lb (bag)","Bagged All-Purpose Sand, 50 lb.
+Small jobs and touch-ups.
+Priced per bag. Material only, labor quoted separately.",Material,8.50,6.50,15,FALSE,,,TRUE
+"Concrete - Concrete Mix 4000 psi, 80 lb (bag)","Concrete Mix 4000 psi, 80 lb.
+0.6 cu ft per bag. 45 bags = 1 cu yd.
+Priced per bag. Material only, labor quoted separately.",Material,9.50,7.25,15,FALSE,,,TRUE
+"Concrete - Crack-Resistant / High-Strength Concrete, 80 lb (bag)","Crack-Resistant / High-Strength Concrete, 80 lb.
+For chimney crowns and caps.
+Priced per bag. Material only, labor quoted separately.",Material,12.25,9.50,15,FALSE,,,TRUE
+Concrete - Ready-Mix Concrete (cu yd),"Ready-Mix Concrete.
+Add short-load fee for small orders.
+Priced per cu yd. Material only, labor quoted separately.",Material,241.00,185.00,15,FALSE,,,TRUE
+Concrete - Short-Load Fee (Ready-Mix) (each),"Short-Load Fee (Ready-Mix).
+Typical charge for orders under 5 yd.
+Priced per each. Material only, labor quoted separately.",Material,163.00,125.00,15,FALSE,,,TRUE
+"Concrete - Core Fill Grout, 80 lb (bag)","Core Fill Grout, 80 lb.
+Fills ~4 cores of 8"" CMU, full height 8"".
+Priced per bag. Material only, labor quoted separately.",Material,17.50,13.50,15,FALSE,,,TRUE
+"Concrete - Rebar #4 (1/2"") x 20 ft (each)","Rebar #4 (1/2"") x 20 ft.
+Priced per each. Material only, labor quoted separately.",Material,18.25,14.00,15,FALSE,,,TRUE
+"Concrete - Rebar #3 (3/8"") x 20 ft (each)","Rebar #3 (3/8"") x 20 ft.
+Priced per each. Material only, labor quoted separately.",Material,11.75,9.00,15,FALSE,,,TRUE
+"Concrete - Ladder Joint Reinforcement, 10 ft (each)","Ladder Joint Reinforcement, 10 ft.
+Every other course (16"" o.c.) on CMU.
+Priced per each. Material only, labor quoted separately.",Material,8.50,6.50,15,FALSE,,,TRUE
+Concrete - Concrete Form Board 2x10 x 12 ft (each),"Concrete Form Board 2x10 x 12 ft.
+Footing and step forms.
+Priced per each. Material only, labor quoted separately.",Material,23.50,18.00,15,FALSE,,,TRUE
+"Concrete - Bonding Agent / Acrylic Fortifier, 1 gal (each)","Bonding Agent / Acrylic Fortifier, 1 gal.
+For parging and patching over old concrete.
+Priced per each. Material only, labor quoted separately.",Material,36.50,28.00,15,FALSE,,,TRUE
+"Brick-Block - Face Brick, Modular (standard) (brick)","Face Brick, Modular (standard).
+6.75 brick per sq ft of wall. Add 5% waste.
+Priced per brick. Material only, labor quoted separately.",Material,1.11,0.85,15,FALSE,,,TRUE
+"Brick-Block - Face Brick, Premium / Tumbled (brick)","Face Brick, Premium / Tumbled.
+6.75 brick per sq ft. Add 5% waste.
+Priced per brick. Material only, labor quoted separately.",Material,1.82,1.40,15,FALSE,,,TRUE
+Brick-Block - Common / Salvage Brick (repair match) (brick),"Common / Salvage Brick (repair match).
+Price varies widely for antique matches.
+Priced per brick. Material only, labor quoted separately.",Material,1.63,1.25,15,FALSE,,,TRUE
+"Brick-Block - Thin Brick Veneer, Flats (sq ft)","Thin Brick Veneer, Flats.
+Add 10% waste.
+Priced per sq ft. Material only, labor quoted separately.",Material,13.00,10.00,15,FALSE,,,TRUE
+"Brick-Block - Thin Brick Veneer, Corners (linear ft)","Thin Brick Veneer, Corners.
+1 lin ft of corner ≈ 0.5 sq ft of flats.
+Priced per linear ft. Material only, labor quoted separately.",Material,20.75,16.00,15,FALSE,,,TRUE
+"Brick-Block - Firebrick, 9 x 4.5 x 2.5 (brick)","Firebrick, 9 x 4.5 x 2.5.
+Fireboxes and fire pits.
+Priced per brick. Material only, labor quoted separately.",Material,4.88,3.75,15,FALSE,,,TRUE
+Brick-Block - Concrete Block (CMU) 8x8x16 (block),"Concrete Block (CMU) 8x8x16.
+1.125 block per sq ft of wall.
+Priced per block. Material only, labor quoted separately.",Material,3.38,2.60,15,FALSE,,,TRUE
+Brick-Block - Concrete Block (CMU) 8x8x16 Half (block),"Concrete Block (CMU) 8x8x16 Half.
+Wall ends and openings.
+Priced per block. Material only, labor quoted separately.",Material,3.12,2.40,15,FALSE,,,TRUE
+Brick-Block - Concrete Block (CMU) 12x8x16 (block),"Concrete Block (CMU) 12x8x16.
+1.125 block per sq ft.
+Priced per block. Material only, labor quoted separately.",Material,5.00,3.90,15,FALSE,,,TRUE
+Brick-Block - Concrete Block (CMU) 6x8x16 (block),"Concrete Block (CMU) 6x8x16.
+1.125 block per sq ft.
+Priced per block. Material only, labor quoted separately.",Material,2.99,2.30,15,FALSE,,,TRUE
+Brick-Block - Concrete Block (CMU) 4x8x16 Solid (block),"Concrete Block (CMU) 4x8x16 Solid.
+Step cores, veneer backing.
+Priced per block. Material only, labor quoted separately.",Material,2.73,2.10,15,FALSE,,,TRUE
+Brick-Block - Concrete Cap Block 2x8x16 (block),"Concrete Cap Block 2x8x16.
+Priced per block. Material only, labor quoted separately.",Material,2.93,2.25,15,FALSE,,,TRUE
+"Stone - Natural Thin Stone Veneer, Flats (sq ft)","Natural Thin Stone Veneer, Flats.
+Add 10–15% waste. Full crate ≈ 150–170 sq ft.
+Priced per sq ft. Material only, labor quoted separately.",Material,23.50,18.00,15,FALSE,,,TRUE
+"Stone - Natural Thin Stone Veneer, Corners (linear ft)","Natural Thin Stone Veneer, Corners.
+1 lin ft of corner ≈ 0.5 sq ft of flats (subtract from flats).
+Priced per linear ft. Material only, labor quoted separately.",Material,39.00,30.00,15,FALSE,,,TRUE
+Stone - Full-Bed Building / Wall Stone (ton),"Full-Bed Building / Wall Stone.
+1 ton covers ~35–45 sq ft of wall face.
+Priced per ton. Material only, labor quoted separately.",Material,494.00,380.00,15,FALSE,,,TRUE
+Stone - Fieldstone (Dry-Stack / Garden Wall) (ton),"Fieldstone (Dry-Stack / Garden Wall).
+1 ton covers ~25–35 sq ft of wall face.
+Priced per ton. Material only, labor quoted separately.",Material,390.00,300.00,15,FALSE,,,TRUE
+"Stone - Irregular Flagstone, 1.5""–2"" (ton)","Irregular Flagstone, 1.5""–2"".
+1 ton covers ~90–120 sq ft.
+Priced per ton. Material only, labor quoted separately.",Material,553.00,425.00,15,FALSE,,,TRUE
+"Stone - Bluestone Pattern (Dimensional) 1.5"" (sq ft)","Bluestone Pattern (Dimensional) 1.5"".
+Add 5% waste.
+Priced per sq ft. Material only, labor quoted separately.",Material,12.25,9.50,15,FALSE,,,TRUE
+"Stone - Bluestone Step Tread 2"" x 14"" x 5 ft (each)","Bluestone Step Tread 2"" x 14"" x 5 ft.
+Thermal finish, bullnose extra.
+Priced per each. Material only, labor quoted separately.",Material,176.00,135.00,15,FALSE,,,TRUE
+"Stone - Bluestone / Limestone Wall Cap 2"" x 12"" (linear ft)","Bluestone / Limestone Wall Cap 2"" x 12"".
+Priced per linear ft. Material only, labor quoted separately.",Material,33.75,26.00,15,FALSE,,,TRUE
+Stone - Stone Sill / Lintel (custom cut) (linear ft),"Stone Sill / Lintel (custom cut).
+Get supplier quote for length.
+Priced per linear ft. Material only, labor quoted separately.",Material,58.50,45.00,15,FALSE,,,TRUE
+"Stone - Natural Stone Mailbox / Column Cap 24"" x 24"" (each)","Natural Stone Mailbox / Column Cap 24"" x 24"".
+Priced per each. Material only, labor quoted separately.",Material,124.00,95.00,15,FALSE,,,TRUE
+"Mfg Stone - Manufactured Stone Veneer, Flats (standard) (sq ft)","Manufactured Stone Veneer, Flats (standard).
+Add 10–15% waste. Typical box ≈ 10 sq ft.
+Priced per sq ft. Material only, labor quoted separately.",Material,12.25,9.50,15,FALSE,,,TRUE
+"Mfg Stone - Manufactured Stone Veneer, Flats (premium) (sq ft)","Manufactured Stone Veneer, Flats (premium).
+Add 10–15% waste.
+Priced per sq ft. Material only, labor quoted separately.",Material,18.25,14.00,15,FALSE,,,TRUE
+"Mfg Stone - Manufactured Stone Veneer, Corners (linear ft)","Manufactured Stone Veneer, Corners.
+1 lin ft of corner ≈ 0.5 sq ft of flats (subtract from flats).
+Priced per linear ft. Material only, labor quoted separately.",Material,22.00,17.00,15,FALSE,,,TRUE
+Mfg Stone - Manufactured Stone Sill / Watertable (linear ft),"Manufactured Stone Sill / Watertable.
+Priced per linear ft. Material only, labor quoted separately.",Material,19.50,15.00,15,FALSE,,,TRUE
+"Mfg Stone - Galvanized Metal Lath 2.5 lb, 27"" x 97"" (sheet)","Galvanized Metal Lath 2.5 lb, 27"" x 97"".
+Covers ~16 sq ft with laps.
+Priced per sheet. Material only, labor quoted separately.",Material,17.50,13.50,15,FALSE,,,TRUE
+Mfg Stone - Water-Resistive Barrier (2 layers Grade D paper) (roll),"Water-Resistive Barrier (2 layers Grade D paper).
+One roll ≈ 160 sq ft per layer.
+Priced per roll. Material only, labor quoted separately.",Material,41.50,32.00,15,FALSE,,,TRUE
+"Mfg Stone - Weep Screed, 10 ft (each)","Weep Screed, 10 ft.
+Base of every veneer wall.
+Priced per each. Material only, labor quoted separately.",Material,11.75,9.00,15,FALSE,,,TRUE
+Mfg Stone - Galvanized Lath Fasteners (staples/screws) (box),"Galvanized Lath Fasteners (staples/screws).
+~1 box per 300 sq ft.
+Priced per box. Material only, labor quoted separately.",Material,36.50,28.00,15,FALSE,,,TRUE
+"Paver - Concrete Pavers, Standard (sq ft)","Concrete Pavers, Standard.
+Add 5% waste (10% for herringbone or curves).
+Priced per sq ft. Material only, labor quoted separately.",Material,6.25,4.75,15,FALSE,,,TRUE
+"Paver - Concrete Pavers, Premium / Textured (sq ft)","Concrete Pavers, Premium / Textured.
+Add 5–10% waste.
+Priced per sq ft. Material only, labor quoted separately.",Material,11.00,8.50,15,FALSE,,,TRUE
+Paver - Permeable Pavers (sq ft),"Permeable Pavers.
+Requires open-graded base (no sand bedding).
+Priced per sq ft. Material only, labor quoted separately.",Material,11.75,9.00,15,FALSE,,,TRUE
+Paver - Clay Brick Pavers (sq ft),"Clay Brick Pavers.
+4.5 pavers per sq ft. Add 5% waste.
+Priced per sq ft. Material only, labor quoted separately.",Material,8.50,6.50,15,FALSE,,,TRUE
+"Paver - Paver Edge Restraint, 8 ft (each)","Paver Edge Restraint, 8 ft.
+Plus spikes every 12"".
+Priced per each. Material only, labor quoted separately.",Material,18.25,14.00,15,FALSE,,,TRUE
+"Paver - Edge Restraint Spikes 10"" (each)","Edge Restraint Spikes 10"".
+Priced per each. Material only, labor quoted separately.",Material,1.23,0.95,15,FALSE,,,TRUE
+Paver - Geotextile Fabric (sq ft),"Geotextile Fabric.
+Under base on clay or wet soil.
+Priced per sq ft. Material only, labor quoted separately.",Material,0.39,0.30,15,FALSE,,,TRUE
+"Paver - Paver / Wall Block Adhesive, 28 oz (tube)","Paver / Wall Block Adhesive, 28 oz.
+One tube per ~12 lin ft of cap.
+Priced per tube. Material only, labor quoted separately.",Material,13.00,10.00,15,FALSE,,,TRUE
+"Paver - Paver Sealer, 5 gal (pail)","Paver Sealer, 5 gal.
+Covers ~500–750 sq ft (2 coats).
+Priced per pail. Material only, labor quoted separately.",Material,228.00,175.00,15,FALSE,,,TRUE
+"Wall Block - Segmental Retaining Wall Block (pro, ~1 face sq ft) (block)","Segmental Retaining Wall Block (pro, ~1 face sq ft).
+1 block per face sq ft. Add 3% waste.
+Priced per block. Material only, labor quoted separately.",Material,15.00,11.50,15,FALSE,,,TRUE
+"Wall Block - Small Retaining Wall Block 4"" x 12"" (block)","Small Retaining Wall Block 4"" x 12"".
+~3 blocks per face sq ft. Garden walls under 2 ft.
+Priced per block. Material only, labor quoted separately.",Material,4.23,3.25,15,FALSE,,,TRUE
+Wall Block - Retaining Wall Cap (linear ft),"Retaining Wall Cap.
+Priced per linear ft. Material only, labor quoted separately.",Material,17.00,13.00,15,FALSE,,,TRUE
+Wall Block - Geogrid (sq ft),"Geogrid.
+Walls over 3 ft or per manufacturer chart.
+Priced per sq ft. Material only, labor quoted separately.",Material,1.43,1.10,15,FALSE,,,TRUE
+"Wall Block - Perforated Drain Pipe 4"" with Sock, 100 ft (roll)","Perforated Drain Pipe 4"" with Sock, 100 ft.
+Behind every retaining wall.
+Priced per roll. Material only, labor quoted separately.",Material,111.00,85.00,15,FALSE,,,TRUE
+Wall Block - Fire Pit Steel Ring Insert (each),"Fire Pit Steel Ring Insert.
+Priced per each. Material only, labor quoted separately.",Material,215.00,165.00,15,FALSE,,,TRUE
+Wall Block - Fire Pit Wall Block (block),"Fire Pit Wall Block.
+~36–48 block for a 3-course round pit.
+Priced per block. Material only, labor quoted separately.",Material,8.50,6.50,15,FALSE,,,TRUE
+"Chimney - Clay Flue Tile 8"" x 13"" x 24"" (each)","Clay Flue Tile 8"" x 13"" x 24"".
+Priced per each. Material only, labor quoted separately.",Material,41.50,32.00,15,FALSE,,,TRUE
+"Chimney - Clay Flue Tile 13"" x 13"" x 24"" (each)","Clay Flue Tile 13"" x 13"" x 24"".
+Priced per each. Material only, labor quoted separately.",Material,62.50,48.00,15,FALSE,,,TRUE
+"Chimney - Chimney Cap, Single Flue (stainless) (each)","Chimney Cap, Single Flue (stainless).
+Priced per each. Material only, labor quoted separately.",Material,150.00,115.00,15,FALSE,,,TRUE
+"Chimney - Chimney Cap, Multi-Flue (stainless, custom) (each)","Chimney Cap, Multi-Flue (stainless, custom).
+Get supplier quote with measurements.
+Priced per each. Material only, labor quoted separately.",Material,553.00,425.00,15,FALSE,,,TRUE
+"Chimney - Chimney Crown Sealant / Coating, 1 gal (each)","Chimney Crown Sealant / Coating, 1 gal.
+Covers 1–2 average crowns.
+Priced per each. Material only, labor quoted separately.",Material,124.00,95.00,15,FALSE,,,TRUE
+Chimney - Bond Break / Flue Expansion Foam (each),"Bond Break / Flue Expansion Foam.
+Priced per each. Material only, labor quoted separately.",Material,19.50,15.00,15,FALSE,,,TRUE
+Chimney - Chimney Counter-Flashing Kit (aluminum/steel) (each),"Chimney Counter-Flashing Kit (aluminum/steel).
+Priced per each. Material only, labor quoted separately.",Material,124.00,95.00,15,FALSE,,,TRUE
+"Chimney - Masonry Flashing Sealant, 10 oz (tube)","Masonry Flashing Sealant, 10 oz.
+NP1 or equal.
+Priced per tube. Material only, labor quoted separately.",Material,15.50,12.00,15,FALSE,,,TRUE
+"Steel-Flashing - Steel Angle Lintel 3.5"" x 3.5"" x 1/4"" (primed) (linear ft)","Steel Angle Lintel 3.5"" x 3.5"" x 1/4"" (primed).
+Min. 8"" bearing each side of opening.
+Priced per linear ft. Material only, labor quoted separately.",Material,14.25,11.00,15,FALSE,,,TRUE
+"Steel-Flashing - Steel Angle Lintel 4"" x 3.5"" x 5/16"" (primed) (linear ft)","Steel Angle Lintel 4"" x 3.5"" x 5/16"" (primed).
+Openings over 6 ft or heavier loads.
+Priced per linear ft. Material only, labor quoted separately.",Material,19.50,15.00,15,FALSE,,,TRUE
+"Steel-Flashing - Corrugated Brick Ties, box of 250 (box)","Corrugated Brick Ties, box of 250.
+1 tie per ~2.67 sq ft (16"" x 24"").
+Priced per box. Material only, labor quoted separately.",Material,54.50,42.00,15,FALSE,,,TRUE
+Steel-Flashing - Through-Wall Flashing (copper fabric/rubberized) (linear ft),"Through-Wall Flashing (copper fabric/rubberized).
+At base, lintels and sills.
+Priced per linear ft. Material only, labor quoted separately.",Material,5.75,4.50,15,FALSE,,,TRUE
+"Steel-Flashing - Stainless Drip Edge for Flashing, 10 ft (each)","Stainless Drip Edge for Flashing, 10 ft.
+Priced per each. Material only, labor quoted separately.",Material,36.50,28.00,15,FALSE,,,TRUE
+Steel-Flashing - Weep Vents (each),"Weep Vents.
+Every 24""–33"" along flashing.
+Priced per each. Material only, labor quoted separately.",Material,0.98,0.75,15,FALSE,,,TRUE
+"Steel-Flashing - Mortar Drop Mesh, 10 ft (each)","Mortar Drop Mesh, 10 ft.
+Keeps cavity weeps open.
+Priced per each. Material only, labor quoted separately.",Material,62.50,48.00,15,FALSE,,,TRUE
+Steel-Flashing - Stainless Helical Tie Bar 6 mm (linear ft),"Stainless Helical Tie Bar 6 mm.
+Crack stitching.
+Priced per linear ft. Material only, labor quoted separately.",Material,7.25,5.50,15,FALSE,,,TRUE
+Steel-Flashing - Helical Grout Cartridge (tube),"Helical Grout Cartridge.
+~8–10 lin ft of bar per tube.
+Priced per tube. Material only, labor quoted separately.",Material,31.25,24.00,15,FALSE,,,TRUE
+"Steel-Flashing - Masonry Anchors / Tapcons, box of 100 (box)","Masonry Anchors / Tapcons, box of 100.
+Priced per box. Material only, labor quoted separately.",Material,49.50,38.00,15,FALSE,,,TRUE
+"Clean-Seal - Masonry Cleaner (new brick, Sure Klean 600 or equal), 1 gal (each)","Masonry Cleaner (new brick, Sure Klean 600 or equal), 1 gal.
+Diluted, cleans ~300–500 sq ft.
+Priced per each. Material only, labor quoted separately.",Material,54.50,42.00,15,FALSE,,,TRUE
+"Clean-Seal - Efflorescence & Restoration Cleaner, 1 gal (each)","Efflorescence & Restoration Cleaner, 1 gal.
+Diluted, cleans ~200–400 sq ft.
+Priced per each. Material only, labor quoted separately.",Material,62.50,48.00,15,FALSE,,,TRUE
+"Clean-Seal - Muriatic Acid, 1 gal (each)","Muriatic Acid, 1 gal.
+Use diluted. Not for colored mortar.
+Priced per each. Material only, labor quoted separately.",Material,17.00,13.00,15,FALSE,,,TRUE
+"Clean-Seal - Silane/Siloxane Water Repellent, 5 gal (pail)","Silane/Siloxane Water Repellent, 5 gal.
+Covers ~500–1,000 sq ft depending on porosity.
+Priced per pail. Material only, labor quoted separately.",Material,293.00,225.00,15,FALSE,,,TRUE
+Clean-Seal - Plastic Sheeting / Drop Cloth 10 x 100 ft (roll),"Plastic Sheeting / Drop Cloth 10 x 100 ft.
+Protection.
+Priced per roll. Material only, labor quoted separately.",Material,62.50,48.00,15,FALSE,,,TRUE
+Clean-Seal - Painter's & Masking Tape (roll),"Painter's & Masking Tape.
+Priced per roll. Material only, labor quoted separately.",Material,10.50,8.00,15,FALSE,,,TRUE
+"Rental-Disposal - Dumpster Rental, 10 yd (each)","Dumpster Rental, 10 yd.
+Masonry debris is heavy: watch weight limits.
+Priced per each. Material only, labor quoted separately.",Material,683.00,525.00,15,FALSE,,,TRUE
+Rental-Disposal - Dump / Disposal Fee (ton),"Dump / Disposal Fee.
+Priced per ton. Material only, labor quoted separately.",Material,111.00,85.00,15,FALSE,,,TRUE
+Rental-Disposal - Scaffold Frame Set Rental (5 ft section) (week),"Scaffold Frame Set Rental (5 ft section).
+Per section per week, plus planks.
+Priced per week. Material only, labor quoted separately.",Material,58.50,45.00,15,FALSE,,,TRUE
+Rental-Disposal - Scaffold Plank Rental (week),"Scaffold Plank Rental.
+Priced per week. Material only, labor quoted separately.",Material,15.50,12.00,15,FALSE,,,TRUE
+Rental-Disposal - Plate Compactor Rental (day),"Plate Compactor Rental.
+Priced per day. Material only, labor quoted separately.",Material,150.00,115.00,15,FALSE,,,TRUE
+Rental-Disposal - Mortar Mixer Rental (day),"Mortar Mixer Rental.
+Priced per day. Material only, labor quoted separately.",Material,124.00,95.00,15,FALSE,,,TRUE
+Rental-Disposal - Masonry / Cut-Off Saw Rental (day),"Masonry / Cut-Off Saw Rental.
+Priced per day. Material only, labor quoted separately.",Material,137.00,105.00,15,FALSE,,,TRUE
+Rental-Disposal - Mini Excavator / Skid Steer Rental (day),"Mini Excavator / Skid Steer Rental.
+Plus delivery.
+Priced per day. Material only, labor quoted separately.",Material,553.00,425.00,15,FALSE,,,TRUE
+Rental-Disposal - Diamond Blade / Grinder Wear (repointing) (each),"Diamond Blade / Grinder Wear (repointing).
+Per ~300 sq ft repointed.
+Priced per each. Material only, labor quoted separately.",Material,84.50,65.00,15,FALSE,,,TRUE
+Rental-Disposal - Material Delivery Fee (each),"Material Delivery Fee.
+Supplier boom/flatbed delivery.
+Priced per each. Material only, labor quoted separately.",Material,124.00,95.00,15,FALSE,,,TRUE

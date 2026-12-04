@@ -12,6 +12,7 @@ module.exports = [
     unit: 'each',
     price: 0,
     scene: 'inspection',
+    duration: 60,
     scope:
       'A no-cost, no-obligation visit to look over your masonry and give you a written estimate.',
     includes: [
