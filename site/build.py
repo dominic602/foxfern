@@ -53,14 +53,15 @@ def mark(size=44, light=False, cls="mark"):
             f'<path d="M49 38L71 38L65.3 64.5L60 73L54.7 64.5Z" fill="{k}" stroke="{gap}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>'
             f'<rect x="57" y="30" width="6" height="7" rx="1" fill="{fg}"/><rect x="55" y="8" width="10" height="21" rx="5" fill="{fg}"/></svg>')
 
-def wordmark():
+def wordmark(light=False):
+    fg, acc = ("#1A1817", "#B4532F") if light else ("#F2EBDF", "#D9785A")
     return ('<svg class="word" viewBox="0 0 300 70" aria-hidden="true">'
-            '<text x="0" y="31" font-family="Cinzel, serif" font-weight="700" font-size="44" textLength="300" lengthAdjust="spacing" fill="#F2EBDF">LOMONACO</text>'
-            '<rect x="0" y="56.8" width="33" height="2.2" fill="#D9785A"/><rect x="267" y="56.8" width="33" height="2.2" fill="#D9785A"/>'
-            '<text x="150" y="69.8" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="34" textLength="210" lengthAdjust="spacing" fill="#D9785A">MASONRY</text></svg>')
+            f'<text x="0" y="31" font-family="Cinzel, serif" font-weight="700" font-size="44" textLength="300" lengthAdjust="spacing" fill="{fg}">LOMONACO</text>'
+            f'<rect x="0" y="56.8" width="33" height="2.2" fill="{acc}"/><rect x="267" y="56.8" width="33" height="2.2" fill="{acc}"/>'
+            f'<text x="150" y="69.8" text-anchor="middle" font-family="Cinzel, serif" font-weight="600" font-size="34" textLength="210" lengthAdjust="spacing" fill="{acc}">MASONRY</text></svg>')
 
-def lockup():
-    return f'<a class="brand" href="index.html" aria-label="{esc(C["brand"])} home">{mark(46)}{wordmark()}</a>'
+def lockup(light=False):
+    return f'<a class="brand" href="index.html" aria-label="{esc(C["brand"])} home">{mark(46, light=light)}{wordmark(light)}</a>'
 
 CHECK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PICK_ICONS = {
@@ -74,11 +75,30 @@ PICKS = [("chimney", "My chimney is leaking or crumbling", "chimney-restoration.
          ("stone", "My stone failed a moisture test", "stone-veneer-repair.html"),
          ("steps", "My steps or walls are cracking", "steps-stoops-walls.html")]
 
-# ------------------------------------------------------------------ IMAGES (renderings until project photos arrive)
-IMG = {
-    "chimney": "assets/img/brick-close.jpg", "repoint": "assets/img/brick-wide.jpg", "lime": "assets/img/relay.jpg",
-    "veneer": "assets/img/stone-wide.jpg", "veneer-repair": "assets/img/stone-close.jpg", "steps": "assets/img/brick-raking.jpg",
+# ------------------------------------------------------------------ PHOTOS
+# Real, freely licensed stock photos from Wikimedia Commons until project photos arrive.
+# Every file used is listed in PHOTOS with its credit; build_credits() turns that into photo-credits.html.
+PHOTOS = {
+    "hero":          ("A fieldstone farmhouse with red shutters in Bucks County, Pennsylvania", "Dyerstown Historic District, Bucks County PA", "Smallbones", "CC0 1.0", "https://commons.wikimedia.org/wiki/File:Dyerstown_HD_2_BucksCo_PA.jpg"),
+    "chimney":       ("A mason on scaffolding fitting copper flashing around a rebuilt brick chimney", "Mason fitting copper flashing at a rebuilt brick chimney", "U.S. National Park Service", "Public domain", "https://commons.wikimedia.org/wiki/File:NPS_mason_installs_copper_flashing_between_the_reconstructed_brick_chimney_and_the_soon_to_be_installed_cedar_roof._(0648403b-6dc3-4235-9dfd-7e7bbf6e075c).jpg"),
+    "repoint":       ("Red brick wall with worn joints being filled with fresh mortar", "Red brick wall with fresh mortar", "Shakko", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Red_brick_wall_with_rude_cement_(Moscow).JPG"),
+    "lime":          ("An 18th-century fieldstone house with red trim in Fallsington, Pennsylvania", "School Master's House, Fallsington PA", "Smallbones", "CC0 1.0", "https://commons.wikimedia.org/wiki/File:School_Masters_House_Fallsington_PA.jpg"),
+    "veneer":        ("A two-story stone house with black shutters in Lower Makefield, Pennsylvania", "1799 House, Lower Makefield Township PA", "Mr. Matté", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:1799_House,_Lower_Makefield_Township,_PA,_June_2025.jpg"),
+    "veneer-repair": ("A mason repairing a long stone wall", "Stone wall repairs", "Sam Wilson", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wall_repairs_in_Thomson_Bay.jpg"),
+    "steps":         ("A curved stone retaining wall beside a garden path", "Stone retaining wall and path", "Larry D. Moore", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Tyler_Texas_Rose_Garden_Stone_Patio_2019.jpg"),
+    "craft":         ("Bricklayers laying a new brick wall on a house addition", "Bricklayers at work on a house addition", "BRICKSTACKER", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Brick_Veneer.jpg"),
+    "craft2":        ("A mason setting a cut stone into a wall", "Masons setting stone", "Architect of the Capitol", "Public domain", "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_AOC_Masons.jpg"),
+    "g_farm":        ("A stone farmhouse in the Spring Valley historic district, Bucks County", "Stone farmhouse, Spring Valley, Bucks County PA", "Smallbones", "CC0 1.0", "https://commons.wikimedia.org/wiki/File:Spring_Valley_HD_BucksCo_PA.jpg"),
+    "g_joints":      ("Close-up of neat, freshly pointed mortar joints in red brick", "Freshly pointed brick joints", "Arend041", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Voegwerk_geknipt_1010129.jpg"),
+    "g_steps":       ("A dry-laid stone wall in a garden", "Stone garden wall", "RL0919", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Stone_wall_at_Cheekwood_Garden.png"),
+    "g_brick":       ("A Queen Anne brick house with front steps in Doylestown, Pennsylvania", "Clemans-Kirk House, Doylestown PA", "Bmzuckerman", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Queen_Anne_-_Doylestown,_PA_-_Clemans-Kirk_House_(1).jpg"),
 }
+def img(key, cls="", eager=False, sizes=""):
+    alt = PHOTOS[key][0]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
+GALLERY = ["g_farm", "g_joints", "g_brick", "g_steps", "lime", "veneer"]
+IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "lime", "veneer": "veneer", "veneer-repair": "veneer-repair", "steps": "steps"}
 
 # ------------------------------------------------------------------ SERVICES
 SERVICES = [
@@ -287,7 +307,7 @@ def nav(active=""):
 <header class="hdr">
  <div class="topbar"><div class="hdr-in"><span class="motto">{esc(C['motto'])}</span><span class="tb-r"><span class="tb-area">Montgomery · Bucks · Berks · Lehigh</span><a href="tel:{TEL}">{esc(C['phone'])}</a></span></div></div>
  <div class="mainbar"><div class="hdr-in">
-  {lockup()}
+  {lockup(light=True)}
   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Main">
    <div class="dd"><button class="navbtn" aria-expanded="false">Services <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
@@ -319,7 +339,7 @@ def footer():
     <li><a href="our-craft.html">Our craft</a></li><li><a href="masonry-cost-guide.html">Cost guide</a></li>
     <li><a href="free-masonry-inspection.html">Free inspection</a></li><li><a href="trade-partners.html">For the trades</a></li></ul></div>
   </div>
-  <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Registered under PA HICPA · Insured</span></div>
+  <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Registered under PA HICPA · Insured · <a href="photo-credits.html">Photo credits</a></span></div>
  </div>
 </footer>
 <div class="callbar"><a class="btn btn-ghost" href="tel:{TEL}">Call us</a><a class="btn btn-primary" href="{BOOK}">Free inspection</a></div>"""
@@ -395,13 +415,12 @@ def faq_block(faqs, title="Common questions", dark=False):
 
 def cta(title="Book a free masonry inspection", lede="We'll take a look, take photos and give you three written options. No cost, no pressure."):
     return f"""<section class="band keycta"><div class="wrap rv">
- {mark(120, cls="arch")}
  <h2>{esc(title)}</h2><p class="lede">{esc(lede)}</p>
  <div class="btns"><a class="btn btn-primary" href="{BOOK}">Book your free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div>
 </div></section>"""
 
 def service_cards(slugs=None):
-    return "".join(f"""<a class="svc rv" href="{s['slug']}.html"><img src="{s['img']}" alt="" loading="lazy" decoding="async">
+    return "".join(f"""<a class="svc rv" href="{s['slug']}.html"><div class="svc-img">{img(s['img'], sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 400px")}</div>
  <div class="svc-body"><h3>{esc(s['name'])}</h3><p>{esc(s['card'])}</p><span class="more">Learn more <span class="arrow">→</span></span></div></a>"""
         for s in [SVC[x] for x in (slugs or [x["slug"] for x in SERVICES])])
 
@@ -414,11 +433,12 @@ def materials():
 def checks(items):
     return '<ul class="checks">' + "".join(f"<li>{CHECK}<span>{esc(i)}</span></li>" for i in items) + "</ul>"
 
-def phero(h1, lede, crumbs, img, buttons=True):
+def phero(h1, lede, crumbs, photo, buttons=True):
     cr = '<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in crumbs)
     b = f'<div class="btns"><a class="btn btn-primary" href="{BOOK}">Free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C["phone"])}</a></div>' if buttons else ""
-    return f"""<section class="phero"><div class="bg" style="background-image:url('{img}')"></div>
- <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav><h1>{h1}</h1><p class="lede">{esc(lede)}</p>{b}</div></section>"""
+    return f"""<section class="phero"><div class="wrap phero-grid">
+ <div><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav><h1>{h1}</h1><p class="lede">{esc(lede)}</p>{b}</div>
+ <div class="phero-img">{img(photo, eager=True)}</div></div></section>"""
 
 def inspection_form(partner=False):
     opts = "".join(f'<label><input type="checkbox" name="service" value="{esc(s["nav"])}"> {esc(s["nav"])}</label>' for s in SERVICES)
@@ -441,34 +461,31 @@ def inspection_form(partner=False):
 def build_home():
     towns = "".join(f'<a class="chip" href="{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS)
     prices = "".join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in HOME_PRICES)
-    picks = "".join(f'<a class="pick" href="{u}">{PICK_ICONS[i]}<span>{esc(t)}</span><span class="arrow" aria-hidden="true">→</span></a>' for i, t, u in PICKS)
-    gal = [("assets/img/brick-wide.jpg", "Brick, repointed"), ("assets/img/stone-close.jpg", "Fieldstone with lime joints"),
-           ("assets/img/brick-close.jpg", "Chimney brick"), ("assets/img/stone-wide.jpg", "Stone veneer"), ("assets/img/brick-raking.jpg", "New mortar joints")]
-    gal_html = "".join(f'<figure><img src="{s}" alt="{esc(c)}" loading="lazy" decoding="async"><figcaption>{esc(c)}</figcaption></figure>' for s, c in gal)
+    picks = "".join(f'<a class="pick" href="{u}"><span class="ic">{PICK_ICONS[i]}</span><span class="t">{esc(t)}</span><span class="arrow" aria-hidden="true">→</span></a>' for i, t, u in PICKS)
+    gal_keys = [k for k in GALLERY if os.path.exists(os.path.join(HERE, f"assets/img/{k}.jpg"))]
+    gal_html = "".join(f'<figure>{img(k, sizes="400px")}<figcaption>{esc(PHOTOS[k][1])}</figcaption></figure>' for k in gal_keys)
+    trust = "".join(f"<li>{CHECK}{esc(t)}</li>" for t in ("Free inspection with photos", "Firm written price", "Family owned &amp; insured"))
+    trust = trust.replace("&amp;amp;", "&amp;")
     body = f"""
 <section class="hero" aria-label="Introduction">
- <picture class="hero-media"><source media="(max-width: 760px)" srcset="assets/img/hero-arch-m.jpg"><img src="assets/img/hero-arch.jpg" alt="A brick arch with a stone keystone in low evening sun" fetchpriority="high"></picture>
- <div class="hero-in">
-  <div class="hero-copy">
-   <p class="kicker">Family-owned masonry · Montgomery &amp; Bucks County</p>
-   <h1>Made to be <em>leaned on.</em></h1>
-   <p class="lede">Chimney repair, brick repointing and stone work for Southeastern Pennsylvania homes, done the old way, by hand.</p>
-   <div class="btns"><a class="btn btn-primary" href="{BOOK}">Get a free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div>
+ <div class="wrap">
+  <div class="hero-grid">
+   <div class="hero-copy">
+    <p class="kicker">Family-owned masonry · Montgomery &amp; Bucks County, PA</p>
+    <h1>Chimney, brick &amp; stone repair <em>made to be leaned on.</em></h1>
+    <p class="lede">We fix chimneys, repoint brick and repair stone on Southeastern Pennsylvania homes. The mason who looks at your house is the mason who does the work.</p>
+    <div class="btns"><a class="btn btn-primary" href="{BOOK}">Get a free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div>
+    <ul class="trust">{trust}</ul>
+   </div>
+   <div class="hero-photo">{img("hero", eager=True)}
+    <div class="badge">{mark(38, light=True)}<div><b>Free inspection</b><span>Photos and three written options</span></div></div></div>
   </div>
   <div class="picker"><p class="picker-q">What needs fixing?</p><div class="picks">{picks}</div></div>
  </div>
 </section>
 
-<section class="band light intro">
- <div class="wrap split even">
-  <div class="rv"><p class="label">Who we are</p><h2>A family name on every wall</h2></div>
-  <div class="rv"><p class="lede">Lomonaco Masonry is a family business. The mason who looks at your home is the mason who does the work. We use the right materials for your house, take our time, and stand behind every joint.</p>
-  <a class="textlink" href="our-craft.html">How we work <span class="arrow">→</span></a></div>
- </div>
-</section>
-
 <section class="band" id="services">
- <div class="wrap">{section_head("What we do", "Our services", "We focus on the work that takes real skill: chimneys, mortar and stone.")}
+ <div class="wrap">{section_head("What we do", "Our services", "Chimneys, mortar and stone. The work that takes real skill.")}
   <div class="g3">{service_cards()}</div></div>
 </section>
 
@@ -477,23 +494,24 @@ def build_home():
   <div class="g3 steps">{steps3()}</div></div>
 </section>
 
-<section class="band stone">
- <div class="wrap split">
-  <div class="rv">{section_head("Quality materials", "What goes into the wall matters", "Good masonry starts with the right materials for your house.")}</div>
-  <div class="mats">{materials()}</div>
- </div>
-</section>
-
 <section class="band">
- <div class="wrap">
-  <div class="gal-head rv"><div><p class="label">Our work</p><h2>Laid by hand</h2></div>
-   <div class="gal-nav" data-gal="gal"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div></div>
-  <div class="gal rv" id="gal" tabindex="0" aria-label="Project gallery">{gal_html}</div>
-  <p class="note">Renderings shown until project photos are added.</p>
+ <div class="wrap split mid">
+  <div class="rv mat-photo">{img("craft")}</div>
+  <div class="rv">{section_head("Quality materials", "What goes into the wall matters", "A family name is on every wall, so we use the right materials for your house and take our time.")}
+   <div class="mats">{materials()}</div>
+   <a class="textlink" href="our-craft.html" style="margin-top:12px">How we work <span class="arrow">→</span></a></div>
  </div>
 </section>
 
-<section class="band light tight">
+<section class="band light">
+ <div class="wrap">
+  <div class="gal-head rv"><div><p class="label">Homes we care for</p><h2>Built to last. Worth keeping.</h2></div>
+   <div class="gal-nav" data-gal="gal"><button class="prev" aria-label="Previous">←</button><button class="next" aria-label="Next">→</button></div></div>
+  <div class="gal rv" id="gal" tabindex="0" aria-label="Photos of local brick and stone homes">{gal_html}</div>
+ </div>
+</section>
+
+<section class="band tight">
  <div class="wrap costmini rv">
   <div><p class="label">Cost guide</p><h2>What does masonry cost?</h2><p class="muted">A few typical prices in our area. Every inspection comes with a firm written price.</p>
    <a class="textlink" href="masonry-cost-guide.html">See the full cost guide <span class="arrow">→</span></a></div>
@@ -501,19 +519,19 @@ def build_home():
  </div>
 </section>
 
-<section class="band stone tight">
+<section class="band light tight">
  <div class="wrap center rv"><p class="label">Where we work</p><h2>Close to home</h2>
   <p class="lede muted" style="margin:0 auto 28px">We stay within about 40 minutes of our shop, so we spend the day on your wall, not in traffic.</p>
   <div class="chips">{towns}</div></div>
 </section>
 
-{faq_block(HOME_FAQ)}
+{faq_block(HOME_FAQ, dark=True)}
 {cta()}
 """
     return page("index.html", "Lomonaco Masonry | Chimney Repair, Brick Repointing & Stone Work in Montgomery & Bucks County, PA",
                 "Family-owned masonry in Southeastern PA: chimney repair and rebuilds, brick and lime mortar repointing, and stone veneer done right. Free inspection.",
                 body, schemas=[business_schema(), faq_schema(HOME_FAQ)],
-                preload='<link rel="preload" as="image" href="assets/img/hero-arch.jpg" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/hero-arch-m.jpg" media="(max-width: 760px)">\n')
+                preload='<link rel="preload" as="image" href="assets/img/hero.jpg" imagesrcset="assets/img/hero-800.jpg 800w, assets/img/hero.jpg 1600w" imagesizes="(max-width: 860px) 100vw, 50vw">\n')
 
 def build_service(s):
     steps = "".join(f'<div class="step4 rv"><span class="num">{i}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, (h, p) in enumerate(s["steps"], 1))
@@ -530,7 +548,7 @@ def build_service(s):
  <div class="rv pricecard"><span>{esc(s['cost'][0])}</span><b>{esc(s['cost'][1])}</b><a class="textlink" href="masonry-cost-guide.html">See the cost guide <span class="arrow">→</span></a></div>
 </div></section>
 {faq_block(s['faqs'], dark=True)}
-<section class="band"><div class="wrap">{section_head("More services", "Other work we do")}<div class="g3">{service_cards(rel)}</div></div></section>
+<section class="band light"><div class="wrap">{section_head("More services", "Other work we do")}<div class="g3">{service_cards(rel)}</div></div></section>
 {cta()}
 """
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"],
@@ -556,8 +574,8 @@ def build_town(t):
  <div class="rv"><p class="lede">{esc(t['intro'])}</p><p class="muted">{esc(t['note'])}</p></div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("Most requested", f"What we do most in {t['name']}")}<div class="g3">{service_cards(t['work'])}</div></div></section>
-{faq_block(faqs, dark=True)}
-<section class="band light tight"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><div class="chips light">{others}</div></div></section>
+{faq_block(faqs)}
+<section class="band tight"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><div class="chips">{others}</div></div></section>
 {cta(title=f"Free inspection in {t['name']}")}
 """
     return page(f'{t["slug"]}.html', f"Masonry Contractor in {place} | Chimney, Repointing & Stone | Lomonaco Masonry",
@@ -568,11 +586,11 @@ def build_areas():
     a = "".join(f'<a class="chip" href="{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS if not t.get("hub"))
     b = "".join(f'<a class="chip" href="{t["slug"]}.html">{esc(t["name"])} <small>{esc(t["county"])}</small></a>' for t in TOWNS if t.get("hub"))
     body = phero("Where we work", "Montgomery and Bucks County every week, and larger projects in Berks County and the Lehigh Valley.",
-                 [("Home", "index.html"), ("Service areas", "")], "assets/img/stone-wide.jpg", buttons=False)
+                 [("Home", "index.html"), ("Service areas", "")], "veneer", buttons=False)
     body += f"""
 <section class="band light"><div class="wrap narrow center">
- <div class="rv"><p class="label">Every week</p><h2>Montgomery &amp; Bucks County</h2><div class="chips light">{a}</div></div>
- <div class="rv" style="margin-top:64px"><p class="label">Larger projects</p><h2>Berks &amp; Lehigh</h2><p class="muted">Some of the oldest homes in Pennsylvania. We take on full repointing and chimney rebuilds here.</p><div class="chips light">{b}</div></div>
+ <div class="rv"><p class="label">Every week</p><h2>Montgomery &amp; Bucks County</h2><div class="chips">{a}</div></div>
+ <div class="rv" style="margin-top:64px"><p class="label">Larger projects</p><h2>Berks &amp; Lehigh</h2><p class="muted">Some of the oldest homes in Pennsylvania. We take on full repointing and chimney rebuilds here.</p><div class="chips">{b}</div></div>
 </div></section>
 {cta()}
 """
@@ -592,7 +610,7 @@ def build_cost():
             ("Do you offer financing?", "Yes, on projects over $3,000."),
             ("Will the price change once you start?", "Your written price is the price. If we uncover hidden damage, we stop, show you photos and agree on any change in writing first.")]
     body = phero("Masonry cost guide", "Typical prices for masonry work in Southeastern Pennsylvania. Your free inspection comes with a firm written price.",
-                 [("Home", "index.html"), ("Cost guide", "")], "assets/img/brick-wide.jpg")
+                 [("Home", "index.html"), ("Cost guide", "")], "repoint")
     body += f"""
 <section class="band light"><div class="wrap narrow">
  {section_head("2026 prices", "Typical costs in our area", "These are ranges for work done properly. Your home may fall above or below.")}
@@ -600,7 +618,7 @@ def build_cost():
  <p class="note rv" style="margin-top:18px">$750 minimum job · Financing on projects over $3,000</p>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What changes the price", "Four things that matter")}<div class="g4">{dr}</div></div></section>
-{faq_block(faqs, dark=True)}
+{faq_block(faqs)}
 {cta(title="Get your firm price, free")}
 """
     return page("masonry-cost-guide.html", "Masonry Cost Guide 2026: Chimney, Repointing & Stone Prices in SE PA | Lomonaco Masonry",
@@ -610,7 +628,7 @@ def build_cost():
 def build_craft():
     vals = "".join(f'<div class="value rv"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in VALUES)
     body = phero("Our craft", "Family is the keystone. It's in our logo, and it's how we run every job.",
-                 [("Home", "index.html"), ("Our craft", "")], "assets/img/relay.jpg")
+                 [("Home", "index.html"), ("Our craft", "")], "craft")
     body += f"""
 <section class="band light"><div class="wrap split even">
  <div class="rv"><p class="label">Our story</p><h2>Old-world work, done the right way</h2></div>
@@ -618,8 +636,8 @@ def build_craft():
  <p class="muted">We do it differently. We match mortar to your brick, build chimney crowns that shed water, and photograph the hidden layers. The mason who prices your job is on your job until it's done.</p></div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What we build on", "Our values", center=True)}<div class="g3 values">{vals}</div></div></section>
-<section class="band stone"><div class="wrap split">
- <div class="rv">{section_head("Quality materials", "The right materials for your house")}</div>
+<section class="band light"><div class="wrap split">
+ <div class="rv">{section_head("Quality materials", "The right materials for your house")}<div class="mat-photo">{img("craft2")}</div></div>
  <div class="mats">{materials()}</div></div></section>
 {cta()}
 """
@@ -629,7 +647,7 @@ def build_craft():
 
 def build_inspection():
     body = phero("Free masonry inspection", "We look at your chimney, brick, stone and mortar, then send photos and three written options.",
-                 [("Home", "index.html"), ("Free inspection", "")], "assets/img/brick-close.jpg", buttons=False)
+                 [("Home", "index.html"), ("Free inspection", "")], "chimney", buttons=False)
     body += f"""
 <section class="band light"><div class="wrap split">
  <div class="rv"><p class="label">What we check</p><h2>A real inspection, not a sales visit</h2>
@@ -637,7 +655,7 @@ def build_inspection():
   <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p></div>
  <div class="rv formcard"><h2>Request your inspection</h2>{inspection_form()}</div>
 </div></section>
-<section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}<div class="g3 steps dark">{steps3()}</div></div></section>
+<section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}<div class="g3 steps">{steps3()}</div></div></section>
 """
     return page("free-masonry-inspection.html", "Free Masonry Inspection | Montgomery & Bucks County, PA | Lomonaco Masonry",
                 "Book a free masonry inspection: chimney, brick, stone and mortar checked, with photos and three written options.",
@@ -650,7 +668,7 @@ def build_partners():
            ("Roofers", "Chimney masonry and flashing that ties into your roof work.")]
     cards = "".join(f'<div class="step4 rv"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in who)
     body = phero("For sweeps, inspectors and realtors", "We don't compete for your customers. Send us the masonry your reports find, and we'll take good care of it.",
-                 [("Home", "index.html"), ("For the trades", "")], "assets/img/brick-raking.jpg", buttons=False)
+                 [("Home", "index.html"), ("For the trades", "")], "craft2", buttons=False)
     body += f"""
 <section class="band light"><div class="wrap">{section_head("Who we work with", "Built to be referred")}<div class="g4">{cards}</div></div></section>
 <section class="band"><div class="wrap split">
@@ -660,6 +678,16 @@ def build_partners():
     return page("trade-partners.html", "For Chimney Sweeps, Home Inspectors & Realtors | Lomonaco Masonry",
                 "Masonry partner for chimney sweeps, home inspectors, realtors and roofers in SE PA. Written prices within 48 hours for pre-sale repairs.",
                 body, active="partners", schemas=[crumbs_schema([("Home", ""), ("For the trades", "trade-partners.html")])])
+
+def build_credits():
+    used = [k for k in PHOTOS if os.path.exists(os.path.join(HERE, f"assets/img/{k}.jpg"))]
+    rows = "".join(f'<li>{img(k, sizes="120px")}<div><b>{esc(PHOTOS[k][1])}</b><br>Photo: {esc(PHOTOS[k][2])} · {esc(PHOTOS[k][3])} · <a href="{esc(PHOTOS[k][4])}" rel="nofollow">Source on Wikimedia Commons</a></div></li>' for k in used)
+    body = f"""<section class="band"><div class="wrap narrow">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Photo credits</span></nav>
+ <h1>Photo credits</h1>
+ <p class="lede">Until our own project photos are ready, this site uses real photographs shared under free licenses on Wikimedia Commons. They show the kinds of homes and work we do, not our own projects. Thank you to the photographers.</p>
+ <ul class="credits">{rows}</ul></div></section>"""
+    return page("photo-credits.html", "Photo Credits | Lomonaco Masonry", "Credits and licenses for the photographs used on this site.", body)
 
 def build_extras(paths):
     today = datetime.date.today().isoformat()
@@ -691,7 +719,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "assets/img"), exist_ok=True)
     built = [build_home()] + [build_service(s) for s in SERVICES]
     built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
-    built += [build_town(t) for t in TOWNS]
+    built += [build_town(t) for t in TOWNS] + [build_credits()]
     build_extras(built)
     print(f"Built {len(built)} pages.")
     for k, v in PLACEHOLDERS.items():

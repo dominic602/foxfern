@@ -9,11 +9,10 @@ All the copy, pricing, towns and FAQs live in `build.py`. Change them there, the
 
 The build lists every placeholder that still needs a real value: phone, email, domain, HICPA number, booking link and form endpoint.
 
-## Adding photos
-The service cards, gallery and page headers use rendered placeholder stills in `assets/img/`. To swap in a real photo, replace a file and keep its name (`brick-close.jpg`, `brick-wide.jpg`, `relay.jpg`, `stone-wide.jpg`, `stone-close.jpg`, `brick-raking.jpg`). To give a service its own photo, edit the `IMG` map in `build.py`. When real photos are in, remove the "Renderings shown…" notes on the home page.
+## Photos
+Every photo is a real photograph from Wikimedia Commons under a free license (CC0, public domain, CC BY or CC BY-SA). The `PHOTOS` table in `build.py` lists each file with its photographer, license and source, and the build turns that table into `photo-credits.html`, which the footer links to. CC BY and CC BY-SA photos must keep that credit for as long as they're on the site.
 
-## Hero image
-`assets/img/hero-arch.jpg` (desktop) and `hero-arch-m.jpg` (phones) are original renders of a brick arch with a limestone keystone, made with `tools/hero-image/` (`node render.js out.jpg width height cx cy viewHeight`). To use a real photo instead, replace both files and keep the same names. A wide photo works best with its subject on the right, and a tall phone crop with its subject at the top.
+Each photo comes in two sizes in `assets/img/`: `name.jpg` (1600px wide) and `name-800.jpg` (800px wide). To use your own project photo, save both sizes under the same name, then update its line in `PHOTOS` with a new description and your own credit. The home hero is `hero.jpg`. Remake `og.jpg` (1200x630) from your new hero for link previews.
 
 ## SEO built in
 - Service pages target the keywords in the competition plan (repointing, chimney rebuild, stone veneer repair). Town pages cover the Tier A towns plus Berks and Lehigh hubs.
