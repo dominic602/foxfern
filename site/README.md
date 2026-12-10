@@ -19,6 +19,14 @@ Each photo comes in two sizes in `assets/img/`: `name.jpg` (large) and `name-800
 ## Drawings
 `art.py` holds the hand-drawn line art: the tools (trowel, level, plumb bob, jointer, hammer, brick, bucket, clipboard, lime sack, fieldstone, flashing), the folding rule under the hero, the round maker's stamp, and the stone-wall county map with Linfield pinned. They are plain SVG and take the brand colors from `site.css`.
 
+## Publishing to Hostinger
+`python3 build.py` writes the site and copies only the public files into `dist/` (pages, `assets/`, `robots.txt`, `sitemap.xml`, `llms.txt`, `.htaccess` and `404.html`). Upload the contents of `dist/` into the domain's `public_html` folder. The build scripts and notes are not uploaded.
+
+Pre-launch: `prelaunch` in `CONFIG` is `True`, so every page tells search engines not to index it and `robots.txt` lists no sitemap. The site can sit on the live domain for review without Google picking up the placeholder phone number. On launch day:
+1. Set the real phone, email, booking link and form endpoint in `CONFIG`.
+2. Set `prelaunch` to `False`, run the build and upload `dist/` again.
+3. In hPanel, turn on Force HTTPS for lomonacomasonry.com, then submit `https://www.lomonacomasonry.com/sitemap.xml` in Google Search Console.
+
 ## SEO built in
 - Service pages target the keywords in the competition plan (repointing, chimney rebuild, stone veneer repair). Town pages cover the Tier A towns plus Berks and Lehigh hubs.
 - JSON-LD on the pages: HomeAndConstructionBusiness, Service, FAQPage and BreadcrumbList.

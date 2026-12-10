@@ -16,7 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = {
     "brand": "Lomonaco Masonry",
     "motto": "Made to be leaned on",
-    "site_url": "https://www.lomonacomasonry.com",   # TODO: final domain
+    "site_url": "https://www.lomonacomasonry.com",
+    "prelaunch": True,   # True = search engines are told not to index the site yet. Set to False on launch day.
     "phone": "(267) 555-0142",                         # TODO: real business number
     "email": "hello@lomonacomasonry.com",              # TODO: real inbox
     "street": "1153 Main St", "city": "Linfield", "region": "PA",
@@ -26,7 +27,7 @@ CONFIG = {
     "form_endpoint": "",  # TODO: form backend (Formspree, Housecall Pro webhook, etc.); blank = form asks people to call
     "google_profile": "", # TODO: Google Business Profile URL (adds sameAs)
 }
-PLACEHOLDERS = {"site_url": "lomonacomasonry.com", "phone": "555-", "email": "lomonacomasonry.com"}
+PLACEHOLDERS = {"phone": "555-", "email": "hello@lomonacomasonry.com"}  # the email may be real once the mailbox exists
 
 C = CONFIG
 TEL = "+1" + "".join(ch for ch in C["phone"] if ch.isdigit())
@@ -423,7 +424,7 @@ def page(path, title, desc, body, active="", schemas=(), preload=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+{'<meta name="robots" content="noindex, nofollow">' + chr(10) if C["prelaunch"] or path == "404.html" else ""}{'<base href="/">' + chr(10) if path == "404.html" else ""}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(C['brand'])}">
@@ -775,11 +776,49 @@ def build_credits():
  <ul class="credits">{rows}</ul></div></section>"""
     return page("photo-credits.html", "Photo Credits | Lomonaco Masonry", "Credits and licenses for the photographs used on this site.", body)
 
+def build_404():
+    body = f"""<section class="band"><div class="wrap narrow center">
+ <p class="label">Page not found</p><h1>That page isn't here</h1><span class="mline" aria-hidden="true"><i></i></span>
+ <p class="lede" style="margin-top:22px">The link may be old, or the page may have moved. Everything we do is one click away.</p>
+ <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div>
+</div></section>"""
+    return page("404.html", "Page not found | Lomonaco Masonry", "This page could not be found.", body)
+
+def build_dist():
+    """Copy only the public files into dist/, ready to upload to the host (sources and notes stay behind)."""
+    import shutil, glob
+    dist = os.path.join(HERE, "dist")
+    shutil.rmtree(dist, ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, "assets"), os.path.join(dist, "assets"))
+    for f in glob.glob(os.path.join(HERE, "*.html")) + [os.path.join(HERE, n) for n in ("robots.txt", "sitemap.xml", "llms.txt", ".htaccess")]:
+        shutil.copy2(f, dist)
+    return sum(len(fs) for _, _, fs in os.walk(dist))
+
 def build_extras(paths):
     today = datetime.date.today().isoformat()
     urls = "".join(f'<url><loc>{C["site_url"]}/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod></url>\n' for p in paths)
     open(os.path.join(HERE, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
-    open(os.path.join(HERE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {C['site_url']}/sitemap.xml\n")
+    # Before launch the pages carry a noindex tag; crawlers must still be allowed in to see it, so no Disallow here.
+    sitemap_line = "" if C["prelaunch"] else f"\nSitemap: {C['site_url']}/sitemap.xml\n"
+    open(os.path.join(HERE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n{sitemap_line}")
+    # Apache / LiteSpeed settings for Hostinger shared hosting
+    open(os.path.join(HERE, ".htaccess"), "w").write("""DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml text/plain application/xml
+</IfModule>
+""")
     svc = "\n".join(f"- [{s['name']}]({C['site_url']}/{s['slug']}.html): {s['card']}" for s in SERVICES)
     prices = "\n".join(f"- {a}: {b}" for a, b in PRICE_TABLE)
     open(os.path.join(HERE, "llms.txt"), "w").write(f"""# {C['brand']}
@@ -808,7 +847,9 @@ if __name__ == "__main__":
     built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
     built += [build_town(t) for t in TOWNS] + [build_credits()]
     build_extras(built)
-    print(f"Built {len(built)} pages.")
+    build_404()
+    print(f"Built {len(built)} pages, plus 404.html. {build_dist()} files ready to upload in dist/.")
+    if C["prelaunch"]: print("  PRE-LAUNCH: pages are marked noindex. Set prelaunch to False on launch day.")
     for k, v in PLACEHOLDERS.items():
         if v in C[k]: print(f"  PLACEHOLDER still in use: {k} = {C[k]}")
     for k in ("booking_url", "form_endpoint", "google_profile"):
