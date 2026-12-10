@@ -424,6 +424,7 @@ def page(path, title, desc, body, active="", schemas=(), preload=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 {'<meta name="robots" content="noindex, nofollow">' + chr(10) if C["prelaunch"] or path == "404.html" else ""}{'<base href="/">' + chr(10) if path == "404.html" else ""}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">

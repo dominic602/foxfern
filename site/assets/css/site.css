@@ -429,6 +429,7 @@ a:hover .arrow{transform:translateX(4px)}
 }
 
 /* reveal: each piece settles into its course */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.svc,.svc img,.pick,.btn,.bcta{transition:none}}
+/* hidden only when scripts run, so the content never depends on them */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.svc,.svc img,.pick,.btn,.bcta{transition:none}}
