@@ -250,7 +250,7 @@ EXTRA = {
      "p": ["Indoor stone doesn't face the weather, but it still needs the right base, like cement board or lath on a solid wall, "
            "and a wall that can carry the weight.",
            "Around fireplaces, the stone has to keep the clearances the fireplace maker and the building code require. Indoor work is a good "
-           "winter project, and often easier to schedule."]},
+           "winter project, and often easier to schedule. See [stone fireplaces and indoor stone](stone-fireplaces.html)."]},
   ],
   "options_head": ("Three common projects", "Tell us what you have in mind, and we'll price it in writing, with photos of every hidden layer as we build."),
   "tip": "Walk around any house with stone and look at the bottom edge. If the stone runs right into the soil, mulch or patio, there's nowhere for water to get out.",
@@ -410,6 +410,147 @@ EXTRA = {
     ("How soon can we use new steps?", "Usually light foot traffic after a few days. Mortar keeps getting stronger for weeks, and we'll tell you "
      "exactly when it's safe."),
     ("Do I need a permit to rebuild my steps?", "Some townships require one. Check with yours. We build to the code either way."),
+  ],
+},
+# ------------------------------------------------------------------ STONE FIREPLACES & INDOOR STONE
+"stone-fireplaces": {
+  "tool": "stone",
+  "glance": [("Typical cost", "$22–$40 per sq ft"), ("Time on site", "A fireplace surround often takes a few days"),
+             ("Kinds", "Natural, thin natural and manufactured"), ("Best season", "Any time. It's indoor work.")],
+  "intro": "A stone fireplace changes how a whole room feels. It's also a lot of weight on one wall, right next to a lot of heat. "
+           "Here's what goes into indoor stone that looks right and stays put.",
+  "learn": [
+    {"id": "reface", "h": "Putting stone over an old brick fireplace",
+     "p": ["Most fireplace makeovers start with dated brick. In many cases the stone can go right over it, so nothing has to be torn out.",
+           "Clean, unpainted brick can usually take stone directly. Painted or sealed brick needs metal lath and a scratch coat first, so the "
+           "mortar has something to grip. Loose or cracked brick gets fixed before anything covers it."]},
+    {"id": "kinds-of-stone", "h": "Natural, thin or manufactured stone?",
+     "terms": [("Full natural stone", "Real stone, several inches thick. It's heavy, so indoors it needs a footing or a solid ledge to sit on. "
+                                      "It suits new masonry fireplaces more than makeovers."),
+               ("Thin natural stone", "Real stone sawn to about an inch thick. It's light enough to go on a wall with the right base, and it looks "
+                                      "like the real thing because it is."),
+               ("Manufactured stone", "Concrete cast and colored to look like stone. It's light and usually costs the least. Some brands look far "
+                                      "more convincing than others, so see samples in person.")],
+     "p2": ["We bring samples to your house, because stone looks different under your own lights than it does in a showroom."]},
+    {"id": "behind-the-stone", "h": "What's behind indoor stone",
+     "p": ["Indoor stone doesn't face the weather, but it still needs a base that holds it and a wall that can carry it:"],
+     "list": ["**Brick or block:** clean, unpainted masonry can take stone directly.",
+              "**Drywall or wood:** covered with cement board, or with metal lath fastened into the studs and a scratch coat.",
+              "**Painted or sealed surfaces:** lath goes on first, so the mortar can grip.",
+              "**Full-thickness stone:** it sits on a footing or ledge, not just the wall."]},
+    {"id": "fireplace-safety", "h": "Heat, clearances and inserts",
+     "p": ["Stone doesn't burn, which is why it works so well around a fireplace. The things near it can, like wood mantels, trim and the wall behind them.",
+           "Every fireplace, insert and wood stove comes with the maker's required clearances, and the building code adds its own. We follow both, "
+           "and we'll tell you if your mantel plans need to change. If we see problems with the firebox or chimney, we'll say so before we cover "
+           "anything up. See [chimney repair](chimney-restoration.html)."]},
+    {"id": "design", "h": "Stone, joints, hearths and mantels",
+     "p": ["A few choices make the biggest difference in how it looks:"],
+     "list": ["**Stone style:** stacked ledgestone, fieldstone, river rock or cut stone. Fieldstone suits a lot of older homes around here.",
+              "**Joints:** tight, dry-stacked joints look modern. Wider mortar joints look traditional.",
+              "**Height:** just around the opening, or all the way to the ceiling.",
+              "**Hearth:** a raised stone hearth, or a single slab of bluestone or flagstone at floor level.",
+              "**Mantel:** a wood beam or a stone shelf, set to the clearances your fireplace needs."]},
+    {"id": "winter", "h": "Why winter is a good time to do it",
+     "p": ["Indoor stone isn't held up by cold weather, so it's one of the few masonry jobs that runs all winter. "
+           "It's a good time to get on the calendar, and to have it done before you're using the room every day."]},
+  ],
+  "options_head": ("Three common projects", "Tell us what you have in mind. We'll bring stone samples and price it in writing."),
+  "tip": "Take a straight-on phone photo of your fireplace wall, with a door or a tape measure in the shot for scale. It's a great start for "
+         "picking a style at your free in-home visit.",
+  "options": [
+    ("Reface", "You have a brick fireplace you're tired of.",
+     "Stone over the existing brick surround, often with a new hearth and mantel."),
+    ("Full wall", "You want the fireplace to be the room's centerpiece.",
+     "Stone from floor to ceiling across the chimney breast, with a raised or flush hearth."),
+    ("Accent wall", "You want stone without a fireplace.",
+     "A stone feature wall in a living room, kitchen, bar or finished basement."),
+  ],
+  "cost_drivers": ["Natural or manufactured stone", "How many square feet, and how high it goes",
+                   "Prep: painted brick, drywall or repairs before the stone goes on", "Hearth and mantel choices"],
+  "ask": ["What will the stone be attached to, and is that right for my wall?", "What clearances does my fireplace or insert need?",
+          "Can I see the stone in my room before I decide?", "Where will you cut the stone, and how will you keep dust down?",
+          "Will you lay the stone out before setting it, so the pattern looks right?"],
+  "flags": ["Stone stuck over painted brick with no lath", "A wood mantel set without checking the fireplace's clearances",
+            "Stone cut indoors with a dry saw", "Same-size stones lined up in rows, which looks fake",
+            "Mortar smeared across the stone faces"],
+  "care": ["Dust the stone with a soft brush or a vacuum brush attachment.", "Clean soot with water and a mild soap, and test a hidden spot first.",
+           "Skip acid cleaners and pressure washers.", "Keep the fireplace maker's clearances when you decorate the mantel.",
+           "Have your chimney sweep check the fireplace once a year."],
+  "faqs_more": [
+    ("Can stone go on a basement wall?", "Yes, on a dry wall. If the wall gets damp, the moisture gets fixed first, because stone won't hide it for long."),
+    ("Can you match stone already in my house?", "Often, yes, by finding the same stone or blending close matches. We bring samples to hold up against it."),
+    ("Do you install fireplaces or gas inserts?", "No. We do the stone and masonry. Your fireplace or stove shop installs the unit, and we work around it."),
+    ("Is it messy?", "Some, but we keep it contained. Floors and furniture are covered, stone is cut outside, and we clean up at the end of every day."),
+    ("Do I need a permit?", "Rules vary by township. Facing an existing wall often needs nothing, while a new fireplace or structural changes can. "
+     "Check with yours, and we'll give you the details they ask for."),
+  ],
+},
+# ------------------------------------------------------------------ LINTEL & CRACK REPAIR (ad landing page, not in the menu)
+"lintel-crack-repair-montgomery-county-pa": {
+  "tool": "level",
+  "glance": [("Typical cost", "From $750 per opening"), ("Time on site", "Often a day or two per opening"),
+             ("Where", "All of Montgomery County"), ("Best season", "Mild days, or book the inspection now")],
+  "intro": "Cracks above windows and doors are one of the most common things we see on brick homes in Montgomery County. "
+           "Most of the time, a rusting steel lintel is behind them. Here's how to tell, and what the fix looks like.",
+  "learn": [
+    {"id": "what-is-a-lintel", "h": "What a lintel does",
+     "p": ["A lintel is the beam that carries the brick over a window or door. On most brick homes built in the last hundred years or so, "
+           "it's a steel angle hidden behind the bottom row of brick, with just its edge showing.",
+           "Steel and water don't mix. When water gets to the lintel through cracked joints or missing flashing, it starts to rust."]},
+    {"id": "rust-jacking", "h": "Why rust cracks brick",
+     "p": ["Rust takes up far more room than the steel it came from. As a lintel rusts, it swells and pushes the brick above it up and out. "
+           "Masons call this rust jacking.",
+           "It shows up in a few ways:"],
+     "list": ["**A horizontal crack** in the mortar just above the lintel",
+              "**Stair-step cracks** running up and out from the top corners of a window or door",
+              "**Rust stains** or flaking steel along the edge above the opening",
+              "**A lintel that sags** or brick that bulges over the opening",
+              "**Windows or doors that stick** or no longer close easily"]},
+    {"id": "other-cracks", "h": "Other cracks in brick walls",
+     "p": ["Not every crack is a lintel. Cracks also come from settling, from freeze-thaw, and from hard cement patches on soft old brick. "
+           "Bricks with their faces popping off (spalling) are usually soaking up water and freezing.",
+           "Small cracks that aren't growing can often be repointed. Larger cracks can be tied back together with stainless steel helical bars, "
+           "set into the joints across the crack. If a crack keeps growing, is wider than about a quarter inch, or the wall is bulging, we'll "
+           "tell you to have a structural engineer look first. That's the honest call, and it protects you."]},
+    {"id": "the-fix", "h": "How a lintel is replaced",
+     "list": ["**Support the wall:** the brick above the opening is shored up so nothing moves.",
+              "**Remove the brick:** we take out the brick over the lintel, saving good brick to reuse.",
+              "**Replace the steel:** a new galvanized or primed and painted steel lintel goes in, sitting well onto the brick at each end.",
+              "**Flash it:** flashing over the lintel, with weep holes, sends water back out instead of onto the steel.",
+              "**Rebuild and match:** the brick goes back in with mortar matched to your wall, then the joint at the window is sealed."]},
+    {"id": "home-sales", "h": "On your home inspection report?",
+     "p": ["Rusted lintels and stair-step cracks show up on a lot of inspection reports in our area. We can usually look within a few days and give "
+           "you a written price you can use in negotiations. [See how we work with the trades](trade-partners.html)."]},
+  ],
+  "options_head": ("Repair, restore or rebuild?", "Your inspection comes with written options like these, with photos of what we found."),
+  "tip": "Stand back from each window and look at the brick just above it. A crack running along the top, rust stains, or a stair-step "
+         "crack from a corner are worth a closer look before winter freezes make them worse.",
+  "options": [
+    ("Repair", "Cracks are small and the lintel is only lightly rusted.",
+     "We clean and paint the exposed steel, repoint the cracks and seal the joint at the window."),
+    ("Replace", "The lintel is swelling, sagging or rusted through.",
+     "New steel lintel with flashing and weep holes, and the brick above rebuilt to match."),
+    ("Stitch and repoint", "Cracks run through the wall, but there's no lintel problem.",
+     "Stainless steel helical bars across the crack, then the joints repointed to match."),
+  ],
+  "cost_drivers": ["How many windows and doors need lintels", "How wide each opening is, and how high up",
+                   "How much brick has to come out, and whether it can be reused", "Matching older brick and mortar"],
+  "ask": ["Is the crack caused by the lintel, settling or something else?", "Will you replace the lintel, or just paint and caulk it?",
+          "Will you add flashing and weep holes over the new lintel?", "Can you reuse my brick, or match it?",
+          "Should an engineer look at this first?"],
+  "flags": ["Caulk or mortar smeared over a crack with the rusty lintel left in place", "A new lintel with no flashing over it",
+            "Hard gray cement used on soft older brick", "Cracks filled without anyone checking why they formed"],
+  "care": ["Keep gutters clear so water doesn't pour down the wall over windows.", "Keep the sealant joint at the top of each window in good shape.",
+           "Repoint open joints early, before water reaches the steel.", "Look at your lintels every spring, when freeze-thaw damage shows."],
+  "faqs_more": [
+    ("How much does lintel replacement cost?", "It depends on the width of the opening and how much brick comes out. Most single windows start "
+     "around $750, and several openings on one visit cost less each. The free inspection gets you a firm written price."),
+    ("Can a rusted lintel just be painted?", "If the rust is only on the surface and hasn't started pushing the brick, cleaning and painting it can "
+     "buy years. Once it's swelling or cracking the brick, it needs replacing."),
+    ("Is a stair-step crack serious?", "It depends what's causing it and whether it's still moving. Many are from lintels or old settling and are "
+     "straightforward to fix. If it's growing or wider than about a quarter inch, an engineer should look first."),
+    ("Can you do this in winter?", "Lintel work needs mild weather for the mortar to cure, so we schedule it for warmer stretches. The inspection "
+     "and written price can happen any time."),
   ],
 },
 }

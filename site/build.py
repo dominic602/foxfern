@@ -137,7 +137,8 @@ def img(key, cls="", eager=False, sizes=""):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
 GALLERY = ["stone-barn", "lehigh-oven", "bucks-springvalley", "mont-pottsgrove2", "berks-oley", "lehigh-a"]
-IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst"}
+IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst",
+       "fireplace": "craft2", "lintel": "repoint"}  # fireplace and lintel use stand-ins until their own photos are added
 
 # ------------------------------------------------------------------ SERVICES
 SERVICES = [
@@ -215,7 +216,7 @@ SERVICES = [
    "cost": ("Stone veneer usually runs", "$22–$40 per sq ft installed"),
    "faqs": [("Is stone veneer a moisture problem?", "Only when it's installed without drainage and flashing. Built correctly, it performs well. Many problems in our area come from shortcuts behind the stone."),
             ("Can stone go over my siding?", "No. Siding has to come off so we can check the wall and build the layers underneath properly."),
-            ("Do you do indoor stone and fireplaces?", "Yes. Indoor work is a good winter project and is often easier to schedule.")]},
+            ("Do you do indoor stone and fireplaces?", "Yes. Indoor work is a good winter project and is often easier to schedule. See [stone fireplaces and indoor stone](stone-fireplaces.html).")]},
   {"slug": "stone-veneer-repair", "img": IMG["veneer-repair"], "name": "Stone Veneer Repair", "nav": "Stone veneer repair",
    "navsub": "After a failed moisture test",
    "title": "Stone Veneer Repair After Failed Moisture Tests, SE PA | Lomonaco Masonry",
@@ -251,8 +252,50 @@ SERVICES = [
    "faqs": [("Can you match the brick on my house?", "Usually, yes. We find matching new brick or reuse good brick from the old steps."),
             ("Do you build big retaining walls or patios?", "We build smaller garden and retaining walls. For big walls and patios, we can recommend a hardscaper we trust."),
             ("Is there a minimum job size?", "Yes, $750.")]},
+  {"slug": "stone-fireplaces", "img": IMG["fireplace"], "name": "Stone Fireplaces & Indoor Stone", "nav": "Stone fireplaces",
+   "navsub": "Fireplace makeovers, accent walls",
+   "title": "Stone Fireplaces & Indoor Stone Walls in Montgomery County, PA | Lomonaco Masonry",
+   "desc": "",
+   "h1": "Stone fireplaces and indoor stone",
+   "lede": "We put natural or manufactured stone over tired brick fireplaces, build floor-to-ceiling stone walls, and set hearths and accent walls, all indoors and all winter long.",
+   "card": "Stone fireplace makeovers and indoor accent walls, set by hand.",
+   "signs_title": "What we build indoors",
+   "signs": ["Stone over an old brick fireplace", "Floor-to-ceiling stone fireplace walls", "Raised stone hearths and bluestone hearth slabs",
+             "Stone accent walls in living rooms, kitchens and basements", "Stone around wood stoves and fireplace inserts"],
+   "steps": [("Plan it with you", "We look at the wall, the fireplace and the floor, and bring stone samples to hold up in your room."),
+             ("Prep the wall", "Old brick is cleaned, or the wall gets cement board or metal lath, so the stone has a solid base."),
+             ("Lay out and set", "We lay the stone out on the floor first, then set each piece with joints that suit the style."),
+             ("Protect and clean", "Floors and furniture are covered, stone is cut outside, and we clean up every day.")],
+   "good": "We cut stone outside with a wet saw, not in your living room, so the dust stays out of your house.",
+   "cost": ("Indoor stone usually runs", "$22–$40 per sq ft"),
+   "rel": ["stone-veneer", "chimney-restoration", "steps-stoops-walls"],
+   "faqs": [("Can you put stone over my brick fireplace?", "Usually, yes. Clean, unpainted brick can often take stone directly. Painted or sealed brick gets metal lath and a scratch coat first, so the mortar has something to grip."),
+            ("Is stone safe around a gas or wood insert?", "Stone itself doesn't burn, but the fireplace or insert maker sets clearances for everything around the opening, like the mantel and trim. We follow those instructions and the building code."),
+            ("How long does a fireplace makeover take?", "A typical fireplace surround takes a few days on site. Floor-to-ceiling walls with a new hearth take longer. You get a schedule with your written price.")]},
 ]
 from content_services import EXTRA, FIN_FAQ
+
+# Ad landing pages: built like service pages, but kept out of the menu, footer and home page.
+LANDING = [
+  {"slug": "lintel-crack-repair-montgomery-county-pa", "img": IMG["lintel"], "name": "Lintel & Brick Crack Repair", "nav": "Lintel & crack repair",
+   "navsub": "",
+   "title": "Lintel Replacement & Brick Crack Repair in Montgomery County, PA | Lomonaco Masonry",
+   "h1": "Lintel and brick crack repair in Montgomery County",
+   "lede": "Cracks above your windows? Rusted steel lintels, stair-step cracks and popped bricks, fixed at the cause and matched to your wall.",
+   "card": "Rusted lintels, stair-step cracks and spalled brick, fixed at the cause.",
+   "signs": ["A crack running along the top of a window or door", "Stair-step cracks from the corners of windows",
+             "Rust stains or flaking steel above an opening", "Brick faces flaking or popping off", "A window or door that has started to stick"],
+   "steps": [("Find the cause", "We check whether it's the lintel, settling or water, and show you photos."),
+             ("Support the wall", "Brick over the opening is shored up before anything comes out."),
+             ("Replace and flash", "New steel lintel, with flashing and weep holes so water gets back out."),
+             ("Rebuild and match", "Brick and mortar matched to your wall, and the window joint sealed.")],
+   "good": "Caulking over a crack hides it for a season. If a rusting lintel caused it, the crack comes back. We fix the steel.",
+   "cost": ("Lintel replacement usually starts at", "$750 per opening"),
+   "rel": ["brick-repointing", "historic-lime-repointing", "chimney-restoration"],
+   "faqs": [("Do you work all over Montgomery County?", "Yes. We're based in Linfield and work across the county, from Pottstown and Collegeville to Lansdale, Ambler and the Main Line."),
+            ("What is a lintel?", "The beam that carries the brick over a window or door. On most brick homes it's a steel angle hidden behind the bottom row of brick."),
+            ("Why is there a crack above my window?", "Most often a rusting steel lintel is swelling and pushing the brick up. Settling and freeze-thaw can cause cracks too. The free inspection tells you which.")]},
+]
 SVC_DESC = {
   "chimney-restoration": "Chimney crown replacement, repointing and rebuilds in Montgomery & Bucks County, PA. Warning signs, your options, typical costs and 0% financing.",
   "brick-repointing": "Brick and stone repointing (tuckpointing) in Montgomery, Bucks, Berks and Lehigh County, PA. How deep joints should go, mortar types, costs and 0% financing.",
@@ -260,8 +303,14 @@ SVC_DESC = {
   "stone-veneer": "Natural and manufactured stone veneer installed with drainage and flashing in Bucks & Montgomery County, PA. What goes behind the stone, costs, 0% financing.",
   "stone-veneer-repair": "Stone veneer repair after a failed moisture test in SE PA. What the test means, where water gets in, targeted vs full repair, 48-hour prices, 0% financing.",
   "steps-stoops-walls": "Brick and stone steps, stoops and garden walls in Montgomery & Bucks County, PA. Why steps crack, frost-proof footings, materials, costs and 0% financing.",
+  "stone-fireplaces": "Stone fireplace makeovers, stone over brick fireplaces and indoor accent walls in Montgomery County, PA. Stone choices, clearances, costs and 0% financing.",
+  "lintel-crack-repair-montgomery-county-pa": "Rusted steel lintel replacement and brick crack repair in Montgomery County, PA. Why cracks form over windows, how lintels are replaced, costs and 0% financing.",
 }
 for _s in SERVICES:
+    _s.update(EXTRA[_s["slug"]])
+    _s["desc"] = SVC_DESC[_s["slug"]]
+    _s["faqs"] = _s["faqs"] + _s["faqs_more"] + [FIN_FAQ]
+for _s in LANDING:
     _s.update(EXTRA[_s["slug"]])
     _s["desc"] = SVC_DESC[_s["slug"]]
     _s["faqs"] = _s["faqs"] + _s["faqs_more"] + [FIN_FAQ]
@@ -670,7 +719,7 @@ def build_home():
 def build_service(s):
     nav_l = s["nav"].split(" (")[0]
     steps = "".join(f'<div class="step4 rv"><span class="num">{ROMAN[i-1]}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, (h, p) in enumerate(s["steps"], 1))
-    rel = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
+    rel = s.get("rel") or [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
     glance = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in s["glance"])
     toc_items = [(t["id"], t["h"]) for t in s["learn"]] + [("options", "Your options"), ("process", "How we do it"), ("hiring", "Hiring a mason"),
                  ("cost", "Cost and financing"), ("care", "Making it last"), ("faq", "Questions")]
@@ -981,7 +1030,7 @@ Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "assets/img"), exist_ok=True)
-    built = [build_home()] + [build_service(s) for s in SERVICES]
+    built = [build_home()] + [build_service(s) for s in SERVICES] + [build_service(s) for s in LANDING]
     built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
     built += [build_town(t) for t in TOWNS] + [build_credits()]
     build_extras(built)
