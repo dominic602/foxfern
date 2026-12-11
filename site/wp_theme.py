@@ -182,7 +182,9 @@ def build():
     asset_v = digest(glob.glob(os.path.join(OUT, "assets", "css", "*")) + glob.glob(os.path.join(OUT, "assets", "js", "*")))
     open(os.path.join(OUT, "version.php"), "w").write(
         "<?php\n// Written by site/wp_theme.py. LM_SETUP_VERSION changes when page content changes, which updates the pages.\n"
-        f"define( 'LM_VERSION', '{asset_v}' );\ndefine( 'LM_SETUP_VERSION', '{setup_v}' );\n")
+        f"define( 'LM_VERSION', '{asset_v}' );\ndefine( 'LM_SETUP_VERSION', '{setup_v}' );\n"
+        "// Every lead form on the site emails this address (CONFIG email in build.py), whatever is set in WordPress.\n"
+        f"define( 'LM_LEAD_EMAIL', '{build.C['email']}' );\n")
     open(os.path.join(OUT, "style.css"), "w").write(f"""/*
 Theme Name: Lomonaco Masonry
 Description: The Lomonaco Masonry website design. Made to be leaned on. Built from site/build.py and site/wp_theme.py; styles live in assets/css/site.css.

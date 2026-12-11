@@ -393,30 +393,60 @@ function lm_request() {
 	$lines[] = 'Sent from: ' . $from;
 	$body = implode( "\n", $lines );
 
+	// Which form sent it: the page's address, e.g. free-masonry-inspection or chimney-stone-repair.
+	$page = $from ? trim( (string) wp_parse_url( $from, PHP_URL_PATH ), '/' ) : '';
+	$page = $page ? $page : 'home page';
+	$offer = $v( 'offer_code' );
+	if ( $v( 'role' ) ) {
+		$subject = 'New trade referral: ' . $name . ' (' . $v( 'role' ) . ')';
+	} elseif ( $offer ) {
+		$subject = 'New offer request: ' . $name . ' (' . $page . ', code ' . $offer . ')';
+	} else {
+		$subject = 'New inspection request: ' . $name . ' (' . $page . ')';
+	}
+
+	// Every lead goes to the business inbox (LM_LEAD_EMAIL, set in the site build). An address chosen
+	// under Settings > General gets a copy too.
+	$lead = defined( 'LM_LEAD_EMAIL' ) ? sanitize_email( LM_LEAD_EMAIL ) : '';
+	$copy = sanitize_email( (string) get_option( 'lm_form_to' ) );
+	$to   = $lead ? array( $lead ) : array( $copy ? $copy : get_option( 'admin_email' ) );
+	if ( $lead && $copy && strtolower( $copy ) !== strtolower( $lead ) ) {
+		$to[] = $copy;
+	}
+
+	// Send from the business address on this domain, not the server's own noreply address,
+	// which mail filters treat as spam.
+	$sender  = ( defined( 'LM_LEAD_EMAIL' ) && LM_LEAD_EMAIL ) ? LM_LEAD_EMAIL : $to[0];
+	$headers = array( 'From: Lomonaco Masonry Website <' . $sender . '>' );
+	if ( $email ) {
+		$headers[] = 'Reply-To: ' . $name . ' <' . $email . '>';
+	}
+	$envelope = function ( $mailer ) use ( $sender ) {
+		$mailer->Sender = $sender; // envelope sender (Return-Path) on the same domain
+	};
+	add_action( 'phpmailer_init', $envelope );
+	$sent = wp_mail( $to, $subject, $body, $headers );
+	remove_action( 'phpmailer_init', $envelope );
+
 	wp_insert_post( array(
 		'post_type'    => 'lm_request',
 		'post_status'  => 'private',
-		'post_title'   => $name . ' · ' . $phone,
+		'post_title'   => $name . ' · ' . $phone . ( $sent ? '' : ' · email not sent' ),
 		'post_content' => esc_html( $body ),
 	) );
 
-	$to      = get_option( 'lm_form_to' );
-	$to      = $to ? $to : get_option( 'admin_email' );
-	$headers = $email ? array( 'Reply-To: ' . $name . ' <' . $email . '>' ) : array();
-	wp_mail( $to, 'New inspection request: ' . $name, $body, $headers );
-
-	wp_send_json_success();
+	wp_send_json_success( array( 'mailed' => (bool) $sent ) );
 }
 add_action( 'admin_post_nopriv_lm_request', 'lm_request' );
 add_action( 'admin_post_lm_request', 'lm_request' );
 
 add_action( 'admin_init', function () {
 	register_setting( 'general', 'lm_form_to', array( 'type' => 'string', 'sanitize_callback' => 'sanitize_email' ) );
-	add_settings_field( 'lm_form_to', 'Inspection requests go to', function () {
+	add_settings_field( 'lm_form_to', 'Also send website leads to', function () {
 		printf(
 			'<input type="email" name="lm_form_to" id="lm_form_to" value="%s" class="regular-text"><p class="description">%s</p>',
 			esc_attr( get_option( 'lm_form_to' ) ),
-			'Email address for the website&rsquo;s inspection form. Blank means the Administration Email Address above. Every request is also saved under Requests in this dashboard.'
+			'Every lead form on the website always emails ' . esc_html( defined( 'LM_LEAD_EMAIL' ) ? LM_LEAD_EMAIL : get_option( 'admin_email' ) ) . '. An address here gets a copy too. Every request is also saved under Requests in this dashboard.'
 		);
 	}, 'general', 'default', array( 'label_for' => 'lm_form_to' ) );
 } );
