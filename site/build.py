@@ -27,6 +27,9 @@ CONFIG = {
     "booking_url": "",    # TODO: Housecall Pro online-booking link; blank = use the site's inspection form
     "form_endpoint": "",  # static copy only (Formspree etc.); on WordPress the theme saves and emails requests itself
     "google_profile": "", # TODO: Google Business Profile URL (adds sameAs)
+    # Financing offer, shown on the home, service, area and cost pages. Fine print: TODO replace with the lender's approved wording.
+    "fin_rate": "0%", "fin_term": "24 months",
+    "fin_fine": "With approved credit through our lending partner. Not everyone qualifies. Ask us for the full terms before you sign.",
 }
 PLACEHOLDERS = {"phone": "555-", "email": "hello@lomonacomasonry.com"}  # warns if a placeholder comes back
 
@@ -37,7 +40,18 @@ YEAR = datetime.date.today().year
 esc = html.escape
 ADDRESS = f'{C["street"]}, {C["city"]}, {C["region"]}' + (f' {C["zip"]}' if C["zip"] else "")
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(ADDRESS)
-ROMAN = ["I", "II", "III", "IV", "V", "VI"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+FIN_LINE = f'{C["fin_rate"]} financing for {C["fin_term"]}'
+
+def rich(t):
+    """Our own copy: escape it, then allow **bold** and [text](page.html) links."""
+    t = esc(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+
+def plain(t):
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1", t)
 import art
 
 # ------------------------------------------------------------------ BRAND MARKS
@@ -238,6 +252,19 @@ SERVICES = [
             ("Do you build big retaining walls or patios?", "We build smaller garden and retaining walls. For big walls and patios, we can recommend a hardscaper we trust."),
             ("Is there a minimum job size?", "Yes, $750.")]},
 ]
+from content_services import EXTRA, FIN_FAQ
+SVC_DESC = {
+  "chimney-restoration": "Chimney crown replacement, repointing and rebuilds in Montgomery & Bucks County, PA. Warning signs, your options, typical costs and 0% financing.",
+  "brick-repointing": "Brick and stone repointing (tuckpointing) in Montgomery, Bucks, Berks and Lehigh County, PA. How deep joints should go, mortar types, costs and 0% financing.",
+  "historic-lime-repointing": "Lime mortar repointing for pre-1940 brick and fieldstone homes in SE PA. Why cement damages old brick, NHL vs lime putty, costs and 0% financing.",
+  "stone-veneer": "Natural and manufactured stone veneer installed with drainage and flashing in Bucks & Montgomery County, PA. What goes behind the stone, costs, 0% financing.",
+  "stone-veneer-repair": "Stone veneer repair after a failed moisture test in SE PA. What the test means, where water gets in, targeted vs full repair, 48-hour prices, 0% financing.",
+  "steps-stoops-walls": "Brick and stone steps, stoops and garden walls in Montgomery & Bucks County, PA. Why steps crack, frost-proof footings, materials, costs and 0% financing.",
+}
+for _s in SERVICES:
+    _s.update(EXTRA[_s["slug"]])
+    _s["desc"] = SVC_DESC[_s["slug"]]
+    _s["faqs"] = _s["faqs"] + _s["faqs_more"] + [FIN_FAQ]
 SVC = {s["slug"]: s for s in SERVICES}
 
 # ------------------------------------------------------------------ TOWNS
@@ -311,6 +338,7 @@ HOME_FAQ = [
   ("My house is old. Does that change anything?", "Yes. Homes built before about 1940 usually need soft lime mortar. Hard modern mortar can crack old brick. We check this at every inspection."),
   ("What happens at the free inspection?", "We look at your chimney, brick, stone and mortar, take photos, and send you three written options with prices. No pressure."),
   ("What areas do you serve?", "We're based in Linfield and work all over Montgomery County. We also work in Bucks, Lehigh and Berks County."),
+  FIN_FAQ,
 ]
 
 PRICE_TABLE = [
@@ -461,9 +489,9 @@ def section_head(label, title, lede="", center=False):
     l = f'<p class="lede muted">{esc(lede)}</p>' if lede else ""
     return f'<div class="shead rv{" center" if center else ""}"><p class="label">{esc(label)}</p><h2>{title}</h2><span class="mline" aria-hidden="true"><i></i></span>{l}</div>'
 
-def faq_block(faqs, title="Common questions", dark=False):
+def faq_block(faqs, title="Common questions", dark=False, sid=""):
     items = "".join(f'<details><summary>{esc(q)}</summary><div class="a">{a}</div></details>' for q, a in faqs)
-    return f"""<section class="band {'stone' if dark else 'light'}"><div class="wrap narrow">
+    return f"""<section class="band {'stone' if dark else 'light'}"{f' id="{sid}"' if sid else ''}><div class="wrap narrow">
  {section_head("Questions", title)}<div class="faq rv">{items}</div></div></section>"""
 
 def cta(title="Book a free masonry inspection", lede="We'll take a look, take photos and give you three written options. No cost, no pressure."):
@@ -491,9 +519,30 @@ def materials():
 def checks(items):
     return '<ul class="checks">' + "".join(f"<li>{CHECK}<span>{esc(i)}</span></li>" for i in items) + "</ul>"
 
-def phero(h1, lede, crumbs, photo, buttons=True):
+def finchip(href="#financing"):
+    return (f'<a class="finchip" href="{href}"><b>{esc(C["fin_rate"])}</b><span>financing for {esc(C["fin_term"])}</span>'
+            f'<small>with approved credit</small></a>')
+
+def fin_band(sid="financing", lede="Masonry problems grow while they wait. Fix it now, before water does more damage, and spread the cost over two years."):
+    return f"""<section class="band finband" id="{sid}"><div class="wrap fin-in">
+ <div class="fin-badge rv" aria-hidden="true"><span class="fin-top">Financing</span><b>{esc(C['fin_rate'])}</b><span class="fin-term">for {esc(C['fin_term'])}</span></div>
+ <div class="rv"><p class="label">Pay over time</p><h2>{esc(FIN_LINE)}</h2><p class="lede">{esc(lede)}</p><p class="fine">{esc(C['fin_fine'])}</p></div>
+ <div class="fin-btns rv"><a class="btn btn-primary" href="{BOOK}">Book a free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Ask about financing</a></div>
+</div></section>"""
+
+def fincard():
+    return f"""<div class="fincard rv"><div class="fc-num" aria-hidden="true">{esc(C['fin_rate'])}</div><div>
+ <h3>{esc(FIN_LINE)}</h3><p>Fix it now, before the damage spreads, and pay over two years.</p><p class="fine">{esc(C['fin_fine'])}</p>
+ <a class="textlink" href="{BOOK}">Ask at your free inspection <span class="arrow">→</span></a></div></div>"""
+
+XMARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+def flags(items):
+    return '<ul class="flags">' + "".join(f"<li>{XMARK}<span>{rich(i)}</span></li>" for i in items) + "</ul>"
+
+def phero(h1, lede, crumbs, photo, buttons=True, fin=None):
     cr = '<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in crumbs)
     b = f'<div class="btns"><a class="btn btn-primary" href="{BOOK}">Free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C["phone"])}</a></div>' if buttons else ""
+    if fin: b += finchip(fin)
     return f"""<section class="phero"><div class="wrap phero-grid">
  <div><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav><h1>{h1}</h1><p class="lede">{esc(lede)}</p>{b}</div>
  <div class="phero-img">{img(photo, eager=True)}</div></div></section>"""
@@ -532,7 +581,7 @@ def build_home():
     gal = [k for k in GALLERY if os.path.exists(os.path.join(HERE, f"assets/img/{k}.jpg"))]
     gal_html = "".join(f'<figure class="rv">{img(k, sizes="(max-width: 760px) 50vw, 600px" if n == 0 else "(max-width: 760px) 50vw, 300px")}'
                        f'<figcaption><b>{esc(PHOTOS[k][1])}</b><span>{esc(PHOTOS[k][5])}</span></figcaption></figure>' for n, k in enumerate(gal))
-    trust = "".join(f"<li>{t}</li>" for t in ("Free inspection with photos", "Firm written price", "Family owned &amp; insured"))
+    trust = "".join(f"<li>{t}</li>" for t in ("Free inspection with photos", "Firm written price", esc(FIN_LINE), "Family owned &amp; insured"))
     cards = [SVC[x["slug"]] for x in SERVICES]
     def card(s):
         return service_cards([s["slug"]])
@@ -596,6 +645,7 @@ def build_home():
    <p class="est-foot">Yours is written down before we start.</p></div>
  </div>
 </section>
+{fin_band()}
 
 <section class="band light">
  <div class="wrap areas">
@@ -615,20 +665,60 @@ def build_home():
                 preload='<link rel="preload" as="image" href="assets/img/mont-pottsgrove.jpg" imagesrcset="assets/img/mont-pottsgrove-800.jpg 800w, assets/img/mont-pottsgrove.jpg 1600w" imagesizes="(max-width: 860px) 100vw, 50vw">\n')
 
 def build_service(s):
+    nav_l = s["nav"].split(" (")[0]
     steps = "".join(f'<div class="step4 rv"><span class="num">{ROMAN[i-1]}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, (h, p) in enumerate(s["steps"], 1))
     rel = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
-    body = phero(esc(s["h1"]), s["lede"], [("Home", "index.html"), (s["nav"], "")], s["img"])
+    glance = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in s["glance"])
+    toc_items = [(t["id"], t["h"]) for t in s["learn"]] + [("options", "Your options"), ("process", "How we do it"), ("hiring", "Hiring a mason"),
+                 ("cost", "Cost and financing"), ("care", "Making it last"), ("faq", "Questions")]
+    toc = "".join(f'<li><a href="#{i}">{esc(h)}</a></li>' for i, h in toc_items)
+    def topic(t):
+        out = f'<div class="topic rv" id="{t["id"]}"><h2>{esc(t["h"])}</h2>'
+        out += "".join(f"<p>{rich(x)}</p>" for x in t.get("p", []))
+        if t.get("list"): out += '<ul class="pl">' + "".join(f"<li>{rich(x)}</li>" for x in t["list"]) + "</ul>"
+        if t.get("terms"): out += '<dl class="terms">' + "".join(f"<div><dt>{esc(a)}</dt><dd>{rich(b)}</dd></div>" for a, b in t["terms"]) + "</dl>"
+        out += "".join(f"<p>{rich(x)}</p>" for x in t.get("p2", []))
+        return out + "</div>"
+    opts = "".join(f'<div class="opt rv"><span class="num">{ROMAN[i]}</span><h3>{esc(n)}</h3><p class="when">Best when: {esc(w)}</p><p>{esc(d)}</p></div>'
+                   for i, (n, w, d) in enumerate(s["options"]))
+    opt_title, opt_lede = s.get("options_head", ("Repair, restore or rebuild?",
+        "Your inspection comes with written options like these, so you can choose what fits your house and your budget."))
+    drivers = "".join(f"<li>{esc(d)}</li>" for d in s["cost_drivers"])
+    tips = "".join(f"<li>{rich(t)}</li>" for t in s["care"])
+    near = "".join(f'<a class="chip" href="{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS if t.get("hub"))
+    near += "".join(f'<a class="chip" href="{t["slug"]}.html">{esc(t["name"])}</a>' for t in TOWNS if not t.get("hub"))
+    faqs = s["faqs"]
+    body = phero(esc(s["h1"]), s["lede"], [("Home", "index.html"), (s["nav"], "")], s["img"], fin="#cost")
     body += f"""
-<section class="band light"><div class="wrap split even">
- <div class="rv"><p class="label">{'Good to know' if s.get('signs_title') else 'Signs to look for'}</p><h2>{esc(s.get('signs_title', 'Do you need this?'))}</h2></div>
+<section class="band light tight"><div class="wrap"><p class="label rv">At a glance</p><dl class="glance rv">{glance}</dl></div></section>
+<section class="band"><div class="wrap split even">
+ <div class="rv"><p class="label">{'Good to know' if s.get('signs_title') else 'Signs to look for'}</p><h2>{esc(s.get('signs_title', 'Do you need this?'))}</h2>
+  <p class="muted">Not sure? A free inspection answers it, with photos of what we find.</p></div>
  <div class="rv">{checks(s['signs'])}</div>
 </div></section>
-<section class="band"><div class="wrap">{section_head("Our process", "How we do it")}<div class="g4">{steps}</div></div></section>
-<section class="band light tight"><div class="wrap split even">
- <div class="rv"><p class="label">Worth knowing</p><p class="big">{esc(s['good'])}</p></div>
- <div class="rv pricecard"><span>{esc(s['cost'][0])}</span><b>{esc(s['cost'][1])}</b><a class="textlink" href="masonry-cost-guide.html">See the cost guide <span class="arrow">→</span></a></div>
+<section class="band light"><div class="wrap guide">
+ <aside class="toc" aria-label="On this page"><p class="label">On this page</p><ol>{toc}</ol><div class="toc-art" aria-hidden="true">{art.TOOLS[s['tool']]()}</div></aside>
+ <article class="prose">
+  <div class="rv"><p class="label">A homeowner's guide</p><p class="lede">{esc(s['intro'])}</p>
+  <div class="callout"><p class="label">Worth knowing</p><p>{esc(s['good'])}</p></div></div>
+  {"".join(topic(t) for t in s["learn"])}
+  <div class="tipnote rv"><p class="label">Try this at home</p><p>{esc(s['tip'])}</p></div>
+ </article>
 </div></section>
-{faq_block(s['faqs'], dark=True)}
+<section class="band" id="options"><div class="wrap">{section_head("Your options", esc(opt_title), opt_lede)}<div class="g3">{opts}</div></div></section>
+<section class="band light" id="process"><div class="wrap">{section_head("Our process", "How we do it")}<div class="g4">{steps}</div></div></section>
+<section class="band" id="hiring"><div class="wrap">{section_head("Hiring a mason", "Questions to ask before you hire anyone", "A good mason is glad to answer these. Ask us, and ask anyone else you're talking to.")}
+ <div class="split even hire"><div class="rv"><h3>Ask</h3>{checks(s['ask'])}</div><div class="rv"><h3>Watch out for</h3>{flags(s['flags'])}</div></div></div></section>
+<section class="band light" id="cost"><div class="wrap">{section_head("Cost and financing", "What it costs, and how to pay for it", "Every inspection comes with a firm written price, so you know the number before we start.")}
+ <div class="split even costfin">
+  <div class="rv pricecard"><span>{esc(s['cost'][0])}</span><b>{esc(s['cost'][1])}</b><p class="pc-sub">What moves the price</p><ul class="dots">{drivers}</ul>
+   <a class="textlink" href="masonry-cost-guide.html">See the full cost guide <span class="arrow">→</span></a></div>
+  {fincard()}
+ </div></div></section>
+<section class="band" id="care"><div class="wrap">{section_head("Making it last", "How to make it last", "A little care keeps small problems from turning into big ones.")}<ol class="tips">{tips}</ol></div></section>
+{faq_block([(q, rich(a)) for q, a in faqs], title=f"{esc(nav_l)} questions", sid="faq")}
+<section class="band tight"><div class="wrap center rv"><p class="label">Where we work</p><h2>{esc(nav_l)} near you</h2><span class="mline" aria-hidden="true"><i></i></span>
+ <p class="lede">We're based in Linfield and do this work all over Montgomery County, and in Bucks, Lehigh and Berks County too.</p><div class="chips" style="margin-top:24px">{near}</div></div></section>
 <section class="band light"><div class="wrap">{section_head("More services", "Other work we do")}<div class="g3">{service_cards(rel)}</div></div></section>
 {cta()}
 """
@@ -636,7 +726,7 @@ def build_service(s):
               "provider": {"@id": C["site_url"] + "/#business"}, "url": f'{C["site_url"]}/{s["slug"]}.html', "description": s["desc"],
               "areaServed": [f"{t['name']}, PA" for t in TOWNS if not t.get("hub")] + ["Montgomery County, PA", "Bucks County, PA", "Lehigh County, PA", "Berks County, PA"]}
     return page(f'{s["slug"]}.html', s["title"], s["desc"], body, active=s["slug"],
-                schemas=[svc_ld, faq_schema(s["faqs"]), crumbs_schema([("Home", ""), (s["name"], s["slug"] + ".html")])])
+                schemas=[svc_ld, faq_schema([(q, plain(a)) for q, a in faqs]), crumbs_schema([("Home", ""), (s["name"], s["slug"] + ".html")])])
 
 def build_town(t):
     hub = t.get("hub")
@@ -644,12 +734,13 @@ def build_town(t):
     near = ", ".join(t["nearby"])
     faqs = [(f"Do you work in {t['name']}?", f"Yes. We're based in Linfield and work in {t['name']} and nearby {near}."),
             ("How soon can you come out?", "Usually within a week. Faster if a home sale is waiting on it."),
-            ("What will it cost?", 'Every job is different. The inspection is free and comes with a firm written price. Our <a href="masonry-cost-guide.html">cost guide</a> shows typical ranges.')]
+            ("What will it cost?", 'Every job is different. The inspection is free and comes with a firm written price. Our <a href="masonry-cost-guide.html">cost guide</a> shows typical ranges.'),
+            FIN_FAQ]
     others = "".join(f'<a class="chip" href="{x["slug"]}.html">{esc(x["name"])}</a>' for x in TOWNS if x["slug"] != t["slug"])
     lede = (f"Chimney repair, repointing and stone work for homes across {t['name']}." if hub
             else f"Chimney repair, repointing and stone work for homes in {t['name']} and nearby {near}.")
     body = phero(f"Masonry in {esc(t['name'])}", lede,
-                 [("Home", "index.html"), ("Service areas", "service-areas.html"), (t["name"], "")], t["photo"])
+                 [("Home", "index.html"), ("Service areas", "service-areas.html"), (t["name"], "")], t["photo"], fin="#financing")
     body += f"""
 <section class="band light"><div class="wrap split even">
  <div class="rv"><p class="label">{esc(t['county'])}</p><h2>Homes in {esc(t['name'])}</h2><span class="mline" aria-hidden="true"><i></i></span></div>
@@ -666,12 +757,13 @@ def build_town(t):
 </div></section>"""
     body += f"""
 <section class="band{' light' if hub else ''}"><div class="wrap">{section_head("Most requested", f"What we do most in {esc(t['name'])}")}<div class="g3">{service_cards(t['work'])}</div></div></section>
+{fin_band(lede=f"Homeowners in {t['name']} can fix it now, before water does more damage, and spread the cost over two years.")}
 {faq_block(faqs, dark=bool(hub))}
 <section class="band tight{' light' if hub else ''}"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><span class="mline" aria-hidden="true"><i></i></span><div class="chips" style="margin-top:28px">{others}</div></div></section>
 {cta(title=f"Free inspection in {t['name']}")}
 """
     return page(f'{t["slug"]}.html', f"Masonry Contractor in {place} | Chimney, Repointing & Stone | Lomonaco Masonry",
-                f"Family-owned masonry from Linfield, PA serving {place}: chimney repair, brick and lime repointing, stone veneer and steps. Free inspection with photos.",
+                f"Family-owned masonry from Linfield, PA serving {place}: chimney repair, brick and lime repointing, stone veneer and steps. Free inspection, 0% financing.",
                 body, active="areas", schemas=[faq_schema(faqs), crumbs_schema([("Home", ""), ("Service areas", "service-areas.html"), (t["name"], t["slug"] + ".html")])])
 
 def build_areas():
@@ -683,6 +775,7 @@ def build_areas():
  <div class="rv">{section_head("Four counties", "Montgomery County is home", f"Our home base is {esc(ADDRESS)}. We keep our jobs close to home, so we spend the day on your wall, not in traffic.")}
   {county_list()}</div>
 </div></section>
+{fin_band()}
 {cta()}
 """
     return page("service-areas.html", "Masonry Service Areas: Montgomery, Bucks, Lehigh & Berks County, PA | Lomonaco Masonry",
@@ -698,22 +791,23 @@ def build_cost():
     dr = "".join(f'<div class="step4 rv"><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for h, p in drivers)
     faqs = [("Why do your prices look higher than what I see online?", "Online averages include lots of small patch jobs in cheaper areas. Proper restoration on older homes takes more time and skill, and it lasts far longer."),
             ("Is there a minimum?", "Yes, $750."),
-            ("Do you offer financing?", "Yes, on projects over $3,000."),
+            FIN_FAQ,
             ("Will the price change once you start?", "Your written price is the price. If we uncover hidden damage, we stop, show you photos and agree on any change in writing first.")]
     body = phero("Masonry cost guide", "Typical prices for masonry work in Southeastern Pennsylvania. Your free inspection comes with a firm written price.",
-                 [("Home", "index.html"), ("Cost guide", "")], "repoint")
+                 [("Home", "index.html"), ("Cost guide", "")], "repoint", fin="#financing")
     body += f"""
 <section class="band light"><div class="wrap narrow">
  {section_head("2026 prices", "Typical costs in our area", "These are ranges for work done properly. Your home may fall above or below.")}
  <ul class="pricelist big rv">{rows}</ul>
- <p class="note rv" style="margin-top:18px">$750 minimum job · Financing on projects over $3,000</p>
+ <p class="note rv" style="margin-top:18px">$750 minimum job · {esc(FIN_LINE)}, with approved credit</p>
 </div></section>
+{fin_band(lede="A firm written price, then a way to pay for it. Fix the problem now, before it grows, and spread the cost over two years.")}
 <section class="band"><div class="wrap">{section_head("What changes the price", "Four things that matter")}<div class="g4">{dr}</div></div></section>
 {faq_block(faqs)}
 {cta(title="Get your firm price, free")}
 """
     return page("masonry-cost-guide.html", "Masonry Cost Guide 2026: Chimney, Repointing & Stone Prices in SE PA | Lomonaco Masonry",
-                "What chimney repair, brick repointing, lime mortar work and stone veneer cost in Montgomery, Bucks, Berks and Lehigh County, PA, and what changes the price.",
+                "What chimney repair, brick repointing, lime mortar work and stone veneer cost in Montgomery, Bucks, Berks and Lehigh County, PA, what changes the price, and 0% financing.",
                 body, active="cost", schemas=[faq_schema(faqs), crumbs_schema([("Home", ""), ("Cost guide", "masonry-cost-guide.html")])])
 
 def build_craft():
@@ -743,7 +837,8 @@ def build_inspection():
 <section class="band light"><div class="wrap split">
  <div class="rv"><p class="label">What we check</p><h2>A real inspection, not a sales visit</h2>
   {checks(["Chimney cap and top bricks", "Mortar between bricks and stones", "Cracked, loose or flaking brick", "Stone veneer and the flashing around it", "Steps and walls"])}
-  <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p></div>
+  <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p>
+  {finchip("masonry-cost-guide.html#financing")}<p class="fine" style="margin-top:10px">{esc(C['fin_fine'])}</p></div>
  <div class="rv formcard"><h2>Request your inspection</h2>{inspection_form()}</div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>
@@ -823,7 +918,7 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml text/plain application/xml
 </IfModule>
 """)
-    svc = "\n".join(f"- [{s['name']}]({C['site_url']}/{s['slug']}.html): {s['card']}" for s in SERVICES)
+    svc = "\n".join(f"- [{s['name']}]({C['site_url']}/{s['slug']}.html): {s['card']} Guide covers: {'; '.join(t['h'] for t in s['learn'])}." for s in SERVICES)
     prices = "\n".join(f"- {a}: {b}" for a, b in PRICE_TABLE)
     open(os.path.join(HERE, "llms.txt"), "w").write(f"""# {C['brand']}
 
@@ -838,7 +933,8 @@ Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 
 ## Typical 2026 prices (Southeastern PA)
 {prices}
-- Minimum job: $750. Financing on projects over $3,000.
+- Minimum job: $750.
+- Financing: {FIN_LINE}. {C['fin_fine']}
 """)
     with open(os.path.join(HERE, "assets/img/favicon.svg"), "w") as f:
         f.write(mark(64).replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''))
