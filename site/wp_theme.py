@@ -34,7 +34,18 @@ def rw_links(s):
     s = re.sub(r'(href|action)="index\.html(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2] or ""}"', s)
     s = re.sub(r'(href|action)="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2]}/{m[3] or ""}"', s)
     s = re.sub(r'(?<=["\s,])assets/', BASE + "/assets/", s)
+    # Version every image address by its content, so a changed photo shows at once even though
+    # browsers and Hostinger's CDN keep images for up to a year.
+    s = re.sub(re.escape(BASE) + r'/assets/img/([\w.-]+\.(?:jpe?g|png|webp|avif|gif|svg))(?=["\s,])',
+               lambda m: f"{BASE}/assets/img/{m[1]}?v={img_v(m[1])}", s)
     return s
+
+
+_IMG_V = {}
+def img_v(name):
+    if name not in _IMG_V:
+        _IMG_V[name] = hashlib.sha1(open(os.path.join(HERE, "assets", "img", name), "rb").read()).hexdigest()[:8]
+    return _IMG_V[name]
 
 
 def rw_site(s, site):
