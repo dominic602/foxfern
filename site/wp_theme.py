@@ -169,7 +169,7 @@ def build():
                       "title": doc_title_to_page_title(p["title"], key), "doc_title": html.unescape(p["title"]),
                       "nav": rw_links(f'href="{cur[1]}"')[6:-1] if cur else ""})
     import build
-    site_info = {"email": build.C["email"], "placeholder_emails": [build.PLACEHOLDERS["email"]]}
+    site_info = {"email": build.C["email"], "placeholder_emails": [build.PLACEHOLDERS["email"]], "public": not build.C["prelaunch"]}
     open(os.path.join(OUT, "content", "pages.json"), "w").write(
         json.dumps({"site": site_info, "pages": pages, "retired": build.RETIRED}, indent=1, ensure_ascii=False) + "\n")
 

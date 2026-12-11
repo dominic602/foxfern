@@ -148,6 +148,14 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
 	return 'users' === $name ? false : $provider;
 }, 10, 2 );
 
+// Author archives would show the admin login name and a thin list of pages: send them home.
+add_action( 'template_redirect', function () {
+	if ( is_author() ) {
+		wp_safe_redirect( home_url( '/' ), 301 );
+		exit;
+	}
+} );
+
 /* ------------------------------------------------------------------ Browser caching */
 // Hostinger's default .htaccess gives every response a one-week browser cache (ExpiresDefault), pages included, so a
 // visitor could keep seeing an old page for days after an update. Pages tell browsers to check back on every visit.
@@ -276,6 +284,7 @@ function lm_setup() {
 	}
 	update_option( 'lm_retired', $retired, true );
 	lm_apply_site_email( isset( $data['site'] ) ? $data['site'] : array() );
+	lm_apply_launch( isset( $data['site'] ) ? $data['site'] : array() );
 	flush_rewrite_rules( false );
 	update_option( 'lm_setup_kept', $kept, false );
 	update_option( 'lm_setup_version', LM_SETUP_VERSION );
@@ -325,6 +334,18 @@ function lm_apply_site_email( $site ) {
 	}
 	remove_filter( 'send_email_change_email', '__return_false' );
 	update_option( 'lm_site_email', $email, false );
+}
+
+/**
+ * Launch day: once the build says the site is public (CONFIG prelaunch False), let search engines in by
+ * turning off Settings > Reading > "Discourage search engines". Done once only, so the owner can change it later.
+ */
+function lm_apply_launch( $site ) {
+	if ( empty( $site['public'] ) || get_option( 'lm_launched' ) ) {
+		return;
+	}
+	update_option( 'blog_public', '1' );
+	update_option( 'lm_launched', gmdate( 'c' ), false );
 }
 
 /* ------------------------------------------------------------------ Inspection request form */

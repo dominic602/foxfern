@@ -17,7 +17,7 @@ CONFIG = {
     "brand": "Lomonaco Masonry",
     "motto": "Made to be leaned on",
     "site_url": "https://lomonacomasonry.com",   # the WordPress address on Hostinger (www redirects here)
-    "prelaunch": True,   # True = search engines are told not to index the site yet. Set to False on launch day.
+    "prelaunch": False,  # True = search engines are told not to index the site yet. Launched 2026-12-11.
     "phone": "(267) 500-1531",
     "email": "office@lomonacomasonry.com",            # Hostinger mailbox; also gets the inspection form
     "street": "1153 Main St #201", "city": "Linfield", "region": "PA",
