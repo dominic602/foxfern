@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = {
     "brand": "Lomonaco Masonry",
     "motto": "Made to be leaned on",
-    "site_url": "https://www.lomonacomasonry.com",
+    "site_url": "https://lomonacomasonry.com",   # the WordPress address on Hostinger (www redirects here)
     "prelaunch": True,   # True = search engines are told not to index the site yet. Set to False on launch day.
     "phone": "(267) 555-0142",                         # TODO: real business number
     "email": "hello@lomonacomasonry.com",              # TODO: real inbox
@@ -850,6 +850,9 @@ if __name__ == "__main__":
     build_extras(built)
     build_404()
     print(f"Built {len(built)} pages, plus 404.html. {build_dist()} files ready to upload in dist/.")
+    import wp_theme
+    n, p = wp_theme.build()
+    print(f"WordPress theme: {p} pages, {n} files in wp-theme/{wp_theme.SLUG}/ (this is what runs on Hostinger).")
     if C["prelaunch"]: print("  PRE-LAUNCH: pages are marked noindex. Set prelaunch to False on launch day.")
     for k, v in PLACEHOLDERS.items():
         if v in C[k]: print(f"  PLACEHOLDER still in use: {k} = {C[k]}")
