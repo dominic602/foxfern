@@ -128,6 +128,7 @@ PHOTOS = {  # key: (alt text, caption, photographer, license, source page, where
     "repoint":       ("Red brick wall with worn joints being filled with fresh mortar", "Red brick wall with fresh mortar", "Shakko", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Red_brick_wall_with_rude_cement_(Moscow).JPG", ""),
     "veneer-repair": ("A mason repairing a long stone wall", "Stone wall repairs", "Sam Wilson", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wall_repairs_in_Thomson_Bay.jpg", ""),
     "trowel-mortar": ("A well-used mason's trowel resting on a ledge of mortar", "A mason's trowel", "Mielon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Kielnia_001.JPG", ""),
+    "pa-fallingwater-hearth": ("A living room with a stacked stone fireplace and hearth at Fallingwater", "Stone hearth, Fallingwater", "Jeffrey Neal", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Fallingwater_sitting_area.jpg", "Fayette County"),
     "craft2":        ("A mason setting a cut stone into a wall", "Masons setting stone", "Architect of the Capitol", "Public domain", "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_AOC_Masons.jpg", ""),
 }
 USED = []  # photos actually placed on a page, in order, for the credits page
@@ -138,7 +139,7 @@ def img(key, cls="", eager=False, sizes=""):
     return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
 GALLERY = ["stone-barn", "lehigh-oven", "bucks-springvalley", "mont-pottsgrove2", "berks-oley", "lehigh-a"]
 IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst",
-       "fireplace": "craft2", "lintel": "repoint"}  # fireplace and lintel use stand-ins until their own photos are added
+       "fireplace": "pa-fallingwater-hearth", "lintel": "repoint"}  # lintel uses a stand-in until its own photo is added
 
 # ------------------------------------------------------------------ SERVICES
 SERVICES = [
