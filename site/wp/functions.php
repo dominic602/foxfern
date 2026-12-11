@@ -148,6 +148,18 @@ add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
 	return 'users' === $name ? false : $provider;
 }, 10, 2 );
 
+/* ------------------------------------------------------------------ Browser caching */
+// Hostinger's default .htaccess gives every response a one-week browser cache (ExpiresDefault), pages included, so a
+// visitor could keep seeing an old page for days after an update. Pages tell browsers to check back on every visit.
+// CSS, JS and images keep their long cache: their links carry the theme version, so an update loads new ones.
+add_filter( 'wp_headers', function ( $headers ) {
+	if ( ! is_admin() ) {
+		$headers['Cache-Control'] = 'no-cache, max-age=0, must-revalidate';
+		$headers['Expires']       = 'Wed, 11 Jan 1984 05:00:00 GMT';
+	}
+	return $headers;
+} );
+
 /* ------------------------------------------------------------------ Setup: create the pages */
 
 function lm_content_file( $name ) {
