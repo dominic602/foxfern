@@ -22,7 +22,8 @@ CONFIG = {
     "email": "office@lomonacomasonry.com",            # Hostinger mailbox; also gets the inspection form
     "street": "1153 Main St #201", "city": "Linfield", "region": "PA",
     "zip": "19468",
-    "hours": "Mon–Fri 7am–6pm",                        # TODO: confirm
+    "hours": "Mon–Fri 8am–5:30pm",
+    "opens": "08:00", "closes": "17:30",               # same hours, for search-engine data (Monday to Friday)
     "booking_url": "",    # TODO: Housecall Pro online-booking link; blank = use the site's inspection form
     "form_endpoint": "",  # static copy only (Formspree etc.); on WordPress the theme saves and emails requests itself
     "google_profile": "", # TODO: Google Business Profile URL (adds sameAs)
@@ -401,6 +402,8 @@ def business_schema():
          "description": "Family-owned masonry based in Linfield, Montgomery County, PA: chimney repair and rebuilds, brick and lime mortar repointing, and stone veneer installation and repair across Montgomery, Bucks, Lehigh and Berks County.",
          "address": dict({"@type": "PostalAddress", "streetAddress": C["street"], "addressLocality": C["city"], "addressRegion": C["region"],
                           "addressCountry": "US"}, **({"postalCode": C["zip"]} if C["zip"] else {})),
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                                        "opens": C["opens"], "closes": C["closes"]}],
          "areaServed": areas, "priceRange": "$$$",
          "knowsAbout": ["Brick repointing", "Tuckpointing", "Lime mortar", "Chimney crown replacement", "Chimney rebuild", "Stone veneer", "Stone veneer repair", "Fieldstone masonry"],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Masonry services", "itemListElement": [
@@ -826,7 +829,7 @@ ErrorDocument 404 /404.html
 
 > Family-owned masonry based in Linfield, Montgomery County, Pennsylvania: chimney repair and rebuilds, brick and lime mortar repointing, stone veneer installation and repair, steps and walls. The mason who prices a job works on it. Does not sweep chimneys or install liners. Motto: {C['motto']}.
 
-Address: {ADDRESS} (Montgomery County) · Phone: {C['phone']} · Email: {C['email']}
+Address: {ADDRESS} (Montgomery County) · Phone: {C['phone']} · Email: {C['email']} · Hours: {C['hours']}
 Main service area: Montgomery County, PA. Also Bucks, Lehigh and Berks County.
 Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 
