@@ -7,7 +7,7 @@ All copy lives in this file so header, footer, schema and SEO stay consistent ac
 Writing rule: short sentences, plain words, one idea per section. Prices live on the cost guide
 (plus one small section on the home page and one line per service page).
 """
-import html, json, os, re, sys, datetime
+import html, json, os, re, sys, datetime, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,16 +18,16 @@ CONFIG = {
     "motto": "Made to be leaned on",
     "site_url": "https://lomonacomasonry.com",   # the WordPress address on Hostinger (www redirects here)
     "prelaunch": True,   # True = search engines are told not to index the site yet. Set to False on launch day.
-    "phone": "(267) 555-0142",                         # TODO: real business number
-    "email": "hello@lomonacomasonry.com",              # TODO: real inbox
-    "street": "1153 Main St", "city": "Linfield", "region": "PA",
-    "zip": "",            # TODO: ZIP code for the address (used in search-engine data)
+    "phone": "(267) 500-1531",
+    "email": "office@lomonacomasonry.com",            # Hostinger mailbox; also gets the inspection form
+    "street": "1153 Main St #201", "city": "Linfield", "region": "PA",
+    "zip": "19468",
     "hours": "Mon–Fri 7am–6pm",                        # TODO: confirm
     "booking_url": "",    # TODO: Housecall Pro online-booking link; blank = use the site's inspection form
-    "form_endpoint": "",  # TODO: form backend (Formspree, Housecall Pro webhook, etc.); blank = form asks people to call
+    "form_endpoint": "",  # static copy only (Formspree etc.); on WordPress the theme saves and emails requests itself
     "google_profile": "", # TODO: Google Business Profile URL (adds sameAs)
 }
-PLACEHOLDERS = {"phone": "555-", "email": "hello@lomonacomasonry.com"}  # the email may be real once the mailbox exists
+PLACEHOLDERS = {"phone": "555-", "email": "hello@lomonacomasonry.com"}  # warns if a placeholder comes back
 
 C = CONFIG
 TEL = "+1" + "".join(ch for ch in C["phone"] if ch.isdigit())
@@ -35,7 +35,7 @@ BOOK = C["booking_url"] or "free-masonry-inspection.html"
 YEAR = datetime.date.today().year
 esc = html.escape
 ADDRESS = f'{C["street"]}, {C["city"]}, {C["region"]}' + (f' {C["zip"]}' if C["zip"] else "")
-MAPS = "https://www.google.com/maps/search/?api=1&query=" + ADDRESS.replace(" ", "+").replace(",", "%2C")
+MAPS = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(ADDRESS)
 ROMAN = ["I", "II", "III", "IV", "V", "VI"]
 import art
 

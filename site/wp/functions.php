@@ -253,6 +253,7 @@ function lm_setup() {
 			}
 		}
 	}
+	lm_apply_site_email( isset( $data['site'] ) ? $data['site'] : array() );
 	flush_rewrite_rules( false );
 	update_option( 'lm_setup_kept', $kept, false );
 	update_option( 'lm_setup_version', LM_SETUP_VERSION );
@@ -260,6 +261,35 @@ function lm_setup() {
 	do_action( 'litespeed_purge_all' ); // clear LiteSpeed Cache so visitors see the new pages
 }
 add_action( 'init', 'lm_setup', 20 );
+
+/**
+ * Business email from the build (CONFIG email): used for the inspection form and as the
+ * WordPress admin email. Only replaces a placeholder or the value this theme set before,
+ * never an address someone chose in WordPress.
+ */
+function lm_apply_site_email( $site ) {
+	$email = isset( $site['email'] ) ? sanitize_email( $site['email'] ) : '';
+	if ( ! $email ) {
+		return;
+	}
+	$ours = array_merge( isset( $site['placeholder_emails'] ) ? (array) $site['placeholder_emails'] : array(), array( (string) get_option( 'lm_site_email' ) ) );
+	$ours = array_filter( array_map( 'strtolower', $ours ) );
+	$form = strtolower( (string) get_option( 'lm_form_to' ) );
+	if ( '' === $form || in_array( $form, $ours, true ) ) {
+		update_option( 'lm_form_to', $email );
+	}
+	if ( in_array( strtolower( (string) get_option( 'admin_email' ) ), $ours, true ) ) {
+		update_option( 'admin_email', $email );
+	}
+	add_filter( 'send_email_change_email', '__return_false' );
+	foreach ( get_users( array( 'role' => 'administrator' ) ) as $u ) {
+		if ( in_array( strtolower( $u->user_email ), $ours, true ) ) {
+			wp_update_user( array( 'ID' => $u->ID, 'user_email' => $email ) );
+		}
+	}
+	remove_filter( 'send_email_change_email', '__return_false' );
+	update_option( 'lm_site_email', $email, false );
+}
 
 /* ------------------------------------------------------------------ Inspection request form */
 
