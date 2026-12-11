@@ -95,8 +95,34 @@ def flashing(cls=""):
 <path class="ln thin" fill="none" d="M40 44 C46 44 47 58 40 58 C35 58 34 47 40 47"/>
 <path class="ln thin" d="M60 30 V72 M80 30 V72 M100 30 V72"/>""", cls)
 
+def fireplace(cls=""):
+    # stone surround with a wooden mantel, an arched firebox with the logo's keystone, and a stone hearth
+    return _svg("0 0 160 132", """
+<rect class="fb ln" x="6" y="18" width="148" height="11" rx="1.5"/>
+<rect class="fa ln" x="16" y="29" width="128" height="88"/>
+<path class="ln thin" d="M16 52 H48 M112 52 H144 M34 29 V52 M126 29 V52 M16 84 H46 M114 84 H144 M30 52 V84 M130 52 V84 M24 84 V117 M136 84 V117"/>
+<path class="fd ln" d="M48 117 V80 A32 32 0 0 1 112 80 V117 Z"/>
+<path class="fc ln" d="M72 46 H88 L84.5 61 H75.5 Z"/>
+<path class="fc ln" d="M80 82 C90 92 93 101 87 110 C85 104 82 102 80 98 C78 103 74 105 73 110 C67 101 70 92 80 82 Z"/>
+<rect class="fb ln" x="62" y="108" width="36" height="7" rx="3.5"/>
+<rect class="fa ln" x="4" y="117" width="152" height="11" rx="1"/>""", cls)
+
+def lintel(cls=""):
+    # a window in a brick wall, with the steel lintel bearing on the brick past each side of the opening
+    courses = "".join(f'<path class="ln thin" d="M6 {y} H174"/>' for y in range(18, 116, 14))
+    heads = "".join(f'<path class="ln thin" d="M{x} {y} V{y+14}"/>' for i, y in enumerate(range(4, 116, 14))
+                    for x in range(22 + (i % 2) * 14, 174, 28))
+    return _svg("0 0 180 120", f"""
+<rect class="fc ln" x="6" y="4" width="168" height="112"/>
+{courses}{heads}
+<rect class="fa ln" x="54" y="54" width="72" height="62"/>
+<path class="ln thin" d="M90 54 V116 M54 85 H126"/>
+<path class="fd ln" d="M38 44 H142 V54 H38 Z"/>
+<path class="ln" d="M38 44 V54 M142 44 V54"/>""", cls)
+
 TOOLS = {"trowel": trowel, "level": level, "plumb": plumb, "jointer": jointer, "hammer": hammer, "brick": brick,
-         "bucket": bucket, "clipboard": clipboard, "lime": lime_sack, "stone": fieldstone, "flashing": flashing}
+         "bucket": bucket, "clipboard": clipboard, "lime": lime_sack, "stone": fieldstone, "flashing": flashing,
+         "fireplace": fireplace, "lintel": lintel}
 
 def folding_rule(width=2400):
     """A wooden folding rule laid along a section edge: ticks every 1/4 inch, a number every inch, hinges every 6."""

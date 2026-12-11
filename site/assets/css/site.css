@@ -229,7 +229,14 @@ a:hover .arrow{transform:translateX(4px)}
 .bcta .more{font:700 13px/1.2 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
 .bcta .art{width:150px;margin:6px 0 18px}
 .bcta:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--terra)}
-@media(max-width:1040px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall>.svc{grid-column:span 1}.wall>.bcta{grid-column:span 2}.closer{display:none}}
+.wall>.bcta.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:24px 32px}
+.bcta.wide .art{width:120px;flex:none;margin:0}
+.bcta.wide>div{flex:1}
+.bcta.wide h3{margin-bottom:4px}
+.bcta.wide p{margin:0}
+.bcta.wide .more{white-space:nowrap}
+@media(max-width:1040px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall>.svc{grid-column:span 1}.wall>.bcta{grid-column:span 2}.closer{display:none}
+  .wall>.bcta.wide{grid-column:span 1;flex-direction:column;align-items:stretch;gap:0;padding:28px 24px}.bcta.wide .art{width:150px;margin:6px 0 18px}.bcta.wide .more{white-space:normal}}
 @media(max-width:620px){.wall{grid-template-columns:minmax(0,1fr)}.wall>.bcta{grid-column:span 1}
   .wall .svc{flex-direction:row}
   .wall .svc-img{flex:none;width:112px;aspect-ratio:auto;border-bottom:0;border-right:4px solid var(--terra)}
@@ -276,6 +283,8 @@ a:hover .arrow{transform:translateX(4px)}
 .pricelist li{display:flex;align-items:baseline;gap:10px;padding:13px 0;font-size:17px}
 .pricelist li span{flex:none;max-width:70%}
 .pricelist li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--line-2);transform:translateY(-4px);min-width:24px}
+.pricelist a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:2px;text-underline-offset:4px}
+.pricelist a:hover{color:var(--terra-d)}
 .pricelist b{order:2;white-space:nowrap;color:var(--terra-d);font-variant-numeric:tabular-nums}
 .pricelist.big li{font-size:18px;padding:15px 0}
 @media(max-width:480px){.pricelist li{flex-wrap:wrap}.pricelist li::after{display:none}.pricelist li span{max-width:none;flex:1 1 100%}}

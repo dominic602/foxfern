@@ -127,6 +127,8 @@ PHOTOS = {  # key: (alt text, caption, photographer, license, source page, where
     "chimney":       ("A mason on scaffolding fitting copper flashing around a rebuilt brick chimney", "Copper flashing at a rebuilt brick chimney", "U.S. National Park Service", "Public domain", "https://commons.wikimedia.org/wiki/File:NPS_mason_installs_copper_flashing_between_the_reconstructed_brick_chimney_and_the_soon_to_be_installed_cedar_roof._(0648403b-6dc3-4235-9dfd-7e7bbf6e075c).jpg", ""),
     "repoint":       ("Red brick wall with worn joints being filled with fresh mortar", "Red brick wall with fresh mortar", "Shakko", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Red_brick_wall_with_rude_cement_(Moscow).JPG", ""),
     "veneer-repair": ("A mason repairing a long stone wall", "Stone wall repairs", "Sam Wilson", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wall_repairs_in_Thomson_Bay.jpg", ""),
+    "fireplace":     ("A stone fireplace with a raised stone hearth and a wide stone surround", "A stone fireplace and hearth", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Stone_fireplace_without_fire.jpg", ""),
+    "lintel":        ("A long stone lintel spanning the top of a doorway in a stone wall", "A stone lintel over a doorway", "Chris Light", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:38_W_Main_(Lintel)_2018-10-30_364.jpg", "Bloomsburg, Pennsylvania"),
     "trowel-mortar": ("A well-used mason's trowel resting on a ledge of mortar", "A mason's trowel", "Mielon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Kielnia_001.JPG", ""),
     "craft2":        ("A mason setting a cut stone into a wall", "Masons setting stone", "Architect of the Capitol", "Public domain", "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_AOC_Masons.jpg", ""),
 }
@@ -137,7 +139,7 @@ def img(key, cls="", eager=False, sizes=""):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
 GALLERY = ["stone-barn", "lehigh-oven", "bucks-springvalley", "mont-pottsgrove2", "berks-oley", "lehigh-a"]
-IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst"}
+IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst", "fireplace": "fireplace", "lintel": "lintel"}
 
 # ------------------------------------------------------------------ SERVICES
 SERVICES = [
@@ -160,6 +162,25 @@ SERVICES = [
    "faqs": [("How much does it cost to rebuild a chimney?", "Most rebuilds from the roofline up land between $4,000 and $15,000, depending on height and access. The free inspection gets you a firm written price."),
             ("Can my chimney crown be repaired instead of replaced?", "Sometimes. Small cracks in a solid crown can be sealed. If the crown is breaking up or doesn't hang past the brick, replacing it is the only fix that stops the water."),
             ("Do you clean chimneys or install liners?", "No. We are masons. Your chimney sweep handles cleaning and liners, and we handle the brick and mortar.")]},
+  {"slug": "indoor-stone-fireplaces", "img": IMG["fireplace"], "name": "Indoor Stone Fireplaces", "nav": "Stone fireplaces",
+   "navsub": "Stone surrounds, hearths, refacing",
+   "title": "Indoor Stone Fireplaces in Montgomery & Bucks County, PA | Lomonaco Masonry",
+   "desc": "",
+   "h1": "Indoor stone fireplaces",
+   "lede": "We build stone fireplace surrounds and hearths, reface tired or painted brick with stone, and repair old stone fireplaces, right inside your home.",
+   "card": "Stone surrounds, hearths and refacing, built safe and built to last.",
+   "signs": ["A brick fireplace that looks dated, or has been painted", "Loose or cracked stones on the surround or hearth",
+             "Mortar crumbling out of the joints near the opening", "A hearth that's cracked, sunken or too short for the opening",
+             "A new insert or stove that needs a stone surround"],
+   "steps": [("We look it over", "We check the surround, hearth and firebox, measure, and talk through the look you want."),
+             ("You pick the stone", "Natural or manufactured, with samples to see in your own room, and a firm written price."),
+             ("We protect your home", "Floors and furniture are covered, and stone is cut outside when we can, to keep dust down."),
+             ("We set it and clean up", "Each stone is set solid and the joints are finished to match. Then we clean up and walk you through it.")],
+   "good": "We do the stone and masonry. Your hearth dealer or chimney sweep handles inserts, gas lines, liners and dampers, and we work around them.",
+   "cost": ("A stone fireplace surround usually runs", "$2,500–$10,000"),
+   "faqs": [("Can you put stone over my brick fireplace?", "Usually, yes. Clean, unpainted brick can take stone directly. Painted or sealed brick needs metal lath and a scratch coat of mortar first, so the stone has something to grip."),
+            ("Natural or manufactured stone: which is better?", "Both look great when they're set well. Natural stone is heavier, costs more, and every piece is real rock. Manufactured stone is lighter and comes in many shapes and colors. We'll show you both."),
+            ("Do you install gas inserts or wood stoves?", "No. Your hearth dealer or chimney sweep installs the insert or stove, the liner and any gas line. We build the stone around it, keeping to the maker's clearances.")]},
   {"slug": "brick-repointing", "img": IMG["repoint"], "name": "Brick & Stone Repointing", "nav": "Brick repointing",
    "navsub": "Replacing worn mortar joints",
    "title": "Brick Repointing & Tuckpointing in Montgomery County, PA | Lomonaco Masonry",
@@ -251,6 +272,27 @@ SERVICES = [
    "faqs": [("Can you match the brick on my house?", "Usually, yes. We find matching new brick or reuse good brick from the old steps."),
             ("Do you build big retaining walls or patios?", "We build smaller garden and retaining walls. For big walls and patios, we can recommend a hardscaper we trust."),
             ("Is there a minimum job size?", "Yes, $750.")]},
+  # Not in the menu, footer, form or home page: a page for search, linked from related pages.
+  {"slug": "lintel-repair", "img": IMG["lintel"], "menu": False, "name": "Lintel Repair & Replacement", "nav": "Lintel repair",
+   "navsub": "Steel lintels over windows and doors",
+   "title": "Lintel Repair & Replacement in Montgomery County, PA | Lomonaco Masonry",
+   "desc": "",
+   "h1": "Lintel repair and replacement",
+   "lede": "We replace rusted steel lintels and rebuild the cracked brick above windows and doors, so the cracks stop spreading and the wall stays solid.",
+   "card": "Rusted lintels replaced and cracked brick above windows and doors rebuilt.",
+   "related": ["brick-repointing", "chimney-restoration", "stone-veneer-repair"],
+   "signs": ["Cracks climbing up from the top corners of a window or door", "A rusty steel strip above the opening that's swelling or flaking",
+             "Brick above a window that sags, bulges or has dropped", "Orange rust stains running down the brick",
+             "A window or door that has started to stick"],
+   "steps": [("Find the cause", "Rust, settling or a lintel that was too small. We find out which before we price anything."),
+             ("Support the wall", "We shore up the brick above, so nothing moves while the lintel is out."),
+             ("Set a new lintel", "Galvanized steel sized for the opening, resting at least 4 inches on solid brick at each end."),
+             ("Flash and rebuild", "Flashing over the lintel sends water back out. Then the brick is relaid and the joints matched.")],
+   "good": "A rusting lintel is usually a slow problem, not an emergency. But the cracks it causes let in more water, which speeds up the rust, so it pays to fix it before the brick moves further.",
+   "cost": ("Lintel replacement usually runs", "$1,000–$3,000 per opening"),
+   "faqs": [("What is a lintel?", "The beam over a window or door that carries the brick above it. In many brick homes it's a steel angle that shows as a thin dark strip above the opening. Older homes may have stone lintels or brick arches instead."),
+            ("Can a rusted lintel be repaired, or does it need replacing?", "If the rust is light and the steel is still full thickness, it can be cleaned, painted and the weep holes opened. If the steel has swollen, flaked or bent, it needs replacing."),
+            ("Do I need a new window too?", "Usually not. We take out the brick above the opening and swap the lintel with the window left in place, and protect it while we work.")]},
 ]
 from content_services import EXTRA, FIN_FAQ
 SVC_DESC = {
@@ -260,12 +302,15 @@ SVC_DESC = {
   "stone-veneer": "Natural and manufactured stone veneer installed with drainage and flashing in Bucks & Montgomery County, PA. What goes behind the stone, costs, 0% financing.",
   "stone-veneer-repair": "Stone veneer repair after a failed moisture test in SE PA. What the test means, where water gets in, targeted vs full repair, 48-hour prices, 0% financing.",
   "steps-stoops-walls": "Brick and stone steps, stoops and garden walls in Montgomery & Bucks County, PA. Why steps crack, frost-proof footings, materials, costs and 0% financing.",
+  "indoor-stone-fireplaces": "Indoor stone fireplace surrounds, hearths and refacing in Montgomery & Bucks County, PA. Code clearances, natural vs manufactured stone, costs, 0% financing.",
+  "lintel-repair": "Rusted steel lintel repair and replacement in Montgomery County, PA. Why brick cracks above windows, what a proper fix looks like, costs and 0% financing.",
 }
 for _s in SERVICES:
     _s.update(EXTRA[_s["slug"]])
     _s["desc"] = SVC_DESC[_s["slug"]]
     _s["faqs"] = _s["faqs"] + _s["faqs_more"] + [FIN_FAQ]
 SVC = {s["slug"]: s for s in SERVICES}
+MENU_SERVICES = [s for s in SERVICES if s.get("menu", True)]   # the menu, footer, form and home page; the rest are search-only pages
 
 # ------------------------------------------------------------------ TOWNS
 TOWNS = [
@@ -354,8 +399,15 @@ PRICE_TABLE = [
   ("Stone veneer, new", "$22–$40 per sq ft"),
   ("Stone veneer repair", "$35–$60 per sq ft"),
   ("Brick or stone steps", "$500–$1,000 per step"),
+  ("Indoor stone fireplace surround", "$2,500–$10,000"),
+  ("Steel lintel replacement", "$1,000–$3,000 per opening"),
 ]
-HOME_PRICES = [PRICE_TABLE[0], PRICE_TABLE[3], PRICE_TABLE[8]]
+_PRICE = dict(PRICE_TABLE)
+PRICE_LINKS = {"Chimney crown replacement": "chimney-restoration", "Chimney repointing": "chimney-restoration", "Chimney rebuild (roofline up)": "chimney-restoration",
+               "Brick repointing": "brick-repointing", "Lime repointing (older homes)": "historic-lime-repointing", "Stone veneer, new": "stone-veneer",
+               "Stone veneer repair": "stone-veneer-repair", "Brick or stone steps": "steps-stoops-walls",
+               "Indoor stone fireplace surround": "indoor-stone-fireplaces", "Steel lintel replacement": "lintel-repair"}
+HOME_PRICES = [(k, _PRICE[k]) for k in ("Chimney crown replacement", "Brick repointing", "Brick or stone steps")]
 
 MATERIALS = [
   ("Lime mortar", "lime", "Soft and breathable, for older brick and stone. It wears so your brick doesn't."),
@@ -380,7 +432,7 @@ STEPS3 = [("We look", "A free inspection. We check your chimney, brick and stone
 # ------------------------------------------------------------------ LAYOUT
 def nav(active=""):
     def cur(p): return ' aria-current="page"' if p == active else ""
-    svc_links = "".join(f'<a href="{s["slug"]}.html"{cur(s["slug"])}>{esc(s["nav"])}<small>{esc(s["navsub"])}</small></a>' for s in SERVICES)
+    svc_links = "".join(f'<a href="{s["slug"]}.html"{cur(s["slug"])}>{esc(s["nav"])}<small>{esc(s["navsub"])}</small></a>' for s in MENU_SERVICES)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
  <div class="topbar"><div class="hdr-in"><span class="motto">{esc(C['motto'])}</span><span class="tb-r"><span class="tb-area">Linfield, PA · Montgomery · Bucks · Lehigh · Berks</span><a href="tel:{TEL}">{esc(C['phone'])}</a></span></div></div>
@@ -401,7 +453,7 @@ def nav(active=""):
 </header>"""
 
 def footer():
-    svc = "".join(f'<li><a href="{s["slug"]}.html">{esc(s["nav"])}</a></li>' for s in SERVICES)
+    svc = "".join(f'<li><a href="{s["slug"]}.html">{esc(s["nav"])}</a></li>' for s in MENU_SERVICES)
     towns = "".join(f'<li><a href="{t["slug"]}.html">{esc(t["name"])}</a></li>' for t in TOWNS if t.get("hub"))
     towns += '<li><a href="service-areas.html">All towns we serve</a></li>'
     return f"""<footer class="ftr">
@@ -507,7 +559,7 @@ def cta(title="Book a free masonry inspection", lede="We'll take a look, take ph
 def service_cards(slugs=None):
     return "".join(f"""<a class="svc rv" href="{s['slug']}.html"><div class="svc-img">{img(s['img'], sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 400px")}</div>
  <div class="svc-body"><h3>{esc(s['name'])}</h3><p>{esc(s['card'])}</p><span class="more">Learn more <span class="arrow">→</span></span></div></a>"""
-        for s in [SVC[x] for x in (slugs or [x["slug"] for x in SERVICES])])
+        for s in [SVC[x] for x in (slugs or [x["slug"] for x in MENU_SERVICES])])
 
 def steps3():
     return '<ol class="course3">' + "".join(
@@ -551,7 +603,7 @@ def phero(h1, lede, crumbs, photo, buttons=True, fin=None):
  <div class="phero-img">{img(photo, eager=True)}</div></div></section>"""
 
 def inspection_form(partner=False):
-    opts = "".join(f'<label><input type="checkbox" name="service" value="{esc(s["nav"])}"> {esc(s["nav"])}</label>' for s in SERVICES)
+    opts = "".join(f'<label><input type="checkbox" name="service" value="{esc(s["nav"])}"> {esc(s["nav"])}</label>' for s in MENU_SERVICES)
     who = ('<div><label for="f-role">You are a</label><select id="f-role" name="role" required><option value="">Choose one</option>'
            '<option>Chimney sweep</option><option>Home inspector</option><option>Moisture tester</option><option>Realtor</option><option>Roofer</option><option>Other</option></select></div>'
            if partner else '<div><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2" placeholder="e.g. Lansdale" required></div>')
@@ -585,14 +637,14 @@ def build_home():
     gal_html = "".join(f'<figure class="rv">{img(k, sizes="(max-width: 760px) 50vw, 600px" if n == 0 else "(max-width: 760px) 50vw, 300px")}'
                        f'<figcaption><b>{esc(PHOTOS[k][1])}</b><span>{esc(PHOTOS[k][5])}</span></figcaption></figure>' for n, k in enumerate(gal))
     trust = "".join(f"<li>{t}</li>" for t in ("Free inspection with photos", "Firm written price", esc(FIN_LINE), "Family owned &amp; insured"))
-    cards = [SVC[x["slug"]] for x in SERVICES]
+    cards = MENU_SERVICES
     def card(s):
         return service_cards([s["slug"]])
-    wall = (card(cards[0]) + card(cards[1]) + card(cards[2]) + card(cards[3])
+    wall = ("".join(card(c) for c in cards[:4])
             + f'<div class="closer rv" aria-hidden="true">{art.plumb("chalk")}</div>'
-            + card(cards[4]) + card(cards[5])
-            + f'<a class="bcta rv" href="{BOOK}">{art.level("chalk")}<div><h3>Not sure what you need?</h3><p>That is what the free inspection is for. We look, take photos and tell you plainly.</p></div><span class="more">Book a free inspection <span class="arrow">→</span></span></a>'
-            + f'<div class="closer trw rv" aria-hidden="true">{art.trowel("chalk")}</div>')
+            + "".join(card(c) for c in cards[4:7])
+            + f'<div class="closer trw rv" aria-hidden="true">{art.trowel("chalk")}</div>'
+            + f'<a class="bcta wide rv" href="{BOOK}">{art.level("chalk")}<div><h3>Not sure what you need?</h3><p>That is what the free inspection is for. We look, take photos and tell you plainly.</p></div><span class="more">Book a free inspection <span class="arrow">→</span></span></a>')
     body = f"""
 <section class="hero" aria-label="Introduction">
  <div class="wrap">
@@ -670,7 +722,7 @@ def build_home():
 def build_service(s):
     nav_l = s["nav"].split(" (")[0]
     steps = "".join(f'<div class="step4 rv"><span class="num">{ROMAN[i-1]}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, (h, p) in enumerate(s["steps"], 1))
-    rel = [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
+    rel = s.get("related") or [x["slug"] for x in MENU_SERVICES if x["slug"] != s["slug"]][:3]
     glance = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in s["glance"])
     toc_items = [(t["id"], t["h"]) for t in s["learn"]] + [("options", "Your options"), ("process", "How we do it"), ("hiring", "Hiring a mason"),
                  ("cost", "Cost and financing"), ("care", "Making it last"), ("faq", "Questions")]
@@ -808,7 +860,10 @@ def build_areas():
                 body, active="areas", schemas=[crumbs_schema([("Home", ""), ("Service areas", "service-areas.html")])])
 
 def build_cost():
-    rows = "".join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in PRICE_TABLE)
+    def label(a):
+        u = PRICE_LINKS.get(a)
+        return f'<a href="{u}.html">{esc(a)}</a>' if u else esc(a)
+    rows = "".join(f'<li><span>{label(a)}</span><b>{esc(b)}</b></li>' for a, b in PRICE_TABLE)
     drivers = [("Height and access", "Tall chimneys and steep roofs need more safety gear and setup."),
                ("How deep the damage goes", "Worn mortar is a repoint. Loose brick can mean a rebuild."),
                ("Matching", "Matching old brick, stone or mortar color takes more time."),
