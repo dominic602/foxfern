@@ -971,6 +971,133 @@ def build_404():
 </div></section>"""
     return page("404.html", "Page not found | Lomonaco Masonry", "This page could not be found.", body)
 
+# ------------------------------------------------------------------ OFFER LANDING PAGE (ads)
+# Stone chimney repair, with a winter booking bonus the visitor picks. Kept out of the menu and footer.
+# Edit the offers and the end date here. Ads can open the page on one offer: /chimney-stone-repair/#offer-seal
+# (or ?offer=seal). After OFFER_END the page drops the bonus and offers the free inspection alone.
+OFFER_END = datetime.date(2027, 2, 28)
+OFFERS = {
+  "lock":   {"tag": "Spring price lock", "big": "$300 off", "sub": "any stone chimney job over $2,500",
+             "terms": "Book by Feb 28, 2027 for work March to June. Your winter price is held.", "code": "LOCK300",
+             "btn": "Claim $300 off", "ribbon": "Winter booking: $300 off spring stone chimney work.", "cta": "Lock in $300 off before spring fills up"},
+  "seal":   {"tag": "Free crown seal", "big": "Free", "sub": "crown crack-seal and flashing reseal with any chimney repointing",
+             "terms": "A $450 value, added to any repointing job booked by Feb 28, 2027.", "code": "SEAL450",
+             "btn": "Claim my free crown seal", "ribbon": "Winter booking: free crown seal with any stone chimney repointing.", "cta": "Get your crown sealed free this spring"},
+  "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
+             "terms": "Up to $750 off any stone chimney job booked by Feb 28, 2027.", "code": "THANKS10",
+             "btn": "Claim 10% off", "ribbon": "Winter booking: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% before spring fills up"},
+}
+STONE_CHIMNEY_FAQS = [
+  ("How much does stone chimney repair cost?", f"It depends on height, access and how deep the joints have worn. In our area, chimney repointing runs {PRICE_TABLE[1][1].replace('–', ' to ')}, a new crown {PRICE_TABLE[0][1].replace('–', ' to ')}, and a rebuild from the roofline up {PRICE_TABLE[2][1].replace('–', ' to ')}. Your free inspection comes with a firm written price."),
+  ("Can you repair a stone chimney in winter?", "We inspect and price all winter. Mortar needs several days above about 40°F to cure, so repointing is scheduled for spring. Booking now gets you an early spot and this winter's bonus."),
+  ("Do I have to pay anything to claim the offer?", "No. Claiming is free and there's no deposit to hold your bonus. It is written onto your price, and you only sign if you want the work done."),
+  ("Repair or rebuild?", "Most stone chimneys only need repointing and a few stones reset. A rebuild is only needed when the stack leans or the stones have come loose deep inside. We show you photos either way."),
+  ("Do you clean chimneys or install liners?", "No. We are masons. Your chimney sweep handles cleaning and liners, and we handle the stone, mortar and crown."),
+  ("Where do you work?", "We're based on Main Street in Linfield and work all over Montgomery County, plus Bucks, Lehigh and Berks County."),
+  ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}"),
+]
+
+def build_stone_chimney_landing():
+    o = OFFERS["lock"]
+    days = max(0, (OFFER_END - datetime.date.today()).days)
+    tiles = lambda name, kind, vals: "".join(f'<label class="tile"><input type="{kind}" name="{name}" value="{esc(v)}"> {esc(t)}</label>' for v, t in vals)
+    problems = tiles("service", "checkbox", [("Stone chimney: leak or water stain", "Leak or water stain"), ("Stone chimney: crumbling mortar", "Crumbling mortar"),
+        ("Stone chimney: loose or missing stones", "Loose or missing stones"), ("Stone chimney: cracked crown", "Cracked top (crown)"),
+        ("Stone chimney: leaning", "Chimney is leaning"), ("Stone chimney: not sure", "Not sure, need a look")])
+    built = tiles("built", "radio", [(x, x) for x in ("Before 1940", "1940 to 1980", "After 1980", "Not sure")])
+    cur_attr = ' aria-current="true"'
+    cards = "".join(f'<div class="ocard rv" data-k="{k}"{cur_attr if k == "lock" else ""}><p class="t-tag">{esc(x["tag"])}</p><p class="o-big">{esc(x["big"])}</p>'
+                    f'<p>{esc(x["sub"])}. {esc(x["terms"])}</p><button class="btn btn-primary" type="button" data-pick="{k}">{"Selected ✓" if k == "lock" else "Choose this bonus"}</button></div>'
+                    for k, x in OFFERS.items())
+    fails = [("The crown", "The cap on top takes the most weather. A cracked crown lets water straight into the stack."),
+             ("Flashing at the roof", "Where the roof meets stone is the most common leak. We set metal flashing into the joints."),
+             ("Mortar joints", "Once joints wash out, stones loosen. Repointing fills them deep and tight again."),
+             ("Loose or shifted stones", "We reset loose stones and rebuild only the courses that need it, matched to your stone.")]
+    fails_html = "".join(f'<li><span class="n">{i}</span><div><h3>{esc(h)}</h3><p>{esc(p)}</p></div></li>' for i, (h, p) in enumerate(fails, 1))
+    pins = "".join(f'<span class="apin" style="left:{x}%;top:{y}%">{i}</span>' for i, (x, y) in enumerate([(43, 9), (53, 26), (42, 45), (36, 69)], 1))
+    prices = "".join(f"<li><span>{esc(a)}</span><b>{esc(b)}</b></li>" for a, b in [("Chimney repointing", PRICE_TABLE[1][1]), ("New chimney crown", PRICE_TABLE[0][1]), ("Rebuild, roofline up", PRICE_TABLE[2][1].replace("foot", "ft"))])
+    offers_json = json.dumps({"end": OFFER_END.isoformat(), "offers": OFFERS}, ensure_ascii=False).replace("</", "<\\/")
+    body = f"""<p class="ribbon"><b id="r-text">{esc(o['ribbon'])}</b> <span id="r-days">Ends Feb 28, {days} days left.</span> <a href="#claim">Claim it →</a></p>
+<section class="lp-hero" aria-label="Stone chimney repair offer"><div class="wrap lp-grid">
+ <div>
+  <p class="kicker">Stone chimney repair · Montgomery County, PA</p>
+  <h1>Stone chimney repair, <span class="hl">done right the first time</span></h1>
+  <p class="lede">Crumbling joints, loose stones, a cracked crown or a leak by the fireplace. We repoint and rebuild fieldstone chimneys in soft lime mortar, the way they were first laid. The mason who prices your chimney is the mason who fixes it.</p>
+  <div class="ticket" id="coupon" aria-live="polite">
+   <div class="ticket-main"><p class="t-tag" id="c-tag">{esc(o['tag'])}</p><p class="t-big" id="c-big">{esc(o['big'])}</p><p class="t-sub" id="c-sub">{esc(o['sub'])}</p><p class="t-terms" id="c-terms">{esc(o['terms'])}</p></div>
+   <div class="ticket-stub"><span class="t-days" id="c-days">{days}</span><span class="t-dlabel">days left</span><span class="t-code" id="c-code">{esc(o['code'])}</span></div>
+  </div>
+  <ul class="ticks"><li>Free inspection with roof photos</li><li>Three written options</li><li>Your written price is the price</li><li>{esc(FIN_LINE)}</li></ul>
+ </div>
+ <div class="lpform" id="claim">
+  <form id="lp-form" data-lp-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}" novalidate>
+   <div class="fbody">
+   <h2>Claim your offer</h2>
+   <p class="sub">Three quick steps. Under a minute. No obligation.</p>
+   <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+   <p class="prog-l" id="prog-l">Step 1 of 3</p>
+   <fieldset class="fstep" data-step="1"><legend>What's going on with your chimney?</legend>
+    <div class="tiles">{problems}</div><p class="ferr" data-err></p>
+    <div class="frow"><button class="btn btn-primary" type="button" data-next>Next step →</button></div></fieldset>
+   <fieldset class="fstep" data-step="2" hidden><legend>About your house</legend>
+    <div class="fgrid"><div class="full"><label class="l" for="f-town">Town or ZIP</label><input type="text" id="f-town" name="town" autocomplete="address-level2" placeholder="e.g. Limerick or 19468" required></div>
+     <div class="full"><span class="l" id="age-l">When was the house built?</span><div class="tiles" role="group" aria-labelledby="age-l">{built}</div></div></div>
+    <p class="ferr" data-err></p>
+    <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Next step →</button></div></fieldset>
+   <fieldset class="fstep" data-step="3" hidden><legend>Where should we send your options?</legend>
+    <div class="fgrid"><div><label class="l" for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+     <div><label class="l" for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+     <div class="full"><label class="l" for="f-email">Email (optional)</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
+     <div class="full"><label class="l" for="f-msg">Anything else we should know? (optional)</label><input type="text" id="f-msg" name="note" placeholder="e.g. leak shows after heavy rain"></div></div>
+    <p class="ferr" data-err></p>
+    <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="submit" id="f-submit">{esc(o['btn'])}</button></div></fieldset>
+   <input type="hidden" name="message" id="f-message"><input type="hidden" name="offer" id="f-offer" value="lock"><input type="hidden" name="offer_code" id="f-code" value="{esc(o['code'])}">
+   <p class="lp-fine"><b>We reply within one business day.</b> Prefer to talk? Call <a href="tel:{TEL}" data-track="call_form">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
+   </div>
+   <div class="form-status" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</div></section>
+<section class="band" id="offers"><div class="wrap">
+ {section_head("This winter only", "Choose your winter booking bonus", "Mortar needs warm weather to cure, so spring fills up fast. Book your inspection now and pick one bonus. It's written onto your price.")}
+ <div class="offers">{cards}</div>
+ <div class="always"><span>Free inspection with photos</span><span>Three written options</span><span>{esc(FIN_LINE)}, with approved credit</span><span>No deposit to claim</span></div>
+</div></section>
+<section class="band light"><div class="wrap anno">
+ <figure class="anno-fig rv"><div class="anno-img">{img("lehigh-oven", sizes="(max-width: 900px) 100vw, 560px")}{pins}</div>
+  <figcaption>A fieldstone chimney at Rodale Farm, Lehigh County. <a href="photo-credits.html">Photo credit</a></figcaption></figure>
+ <div class="rv">{section_head("Where stone chimneys fail", "Four places we check on every chimney")}<ol class="fails">{fails_html}</ol></div>
+</div></section>
+<section class="band"><div class="wrap limebox">
+ <div class="rv"><p class="label">Why it matters who does it</p><h2>Old stone needs soft mortar</h2><span class="mline" aria-hidden="true"><i></i></span>
+  <p class="lede muted" style="margin-top:18px">Most stone chimneys around here were laid before 1940 in soft lime mortar. Patch them with hard cement mortar and water gets trapped, freezes, and pushes the stone faces off. We repoint with lime, matched in colour, so the joints wear instead of your stone.</p>
+  <div class="promise"><b>Your written price is the price.</b><p>If we find hidden damage once we start, we stop, show you photos and agree on any change in writing first.</p></div></div>
+ <figure class="rv">{img("mont-trappe", sizes="(max-width: 900px) 100vw, 480px")}<figcaption>Stone chimneys on the Muhlenberg House, Trappe, Montgomery County</figcaption></figure>
+</div></section>
+<section class="band light tight"><div class="wrap costmini">
+ <div class="rv"><p class="label">Straight answers on price</p><h2>What stone chimney work costs</h2><p class="muted">Typical prices in our area. Your inspection ends with a firm written price, with your bonus already taken off.</p>
+  <a class="btn btn-primary" href="#claim" style="margin-top:6px">Get my firm price</a></div>
+ <div class="est rv"><div class="est-head"><span>Estimate</span><span>typical prices, 2026</span></div><ul class="pricelist">{prices}</ul>
+  <p class="est-foot">$750 minimum · {esc(FIN_LINE)}</p></div>
+</div></section>
+<section class="band"><div class="wrap">{section_head("After you send the form", "Simple from start to finish", center=True)}
+ <div class="g3"><div class="step3 rv"><span class="num">I</span><h3>We call you back</h3><p>Within one business day, to set a time that suits you.</p></div><div class="step3 rv"><span class="num">II</span><h3>We go up and look</h3><p>A free inspection on the roof. You get the photos either way.</p></div><div class="step3 rv"><span class="num">III</span><h3>You get three prices</h3><p>Repair, restore or rebuild, in writing, with your bonus applied.</p></div></div>
+</div></section>
+{faq_block(STONE_CHIMNEY_FAQS)}
+<section class="band keycta"><div class="wrap">
+ <div class="rv"><p class="label">Ends February 28</p><h2 id="k-title">{esc(o['cta'])}</h2><p class="lede">Free inspection, photos and three written prices. No cost, no pressure.</p>
+ <div class="btns"><a class="btn btn-primary" href="#claim">Claim my offer</a><a class="btn btn-ghost" href="tel:{TEL}" data-track="call_cta">Call {esc(C['phone'])}</a></div></div>
+ <div class="bench" aria-hidden="true">{art.level("inkline b-level")}{art.brick("inkline b-brick")}{art.trowel("inkline b-trowel")}</div>
+</div></section>
+<script type="application/json" id="lp-offers">{offers_json}</script>"""
+    slug = "chimney-stone-repair"
+    desc = "Fieldstone and stone chimney repair across Montgomery County, PA: repointing in lime mortar, crowns, loose stones and flashing. Free inspection with photos. Book this winter and save on spring work."
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Stone Chimney Repair", "serviceType": "Stone chimney repair",
+              "provider": {"@id": C["site_url"] + "/#business"}, "url": f'{C["site_url"]}/{slug}.html', "description": desc,
+              "areaServed": ["Montgomery County, PA", "Bucks County, PA", "Lehigh County, PA", "Berks County, PA"]}
+    return page(f"{slug}.html", "Stone Chimney Repair in Montgomery County, PA | Winter Offer | Lomonaco Masonry", desc, body,
+                schemas=[svc_ld, faq_schema(STONE_CHIMNEY_FAQS), crumbs_schema([("Home", ""), ("Stone chimney repair", slug + ".html")])])
+
 def build_dist():
     """Copy only the public files into dist/, ready to upload to the host (sources and notes stay behind)."""
     import shutil, glob
@@ -1031,7 +1158,7 @@ Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "assets/img"), exist_ok=True)
-    built = [build_home()] + [build_service(s) for s in SERVICES] + [build_service(s) for s in LANDING]
+    built = [build_home()] + [build_service(s) for s in SERVICES] + [build_service(s) for s in LANDING] + [build_stone_chimney_landing()]
     built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
     built += [build_town(t) for t in TOWNS] + [build_credits()]
     build_extras(built)

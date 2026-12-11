@@ -69,3 +69,110 @@
 
   const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 }
+
+// offer landing page (chimney-stone-repair): pick an offer, three-step form
+{
+  const form = document.getElementById('lp-form');
+  const data = document.getElementById('lp-offers');
+  if (form && data) {
+    const {end, offers: OFFERS} = JSON.parse(data.textContent);
+    const $ = id => document.getElementById(id);
+    const track = (event, d) => { (window.dataLayer = window.dataLayer || []).push(Object.assign({event}, d || {})); };
+    const [ey, em, ed] = end.split('-').map(Number);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.max(0, Math.round((new Date(ey, em - 1, ed) - today) / 864e5));
+    const ended = days === 0;
+    let cur = 'lock';
+
+    const setOffer = (k, user) => {
+      if (!OFFERS[k] || ended) return;
+      cur = k; const o = OFFERS[k];
+      $('c-tag').textContent = o.tag; $('c-big').textContent = o.big; $('c-sub').textContent = o.sub;
+      $('c-terms').textContent = o.terms; $('c-code').textContent = o.code;
+      $('r-text').textContent = o.ribbon; $('k-title').textContent = o.cta;
+      $('f-submit').textContent = o.btn; $('f-offer').value = k; $('f-code').value = o.code;
+      document.querySelectorAll('.ocard').forEach(c => {
+        const on = c.dataset.k === k; c.setAttribute('aria-current', on);
+        c.querySelector('button').textContent = on ? 'Selected ✓' : 'Choose this bonus';
+      });
+      if (user) track('lp_offer_select', {offer: k});
+    };
+    document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      setOffer(b.dataset.pick, true);
+      try { history.replaceState(null, '', '#offer-' + b.dataset.pick); } catch (e) {}
+      $('claim').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }));
+    const qs = new URLSearchParams(location.search);
+    const fromUrl = () => { const h = location.hash.slice(1); return h.startsWith('offer-') ? h.slice(6) : qs.get('offer'); };
+    if (OFFERS[fromUrl()]) setOffer(fromUrl());
+    window.addEventListener('hashchange', () => { if (OFFERS[fromUrl()]) setOffer(fromUrl()); });
+
+    $('c-days').textContent = days;
+    $('r-days').textContent = days === 1 ? 'Ends tomorrow.' : 'Ends Feb 28, ' + days + ' days left.';
+    if (ended) { // after the end date: the free inspection alone
+      $('c-tag').textContent = 'Always free'; $('c-big').textContent = 'Free inspection'; $('c-sub').textContent = 'with roof photos and three written prices';
+      $('c-terms').textContent = 'The winter bonus has ended.'; document.querySelector('.ticket-stub').style.display = 'none';
+      $('r-text').textContent = 'Free stone chimney inspection with photos.'; $('r-days').textContent = '';
+      $('offers').hidden = true; $('k-title').textContent = 'Book a free stone chimney inspection';
+      $('f-submit').textContent = 'Request my free inspection'; $('f-offer').value = 'none'; $('f-code').value = '';
+    }
+
+    const steps = [...form.querySelectorAll('.fstep')], bars = form.querySelectorAll('.prog i');
+    let si = 0;
+    const err = m => { steps[si].querySelector('[data-err]').textContent = m || ''; };
+    const check = i => {
+      if (i === 0 && !steps[0].querySelector('input:checked')) return 'Pick at least one, or choose "Not sure".';
+      if (i === 1 && !$('f-town').value.trim()) { $('f-town').focus(); return 'Please add your town or ZIP so we know you are in our area.'; }
+      if (i === 2) {
+        if (!$('f-name').value.trim()) { $('f-name').focus(); return 'Please add your name.'; }
+        if ($('f-phone').value.replace(/\D/g, '').length < 10) { $('f-phone').focus(); return 'Please add a phone number with area code.'; }
+        const e = $('f-email'); if (e.value && !e.checkValidity()) { e.focus(); return 'That email address looks incomplete.'; }
+      }
+      return '';
+    };
+    const go = i => {
+      steps.forEach((s, j) => { s.hidden = j !== i; });
+      bars.forEach((b, j) => b.classList.toggle('on', j <= i));
+      si = i; $('prog-l').textContent = 'Step ' + (i + 1) + ' of 3';
+      const first = steps[i].querySelector('input'); if (first) first.focus({preventScroll: true});
+      if ($('claim').getBoundingClientRect().top < 0) $('claim').scrollIntoView();
+      track('lp_step', {step: i + 1, offer: cur});
+    };
+    form.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { const m = check(si); err(m); if (!m) go(si + 1); }));
+    form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { err(''); go(si - 1); }));
+    steps[0].addEventListener('change', () => err(''));
+    form.addEventListener('keydown', e => { if (e.key === 'Enter' && si < 2 && e.target.tagName === 'INPUT') { e.preventDefault(); steps[si].querySelector('[data-next]').click(); } });
+    form.addEventListener('input', () => track('lp_form_start', {offer: cur}), {once: true});
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const m = check(2); err(m); if (m) return;
+      const st = form.querySelector('.form-status'), body = form.querySelector('.fbody'), btn = $('f-submit');
+      const show = t => { st.textContent = t; st.classList.add('show'); };
+      const o = OFFERS[cur], built = form.querySelector('input[name=built]:checked');
+      const src = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid'].map(n => qs.get(n) ? n + '=' + qs.get(n) : '').filter(Boolean).join(', ');
+      $('f-message').value = [
+        'Stone chimney landing page',
+        ended ? 'Offer: none (ended)' : 'Offer: ' + o.tag + ' (code ' + o.code + ')',
+        'House built: ' + (built ? built.value : 'not given'),
+        $('f-msg').value.trim() ? 'Note: ' + $('f-msg').value.trim() : '',
+        src ? 'Ad source: ' + src : ''
+      ].filter(Boolean).join('\n');
+      const ep = form.dataset.lpEndpoint;
+      if (!ep) { show('Online requests are not connected yet. Please call ' + form.dataset.phone + ' and mention code ' + $('f-code').value + '.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(ep, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
+        if (!res.ok) throw new Error(res.status);
+        track('lp_lead', {offer: cur});
+        body.innerHTML = '<div class="lp-done"><h2>You’re booked in.</h2><p></p><ol><li>We call you within one business day to set a time.</li><li>We inspect the chimney and take photos.</li><li>You get three written prices with your bonus applied.</li></ol></div>';
+        body.querySelector('p').textContent = ended ? 'Your free inspection request is in.' : 'Your ' + o.tag.toLowerCase() + ' (code ' + o.code + ') is saved with your request.';
+        $('claim').scrollIntoView({block: 'nearest'});
+      } catch (er) {
+        btn.disabled = false; btn.textContent = ended ? 'Request my free inspection' : o.btn;
+        show('That did not go through. Please call ' + form.dataset.phone + ' instead.');
+      }
+    });
+    document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('lp_call_click', {where: a.dataset.track, offer: cur})));
+  }
+}

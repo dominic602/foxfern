@@ -60,8 +60,9 @@ def rw_form(s):
     trap = ('<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">'
             '<label>Leave this empty <input name="company_site" tabindex="-1" autocomplete="off"></label></div>')
     s = s.replace('data-endpoint=""', f'data-endpoint="{FORM_ENDPOINT}"')
+    s = s.replace('data-lp-endpoint=""', f'data-lp-endpoint="{FORM_ENDPOINT}"')  # offer landing page's three-step form
     s = s.replace('name="service"', 'name="service[]"')
-    return re.sub(r'(<form class="form"[^>]*>)', r"\1" + trap, s)
+    return re.sub(r'(<form (?:class="form"|id="lp-form")[^>]*>)', r"\1" + trap, s)
 
 
 class TopLevel(html.parser.HTMLParser):
