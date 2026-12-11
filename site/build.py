@@ -855,6 +855,19 @@ def build_craft():
                 "Lomonaco Masonry is family owned. Matched mortar, real stone, proper flashing, and the mason who prices your job on every job.",
                 body, active="our-craft", schemas=[crumbs_schema([("Home", ""), ("Our craft", "our-craft.html")])])
 
+PHONE_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3h3.1l1.6 4.4-2.1 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.1 4.4 1.6v3.1a2 2 0 0 1-2.2 2'
+             'A17.6 17.6 0 0 1 4.2 5.2 2 2 0 0 1 6.2 3z"/></svg>')
+
+def callbox():
+    """Top of the inspection form: call us during office hours, or use the form any time."""
+    return f"""<div class="callbox">
+  <span class="cb-ico">{PHONE_SVG}</span>
+  <div><p class="label">Prefer to talk?</p><a class="cb-phone" href="tel:{TEL}">{esc(C['phone'])}</a>
+   <p class="cb-text">Feel free to call us. We're happy to answer questions or book your inspection over the phone.</p></div>
+ </div>
+ <dl class="cb-hours"><dt>Office hours</dt><dd>{esc(C['hours'])}</dd></dl>
+ <p class="cb-or"><span>Or request it online, any time</span></p>"""
+
 def build_inspection():
     body = phero("Free masonry inspection", "We look at your chimney, brick, stone and mortar, then send photos and three written options.",
                  [("Home", "index.html"), ("Free inspection", "")], "chimney", buttons=False)
@@ -864,7 +877,7 @@ def build_inspection():
   {checks(["Chimney cap and top bricks", "Mortar between bricks and stones", "Cracked, loose or flaking brick", "Stone veneer and the flashing around it", "Steps and walls"])}
   <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p>
   {finchip("masonry-cost-guide.html#financing")}<p class="fine" style="margin-top:10px">{esc(C['fin_fine'])}</p></div>
- <div class="rv formcard"><h2>Request your inspection</h2>{inspection_form()}</div>
+ <div class="rv formcard">{callbox()}<h2>Request your inspection</h2>{inspection_form()}</div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>
 """
