@@ -130,6 +130,7 @@ PHOTOS = {  # key: (alt text, caption, photographer, license, source page, where
     "fireplace":     ("A stone fireplace with a raised stone hearth and a wide stone surround", "A stone fireplace and hearth", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Stone_fireplace_without_fire.jpg", ""),
     "lintel":        ("A long stone lintel spanning the top of a doorway in a stone wall", "A stone lintel over a doorway", "Chris Light", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:38_W_Main_(Lintel)_2018-10-30_364.jpg", "Bloomsburg, Pennsylvania"),
     "trowel-mortar": ("A well-used mason's trowel resting on a ledge of mortar", "A mason's trowel", "Mielon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Kielnia_001.JPG", ""),
+    "pa-fallingwater-hearth": ("A living room with a stacked stone fireplace and stone hearth at Fallingwater", "Stone hearth, Fallingwater", "Jeffrey Neal", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Fallingwater_sitting_area.jpg", "Fayette County, Pennsylvania"),
     "craft2":        ("A mason setting a cut stone into a wall", "Masons setting stone", "Architect of the Capitol", "Public domain", "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_AOC_Masons.jpg", ""),
 }
 USED = []  # photos actually placed on a page, in order, for the credits page
@@ -138,6 +139,9 @@ def img(key, cls="", eager=False, sizes=""):
     if key not in USED: USED.append(key)
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
+# Pages that were live once and have been replaced: old slug -> new slug. The theme takes the old page down
+# (unless it was edited in WordPress) and sends visitors and old ad links to the new one with a 301 redirect.
+RETIRED = {"stone-fireplaces": "indoor-stone-fireplaces", "lintel-crack-repair-montgomery-county-pa": "lintel-repair"}
 GALLERY = ["stone-barn", "lehigh-oven", "bucks-springvalley", "mont-pottsgrove2", "berks-oley", "lehigh-a"]
 IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst", "fireplace": "fireplace", "lintel": "lintel"}
 
@@ -448,6 +452,7 @@ def nav(active=""):
    <a href="trade-partners.html"{cur("partners")}>For the trades</a>
    <a class="btn btn-primary nav-cta" href="{BOOK}">Free inspection</a>
   </nav>
+  <div class="lp-hdr"><a class="btn btn-ghost" href="tel:{TEL}" data-track="call_header">Call {esc(C['phone'])}</a><a class="btn btn-primary" href="#claim">Get my price</a></div>
  </div></div>
  <div class="course" aria-hidden="true"></div>
 </header>"""
@@ -474,7 +479,7 @@ def footer():
   <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Insured · Based in Linfield, Montgomery County · <a href="photo-credits.html">Photo credits</a></span></div>
  </div>
 </footer>
-<div class="callbar"><a class="btn btn-ghost" href="tel:{TEL}">Call us</a><a class="btn btn-primary" href="{BOOK}">Free inspection</a></div>"""
+<div class="callbar"><a class="btn btn-ghost" href="tel:{TEL}">Call us</a><a class="btn btn-primary not-lp" href="{BOOK}">Free inspection</a><a class="btn btn-primary lp-only" href="#claim">Get my price</a></div>"""
 
 def business_schema():
     areas = [{"@type": "City", "name": f"{t['name']}, PA"} for t in TOWNS if not t.get("hub")]
@@ -1094,8 +1099,8 @@ OFFER_PAGES = [
    ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}")]},
 
  {"slug": "fireplace-indoor-stone", "name": "Stone fireplaces", "page": "Fireplace landing page",
-  "title": "Stone Fireplace Surrounds & Refacing in Montgomery County, PA | Winter Offer | Lomonaco Masonry",
-  "desc": "Stone fireplace surrounds, hearths and refacing over old or painted brick across Montgomery County, PA. Indoor work we can build this winter. Free design visit and written price.",
+  "title": "Stone Fireplaces & Indoor Stone Walls in Montgomery County, PA | Lomonaco Masonry",
+  "desc": "Stone fireplace surrounds, hearths, refacing over old or painted brick, and indoor stone accent walls across Montgomery County, PA. Indoor work we build all winter. Free design visit and written price.",
   "default": "now",
   "offers": {
    "now":    {"tag": "Winter install", "big": "$500 off", "sub": "any stone fireplace surround over $5,000",
@@ -1107,14 +1112,15 @@ OFFER_PAGES = [
    "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
               "terms": "Up to $750 off any stone fireplace job booked by Feb 28, 2027.", "code": "FIRE10",
               "btn": "Claim 10% off", "ribbon": "Winter install: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% this winter"}},
-  "kicker": "Stone fireplaces · Montgomery County, PA",
+  "kicker": "Fireplaces & indoor stone · Montgomery County, PA",
   "h1": 'A stone fireplace, <span class="hl">built this winter</span>',
-  "lede": "Reface a dated or painted brick fireplace in stone, build a new surround and hearth, or repair an old stone fireplace. It's indoor work, so the cold doesn't stop us. We set every stone by hand and keep your home clean while we work.",
+  "lede": "Reface a dated or painted brick fireplace in stone, build a new surround and hearth, or add a stone accent wall. It's indoor work, so the cold doesn't stop us. We set every stone by hand and keep your home clean while we work.",
   "ticks": ["Free design visit in your home", "Natural and manufactured stone samples", "Your written price is the price"],
   "q1": "What would you like done?",
   "q1_opts": [("Fireplace: reface brick with stone", "Cover brick with stone"), ("Fireplace: new stone surround", "New stone surround"),
               ("Fireplace: repair loose or cracked stone", "Repair loose or cracked stone"), ("Fireplace: new or bigger hearth", "New or bigger hearth"),
-              ("Fireplace: stone around an insert or stove", "Stone around an insert or stove"), ("Fireplace: not sure yet", "Not sure yet")],
+              ("Fireplace: stone around an insert or stove", "Stone around an insert or stove"),
+              ("Indoor stone: accent or feature wall", "Stone accent wall"), ("Indoor stone: basement or bar wall", "Basement or bar wall"), ("Fireplace: not sure yet", "Not sure yet")],
   "q2": "What's there now?", "q2_key": "There now",
   "q2_opts": [(x, x) for x in ("Brick", "Painted brick", "Old stone", "Drywall or nothing yet")],
   "note_ph": "e.g. painted brick, want floor-to-ceiling stone",
@@ -1129,7 +1135,7 @@ OFFER_PAGES = [
             ("The hearth", "The floor in front of the fire. We size it for your opening so sparks land on stone, not your floor.")],
   "why": ("Built safe, not just good looking", "Real masonry, set to last",
           "A stone fireplace is heavy and sits right next to fire. Over clean brick we set stone straight on. Over painted brick or drywall we add metal lath and a scratch coat first, so the stone has something to grip. Clearances and hearth size follow code and your insert maker's instructions."),
-  "why_photo": "craft2", "why_caption": "Masons setting stone",
+  "why_photo": "pa-fallingwater-hearth", "why_caption": "Stacked stone hearth at Fallingwater, Pennsylvania",
   "cost_title": "What a stone fireplace costs",
   "prices": [("Stone fireplace surround", _PRICE["Indoor stone fireplace surround"]), ("Stone veneer, new", _PRICE["Stone veneer, new"]), ("Stone repair", _PRICE["Stone veneer repair"])],
   "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We visit and measure", "A free design visit. We bring stone samples to see in your own room."),

@@ -171,7 +171,7 @@ def build():
     import build
     site_info = {"email": build.C["email"], "placeholder_emails": [build.PLACEHOLDERS["email"]]}
     open(os.path.join(OUT, "content", "pages.json"), "w").write(
-        json.dumps({"site": site_info, "pages": pages}, indent=1, ensure_ascii=False) + "\n")
+        json.dumps({"site": site_info, "pages": pages, "retired": build.RETIRED}, indent=1, ensure_ascii=False) + "\n")
 
     def digest(paths):
         h = hashlib.sha1()

@@ -265,6 +265,16 @@ function lm_setup() {
 			}
 		}
 	}
+	// Replaced pages: take the old copy down unless someone edited it in WordPress.
+	$retired = isset( $data['retired'] ) && is_array( $data['retired'] ) ? $data['retired'] : array();
+	foreach ( $retired as $old_key => $new_slug ) {
+		$old_id = lm_find_page( $old_key );
+		if ( $old_id && 'trash' !== get_post_status( $old_id )
+			&& md5( get_post_field( 'post_content', $old_id, 'raw' ) ) === get_post_meta( $old_id, '_lm_hash', true ) ) {
+			wp_trash_post( $old_id );
+		}
+	}
+	update_option( 'lm_retired', $retired, true );
 	lm_apply_site_email( isset( $data['site'] ) ? $data['site'] : array() );
 	flush_rewrite_rules( false );
 	update_option( 'lm_setup_kept', $kept, false );
@@ -273,6 +283,20 @@ function lm_setup() {
 	do_action( 'litespeed_purge_all' ); // clear LiteSpeed Cache so visitors see the new pages
 }
 add_action( 'init', 'lm_setup', 20 );
+
+// Old addresses of replaced pages (and any ad still pointing at them) go to the new page, keeping the query string.
+add_action( 'template_redirect', function () {  // before WordPress guesses a similar page
+	if ( ! is_404() ) {
+		return;
+	}
+	$retired = get_option( 'lm_retired', array() );
+	$path    = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	if ( is_array( $retired ) && isset( $retired[ $path ] ) ) {
+		$qs = isset( $_SERVER['QUERY_STRING'] ) && '' !== $_SERVER['QUERY_STRING'] ? '?' . wp_unslash( $_SERVER['QUERY_STRING'] ) : '';
+		wp_safe_redirect( home_url( '/' . $retired[ $path ] . '/' ) . $qs, 301 );
+		exit;
+	}
+}, 1 );
 
 /**
  * Business email from the build (CONFIG email): used for the inspection form and as the
