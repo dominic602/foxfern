@@ -127,8 +127,9 @@ PHOTOS = {  # key: (alt text, caption, photographer, license, source page, where
     "chimney":       ("A mason on scaffolding fitting copper flashing around a rebuilt brick chimney", "Copper flashing at a rebuilt brick chimney", "U.S. National Park Service", "Public domain", "https://commons.wikimedia.org/wiki/File:NPS_mason_installs_copper_flashing_between_the_reconstructed_brick_chimney_and_the_soon_to_be_installed_cedar_roof._(0648403b-6dc3-4235-9dfd-7e7bbf6e075c).jpg", ""),
     "repoint":       ("Red brick wall with worn joints being filled with fresh mortar", "Red brick wall with fresh mortar", "Shakko", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Red_brick_wall_with_rude_cement_(Moscow).JPG", ""),
     "veneer-repair": ("A mason repairing a long stone wall", "Stone wall repairs", "Sam Wilson", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Wall_repairs_in_Thomson_Bay.jpg", ""),
+    "fireplace":     ("A stone fireplace with a raised stone hearth and a wide stone surround", "A stone fireplace and hearth", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Stone_fireplace_without_fire.jpg", ""),
+    "lintel":        ("A long stone lintel spanning the top of a doorway in a stone wall", "A stone lintel over a doorway", "Chris Light", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:38_W_Main_(Lintel)_2018-10-30_364.jpg", "Bloomsburg, Pennsylvania"),
     "trowel-mortar": ("A well-used mason's trowel resting on a ledge of mortar", "A mason's trowel", "Mielon", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Kielnia_001.JPG", ""),
-    "pa-fallingwater-hearth": ("A living room with a stacked stone fireplace and hearth at Fallingwater", "Stone hearth, Fallingwater", "Jeffrey Neal", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Fallingwater_sitting_area.jpg", "Fayette County"),
     "craft2":        ("A mason setting a cut stone into a wall", "Masons setting stone", "Architect of the Capitol", "Public domain", "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_AOC_Masons.jpg", ""),
 }
 USED = []  # photos actually placed on a page, in order, for the credits page
@@ -138,8 +139,7 @@ def img(key, cls="", eager=False, sizes=""):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
 GALLERY = ["stone-barn", "lehigh-oven", "bucks-springvalley", "mont-pottsgrove2", "berks-oley", "lehigh-a"]
-IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst",
-       "fireplace": "pa-fallingwater-hearth", "lintel": "repoint"}  # lintel uses a stand-in until its own photo is added
+IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst", "fireplace": "fireplace", "lintel": "lintel"}
 
 # ------------------------------------------------------------------ SERVICES
 SERVICES = [
@@ -162,6 +162,25 @@ SERVICES = [
    "faqs": [("How much does it cost to rebuild a chimney?", "Most rebuilds from the roofline up land between $4,000 and $15,000, depending on height and access. The free inspection gets you a firm written price."),
             ("Can my chimney crown be repaired instead of replaced?", "Sometimes. Small cracks in a solid crown can be sealed. If the crown is breaking up or doesn't hang past the brick, replacing it is the only fix that stops the water."),
             ("Do you clean chimneys or install liners?", "No. We are masons. Your chimney sweep handles cleaning and liners, and we handle the brick and mortar.")]},
+  {"slug": "indoor-stone-fireplaces", "img": IMG["fireplace"], "name": "Indoor Stone Fireplaces", "nav": "Stone fireplaces",
+   "navsub": "Stone surrounds, hearths, refacing",
+   "title": "Indoor Stone Fireplaces in Montgomery & Bucks County, PA | Lomonaco Masonry",
+   "desc": "",
+   "h1": "Indoor stone fireplaces",
+   "lede": "We build stone fireplace surrounds and hearths, reface tired or painted brick with stone, and repair old stone fireplaces, right inside your home.",
+   "card": "Stone surrounds, hearths and refacing, built safe and built to last.",
+   "signs": ["A brick fireplace that looks dated, or has been painted", "Loose or cracked stones on the surround or hearth",
+             "Mortar crumbling out of the joints near the opening", "A hearth that's cracked, sunken or too short for the opening",
+             "A new insert or stove that needs a stone surround"],
+   "steps": [("We look it over", "We check the surround, hearth and firebox, measure, and talk through the look you want."),
+             ("You pick the stone", "Natural or manufactured, with samples to see in your own room, and a firm written price."),
+             ("We protect your home", "Floors and furniture are covered, and stone is cut outside when we can, to keep dust down."),
+             ("We set it and clean up", "Each stone is set solid and the joints are finished to match. Then we clean up and walk you through it.")],
+   "good": "We do the stone and masonry. Your hearth dealer or chimney sweep handles inserts, gas lines, liners and dampers, and we work around them.",
+   "cost": ("A stone fireplace surround usually runs", "$2,500–$10,000"),
+   "faqs": [("Can you put stone over my brick fireplace?", "Usually, yes. Clean, unpainted brick can take stone directly. Painted or sealed brick needs metal lath and a scratch coat of mortar first, so the stone has something to grip."),
+            ("Natural or manufactured stone: which is better?", "Both look great when they're set well. Natural stone is heavier, costs more, and every piece is real rock. Manufactured stone is lighter and comes in many shapes and colors. We'll show you both."),
+            ("Do you install gas inserts or wood stoves?", "No. Your hearth dealer or chimney sweep installs the insert or stove, the liner and any gas line. We build the stone around it, keeping to the maker's clearances.")]},
   {"slug": "brick-repointing", "img": IMG["repoint"], "name": "Brick & Stone Repointing", "nav": "Brick repointing",
    "navsub": "Replacing worn mortar joints",
    "title": "Brick Repointing & Tuckpointing in Montgomery County, PA | Lomonaco Masonry",
@@ -217,7 +236,7 @@ SERVICES = [
    "cost": ("Stone veneer usually runs", "$22–$40 per sq ft installed"),
    "faqs": [("Is stone veneer a moisture problem?", "Only when it's installed without drainage and flashing. Built correctly, it performs well. Many problems in our area come from shortcuts behind the stone."),
             ("Can stone go over my siding?", "No. Siding has to come off so we can check the wall and build the layers underneath properly."),
-            ("Do you do indoor stone and fireplaces?", "Yes. Indoor work is a good winter project and is often easier to schedule. See [stone fireplaces and indoor stone](stone-fireplaces.html).")]},
+            ("Do you do indoor stone and fireplaces?", "Yes. Indoor work is a good winter project and is often easier to schedule.")]},
   {"slug": "stone-veneer-repair", "img": IMG["veneer-repair"], "name": "Stone Veneer Repair", "nav": "Stone veneer repair",
    "navsub": "After a failed moisture test",
    "title": "Stone Veneer Repair After Failed Moisture Tests, SE PA | Lomonaco Masonry",
@@ -253,50 +272,29 @@ SERVICES = [
    "faqs": [("Can you match the brick on my house?", "Usually, yes. We find matching new brick or reuse good brick from the old steps."),
             ("Do you build big retaining walls or patios?", "We build smaller garden and retaining walls. For big walls and patios, we can recommend a hardscaper we trust."),
             ("Is there a minimum job size?", "Yes, $750.")]},
-  {"slug": "stone-fireplaces", "img": IMG["fireplace"], "name": "Stone Fireplaces & Indoor Stone", "nav": "Stone fireplaces",
-   "navsub": "Fireplace makeovers, accent walls",
-   "title": "Stone Fireplaces & Indoor Stone Walls in Montgomery County, PA | Lomonaco Masonry",
+  # Not in the menu, footer, form or home page: a page for search, linked from related pages.
+  {"slug": "lintel-repair", "img": IMG["lintel"], "menu": False, "name": "Lintel Repair & Replacement", "nav": "Lintel repair",
+   "navsub": "Steel lintels over windows and doors",
+   "title": "Lintel Repair & Replacement in Montgomery County, PA | Lomonaco Masonry",
    "desc": "",
-   "h1": "Stone fireplaces and indoor stone",
-   "lede": "We put natural or manufactured stone over tired brick fireplaces, build floor-to-ceiling stone walls, and set hearths and accent walls, all indoors and all winter long.",
-   "card": "Stone fireplace makeovers and indoor accent walls, set by hand.",
-   "signs_title": "What we build indoors",
-   "signs": ["Stone over an old brick fireplace", "Floor-to-ceiling stone fireplace walls", "Raised stone hearths and bluestone hearth slabs",
-             "Stone accent walls in living rooms, kitchens and basements", "Stone around wood stoves and fireplace inserts"],
-   "steps": [("Plan it with you", "We look at the wall, the fireplace and the floor, and bring stone samples to hold up in your room."),
-             ("Prep the wall", "Old brick is cleaned, or the wall gets cement board or metal lath, so the stone has a solid base."),
-             ("Lay out and set", "We lay the stone out on the floor first, then set each piece with joints that suit the style."),
-             ("Protect and clean", "Floors and furniture are covered, stone is cut outside, and we clean up every day.")],
-   "good": "We cut stone outside with a wet saw, not in your living room, so the dust stays out of your house.",
-   "cost": ("Indoor stone usually runs", "$22–$40 per sq ft"),
-   "rel": ["stone-veneer", "chimney-restoration", "steps-stoops-walls"],
-   "faqs": [("Can you put stone over my brick fireplace?", "Usually, yes. Clean, unpainted brick can often take stone directly. Painted or sealed brick gets metal lath and a scratch coat first, so the mortar has something to grip."),
-            ("Is stone safe around a gas or wood insert?", "Stone itself doesn't burn, but the fireplace or insert maker sets clearances for everything around the opening, like the mantel and trim. We follow those instructions and the building code."),
-            ("How long does a fireplace makeover take?", "A typical fireplace surround takes a few days on site. Floor-to-ceiling walls with a new hearth take longer. You get a schedule with your written price.")]},
+   "h1": "Lintel repair and replacement",
+   "lede": "We replace rusted steel lintels and rebuild the cracked brick above windows and doors, so the cracks stop spreading and the wall stays solid.",
+   "card": "Rusted lintels replaced and cracked brick above windows and doors rebuilt.",
+   "related": ["brick-repointing", "chimney-restoration", "stone-veneer-repair"],
+   "signs": ["Cracks climbing up from the top corners of a window or door", "A rusty steel strip above the opening that's swelling or flaking",
+             "Brick above a window that sags, bulges or has dropped", "Orange rust stains running down the brick",
+             "A window or door that has started to stick"],
+   "steps": [("Find the cause", "Rust, settling or a lintel that was too small. We find out which before we price anything."),
+             ("Support the wall", "We shore up the brick above, so nothing moves while the lintel is out."),
+             ("Set a new lintel", "Galvanized steel sized for the opening, resting at least 4 inches on solid brick at each end."),
+             ("Flash and rebuild", "Flashing over the lintel sends water back out. Then the brick is relaid and the joints matched.")],
+   "good": "A rusting lintel is usually a slow problem, not an emergency. But the cracks it causes let in more water, which speeds up the rust, so it pays to fix it before the brick moves further.",
+   "cost": ("Lintel replacement usually runs", "$1,000–$3,000 per opening"),
+   "faqs": [("What is a lintel?", "The beam over a window or door that carries the brick above it. In many brick homes it's a steel angle that shows as a thin dark strip above the opening. Older homes may have stone lintels or brick arches instead."),
+            ("Can a rusted lintel be repaired, or does it need replacing?", "If the rust is light and the steel is still full thickness, it can be cleaned, painted and the weep holes opened. If the steel has swollen, flaked or bent, it needs replacing."),
+            ("Do I need a new window too?", "Usually not. We take out the brick above the opening and swap the lintel with the window left in place, and protect it while we work.")]},
 ]
 from content_services import EXTRA, FIN_FAQ
-
-# Ad landing pages: built like service pages, but kept out of the menu, footer and home page.
-LANDING = [
-  {"slug": "lintel-crack-repair-montgomery-county-pa", "img": IMG["lintel"], "name": "Lintel & Brick Crack Repair", "nav": "Lintel & crack repair",
-   "navsub": "",
-   "title": "Lintel Replacement & Brick Crack Repair in Montgomery County, PA | Lomonaco Masonry",
-   "h1": "Lintel and brick crack repair in Montgomery County",
-   "lede": "Cracks above your windows? Rusted steel lintels, stair-step cracks and popped bricks, fixed at the cause and matched to your wall.",
-   "card": "Rusted lintels, stair-step cracks and spalled brick, fixed at the cause.",
-   "signs": ["A crack running along the top of a window or door", "Stair-step cracks from the corners of windows",
-             "Rust stains or flaking steel above an opening", "Brick faces flaking or popping off", "A window or door that has started to stick"],
-   "steps": [("Find the cause", "We check whether it's the lintel, settling or water, and show you photos."),
-             ("Support the wall", "Brick over the opening is shored up before anything comes out."),
-             ("Replace and flash", "New steel lintel, with flashing and weep holes so water gets back out."),
-             ("Rebuild and match", "Brick and mortar matched to your wall, and the window joint sealed.")],
-   "good": "Caulking over a crack hides it for a season. If a rusting lintel caused it, the crack comes back. We fix the steel.",
-   "cost": ("Lintel replacement usually starts at", "$750 per opening"),
-   "rel": ["brick-repointing", "historic-lime-repointing", "chimney-restoration"],
-   "faqs": [("Do you work all over Montgomery County?", "Yes. We're based in Linfield and work across the county, from Pottstown and Collegeville to Lansdale, Ambler and the Main Line."),
-            ("What is a lintel?", "The beam that carries the brick over a window or door. On most brick homes it's a steel angle hidden behind the bottom row of brick."),
-            ("Why is there a crack above my window?", "Most often a rusting steel lintel is swelling and pushing the brick up. Settling and freeze-thaw can cause cracks too. The free inspection tells you which.")]},
-]
 SVC_DESC = {
   "chimney-restoration": "Chimney crown replacement, repointing and rebuilds in Montgomery & Bucks County, PA. Warning signs, your options, typical costs and 0% financing.",
   "brick-repointing": "Brick and stone repointing (tuckpointing) in Montgomery, Bucks, Berks and Lehigh County, PA. How deep joints should go, mortar types, costs and 0% financing.",
@@ -304,18 +302,15 @@ SVC_DESC = {
   "stone-veneer": "Natural and manufactured stone veneer installed with drainage and flashing in Bucks & Montgomery County, PA. What goes behind the stone, costs, 0% financing.",
   "stone-veneer-repair": "Stone veneer repair after a failed moisture test in SE PA. What the test means, where water gets in, targeted vs full repair, 48-hour prices, 0% financing.",
   "steps-stoops-walls": "Brick and stone steps, stoops and garden walls in Montgomery & Bucks County, PA. Why steps crack, frost-proof footings, materials, costs and 0% financing.",
-  "stone-fireplaces": "Stone fireplace makeovers, stone over brick fireplaces and indoor accent walls in Montgomery County, PA. Stone choices, clearances, costs and 0% financing.",
-  "lintel-crack-repair-montgomery-county-pa": "Rusted steel lintel replacement and brick crack repair in Montgomery County, PA. Why cracks form over windows, how lintels are replaced, costs and 0% financing.",
+  "indoor-stone-fireplaces": "Indoor stone fireplace surrounds, hearths and refacing in Montgomery & Bucks County, PA. Code clearances, natural vs manufactured stone, costs, 0% financing.",
+  "lintel-repair": "Rusted steel lintel repair and replacement in Montgomery County, PA. Why brick cracks above windows, what a proper fix looks like, costs and 0% financing.",
 }
 for _s in SERVICES:
     _s.update(EXTRA[_s["slug"]])
     _s["desc"] = SVC_DESC[_s["slug"]]
     _s["faqs"] = _s["faqs"] + _s["faqs_more"] + [FIN_FAQ]
-for _s in LANDING:
-    _s.update(EXTRA[_s["slug"]])
-    _s["desc"] = SVC_DESC[_s["slug"]]
-    _s["faqs"] = _s["faqs"] + _s["faqs_more"] + [FIN_FAQ]
 SVC = {s["slug"]: s for s in SERVICES}
+MENU_SERVICES = [s for s in SERVICES if s.get("menu", True)]   # the menu, footer, form and home page; the rest are search-only pages
 
 # ------------------------------------------------------------------ TOWNS
 TOWNS = [
@@ -404,8 +399,15 @@ PRICE_TABLE = [
   ("Stone veneer, new", "$22–$40 per sq ft"),
   ("Stone veneer repair", "$35–$60 per sq ft"),
   ("Brick or stone steps", "$500–$1,000 per step"),
+  ("Indoor stone fireplace surround", "$2,500–$10,000"),
+  ("Steel lintel replacement", "$1,000–$3,000 per opening"),
 ]
-HOME_PRICES = [PRICE_TABLE[0], PRICE_TABLE[3], PRICE_TABLE[8]]
+_PRICE = dict(PRICE_TABLE)
+PRICE_LINKS = {"Chimney crown replacement": "chimney-restoration", "Chimney repointing": "chimney-restoration", "Chimney rebuild (roofline up)": "chimney-restoration",
+               "Brick repointing": "brick-repointing", "Lime repointing (older homes)": "historic-lime-repointing", "Stone veneer, new": "stone-veneer",
+               "Stone veneer repair": "stone-veneer-repair", "Brick or stone steps": "steps-stoops-walls",
+               "Indoor stone fireplace surround": "indoor-stone-fireplaces", "Steel lintel replacement": "lintel-repair"}
+HOME_PRICES = [(k, _PRICE[k]) for k in ("Chimney crown replacement", "Brick repointing", "Brick or stone steps")]
 
 MATERIALS = [
   ("Lime mortar", "lime", "Soft and breathable, for older brick and stone. It wears so your brick doesn't."),
@@ -430,7 +432,7 @@ STEPS3 = [("We look", "A free inspection. We check your chimney, brick and stone
 # ------------------------------------------------------------------ LAYOUT
 def nav(active=""):
     def cur(p): return ' aria-current="page"' if p == active else ""
-    svc_links = "".join(f'<a href="{s["slug"]}.html"{cur(s["slug"])}>{esc(s["nav"])}<small>{esc(s["navsub"])}</small></a>' for s in SERVICES)
+    svc_links = "".join(f'<a href="{s["slug"]}.html"{cur(s["slug"])}>{esc(s["nav"])}<small>{esc(s["navsub"])}</small></a>' for s in MENU_SERVICES)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
  <div class="topbar"><div class="hdr-in"><span class="motto">{esc(C['motto'])}</span><span class="tb-r"><span class="tb-area">Linfield, PA · Montgomery · Bucks · Lehigh · Berks</span><a href="tel:{TEL}">{esc(C['phone'])}</a></span></div></div>
@@ -451,7 +453,7 @@ def nav(active=""):
 </header>"""
 
 def footer():
-    svc = "".join(f'<li><a href="{s["slug"]}.html">{esc(s["nav"])}</a></li>' for s in SERVICES)
+    svc = "".join(f'<li><a href="{s["slug"]}.html">{esc(s["nav"])}</a></li>' for s in MENU_SERVICES)
     towns = "".join(f'<li><a href="{t["slug"]}.html">{esc(t["name"])}</a></li>' for t in TOWNS if t.get("hub"))
     towns += '<li><a href="service-areas.html">All towns we serve</a></li>'
     return f"""<footer class="ftr">
@@ -557,7 +559,7 @@ def cta(title="Book a free masonry inspection", lede="We'll take a look, take ph
 def service_cards(slugs=None):
     return "".join(f"""<a class="svc rv" href="{s['slug']}.html"><div class="svc-img">{img(s['img'], sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 400px")}</div>
  <div class="svc-body"><h3>{esc(s['name'])}</h3><p>{esc(s['card'])}</p><span class="more">Learn more <span class="arrow">→</span></span></div></a>"""
-        for s in [SVC[x] for x in (slugs or [x["slug"] for x in SERVICES])])
+        for s in [SVC[x] for x in (slugs or [x["slug"] for x in MENU_SERVICES])])
 
 def steps3():
     return '<ol class="course3">' + "".join(
@@ -601,7 +603,7 @@ def phero(h1, lede, crumbs, photo, buttons=True, fin=None):
  <div class="phero-img">{img(photo, eager=True)}</div></div></section>"""
 
 def inspection_form(partner=False):
-    opts = "".join(f'<label><input type="checkbox" name="service" value="{esc(s["nav"])}"> {esc(s["nav"])}</label>' for s in SERVICES)
+    opts = "".join(f'<label><input type="checkbox" name="service" value="{esc(s["nav"])}"> {esc(s["nav"])}</label>' for s in MENU_SERVICES)
     who = ('<div><label for="f-role">You are a</label><select id="f-role" name="role" required><option value="">Choose one</option>'
            '<option>Chimney sweep</option><option>Home inspector</option><option>Moisture tester</option><option>Realtor</option><option>Roofer</option><option>Other</option></select></div>'
            if partner else '<div><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2" placeholder="e.g. Lansdale" required></div>')
@@ -635,14 +637,14 @@ def build_home():
     gal_html = "".join(f'<figure class="rv">{img(k, sizes="(max-width: 760px) 50vw, 600px" if n == 0 else "(max-width: 760px) 50vw, 300px")}'
                        f'<figcaption><b>{esc(PHOTOS[k][1])}</b><span>{esc(PHOTOS[k][5])}</span></figcaption></figure>' for n, k in enumerate(gal))
     trust = "".join(f"<li>{t}</li>" for t in ("Free inspection with photos", "Firm written price", esc(FIN_LINE), "Family owned &amp; insured"))
-    cards = [SVC[x["slug"]] for x in SERVICES]
+    cards = MENU_SERVICES
     def card(s):
         return service_cards([s["slug"]])
-    wall = (card(cards[0]) + card(cards[1]) + card(cards[2]) + card(cards[3])
+    wall = ("".join(card(c) for c in cards[:4])
             + f'<div class="closer rv" aria-hidden="true">{art.plumb("chalk")}</div>'
-            + card(cards[4]) + card(cards[5])
-            + f'<a class="bcta rv" href="{BOOK}">{art.level("chalk")}<div><h3>Not sure what you need?</h3><p>That is what the free inspection is for. We look, take photos and tell you plainly.</p></div><span class="more">Book a free inspection <span class="arrow">→</span></span></a>'
-            + f'<div class="closer trw rv" aria-hidden="true">{art.trowel("chalk")}</div>')
+            + "".join(card(c) for c in cards[4:7])
+            + f'<div class="closer trw rv" aria-hidden="true">{art.trowel("chalk")}</div>'
+            + f'<a class="bcta wide rv" href="{BOOK}">{art.level("chalk")}<div><h3>Not sure what you need?</h3><p>That is what the free inspection is for. We look, take photos and tell you plainly.</p></div><span class="more">Book a free inspection <span class="arrow">→</span></span></a>')
     body = f"""
 <section class="hero" aria-label="Introduction">
  <div class="wrap">
@@ -720,7 +722,7 @@ def build_home():
 def build_service(s):
     nav_l = s["nav"].split(" (")[0]
     steps = "".join(f'<div class="step4 rv"><span class="num">{ROMAN[i-1]}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for i, (h, p) in enumerate(s["steps"], 1))
-    rel = s.get("rel") or [x["slug"] for x in SERVICES if x["slug"] != s["slug"]][:3]
+    rel = s.get("related") or [x["slug"] for x in MENU_SERVICES if x["slug"] != s["slug"]][:3]
     glance = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in s["glance"])
     toc_items = [(t["id"], t["h"]) for t in s["learn"]] + [("options", "Your options"), ("process", "How we do it"), ("hiring", "Hiring a mason"),
                  ("cost", "Cost and financing"), ("care", "Making it last"), ("faq", "Questions")]
@@ -858,7 +860,10 @@ def build_areas():
                 body, active="areas", schemas=[crumbs_schema([("Home", ""), ("Service areas", "service-areas.html")])])
 
 def build_cost():
-    rows = "".join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in PRICE_TABLE)
+    def label(a):
+        u = PRICE_LINKS.get(a)
+        return f'<a href="{u}.html">{esc(a)}</a>' if u else esc(a)
+    rows = "".join(f'<li><span>{label(a)}</span><b>{esc(b)}</b></li>' for a, b in PRICE_TABLE)
     drivers = [("Height and access", "Tall chimneys and steep roofs need more safety gear and setup."),
                ("How deep the damage goes", "Worn mortar is a repoint. Loose brick can mean a rebuild."),
                ("Matching", "Matching old brick, stone or mortar color takes more time."),
@@ -971,63 +976,215 @@ def build_404():
 </div></section>"""
     return page("404.html", "Page not found | Lomonaco Masonry", "This page could not be found.", body)
 
-# ------------------------------------------------------------------ OFFER LANDING PAGE (ads)
-# Stone chimney repair, with a winter booking bonus the visitor picks. Kept out of the menu and footer.
-# Edit the offers and the end date here. Ads can open the page on one offer: /chimney-stone-repair/#offer-seal
-# (or ?offer=seal). After OFFER_END the page drops the bonus and offers the free inspection alone.
+# ------------------------------------------------------------------ OFFER LANDING PAGES (ads)
+# Landing pages for ads, each with a winter booking bonus the visitor picks. Kept out of the menu and footer.
+# Edit the offers and the end date here. Ads can open a page on one offer: /chimney-stone-repair/#offer-seal
+# (or ?offer=seal). After OFFER_END each page drops the bonus and offers the free inspection or visit alone.
 OFFER_END = datetime.date(2027, 2, 28)
-OFFERS = {
-  "lock":   {"tag": "Spring price lock", "big": "$300 off", "sub": "any stone chimney job over $2,500",
-             "terms": "Book by Feb 28, 2027 for work March to June. Your winter price is held.", "code": "LOCK300",
-             "btn": "Claim $300 off", "ribbon": "Winter booking: $300 off spring stone chimney work.", "cta": "Lock in $300 off before spring fills up"},
-  "seal":   {"tag": "Free crown seal", "big": "Free", "sub": "crown crack-seal and flashing reseal with any chimney repointing",
-             "terms": "A $450 value, added to any repointing job booked by Feb 28, 2027.", "code": "SEAL450",
-             "btn": "Claim my free crown seal", "ribbon": "Winter booking: free crown seal with any stone chimney repointing.", "cta": "Get your crown sealed free this spring"},
-  "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
-             "terms": "Up to $750 off any stone chimney job booked by Feb 28, 2027.", "code": "THANKS10",
-             "btn": "Claim 10% off", "ribbon": "Winter booking: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% before spring fills up"},
-}
-STONE_CHIMNEY_FAQS = [
-  ("How much does stone chimney repair cost?", f"It depends on height, access and how deep the joints have worn. In our area, chimney repointing runs {PRICE_TABLE[1][1].replace('–', ' to ')}, a new crown {PRICE_TABLE[0][1].replace('–', ' to ')}, and a rebuild from the roofline up {PRICE_TABLE[2][1].replace('–', ' to ')}. Your free inspection comes with a firm written price."),
-  ("Can you repair a stone chimney in winter?", "We inspect and price all winter. Mortar needs several days above about 40°F to cure, so repointing is scheduled for spring. Booking now gets you an early spot and this winter's bonus."),
-  ("Do I have to pay anything to claim the offer?", "No. Claiming is free and there's no deposit to hold your bonus. It is written onto your price, and you only sign if you want the work done."),
-  ("Repair or rebuild?", "Most stone chimneys only need repointing and a few stones reset. A rebuild is only needed when the stack leans or the stones have come loose deep inside. We show you photos either way."),
-  ("Do you clean chimneys or install liners?", "No. We are masons. Your chimney sweep handles cleaning and liners, and we handle the stone, mortar and crown."),
-  ("Where do you work?", "We're based on Main Street in Linfield and work all over Montgomery County, plus Bucks, Lehigh and Berks County."),
-  ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}"),
+_p = lambda k: _PRICE[k].replace("–", " to ")
+_ages = [(x, x) for x in ("Before 1940", "1940 to 1980", "After 1980", "Not sure")]
+
+OFFER_PAGES = [
+ {"slug": "chimney-stone-repair", "name": "Stone chimney repair", "page": "Stone chimney landing page",
+  "title": "Stone Chimney Repair in Montgomery County, PA | Winter Offer | Lomonaco Masonry",
+  "desc": "Fieldstone and stone chimney repair across Montgomery County, PA: repointing in lime mortar, crowns, loose stones and flashing. Free inspection with photos. Book this winter and save on spring work.",
+  "default": "lock",
+  "offers": {
+   "lock":   {"tag": "Spring price lock", "big": "$300 off", "sub": "any stone chimney job over $2,500",
+              "terms": "Book by Feb 28, 2027 for work March to June. Your winter price is held.", "code": "LOCK300",
+              "btn": "Claim $300 off", "ribbon": "Winter booking: $300 off spring stone chimney work.", "cta": "Lock in $300 off before spring fills up"},
+   "seal":   {"tag": "Free crown seal", "big": "Free", "sub": "crown crack-seal and flashing reseal with any chimney repointing",
+              "terms": "A $450 value, added to any repointing job booked by Feb 28, 2027.", "code": "SEAL450",
+              "btn": "Claim my free crown seal", "ribbon": "Winter booking: free crown seal with any stone chimney repointing.", "cta": "Get your crown sealed free this spring"},
+   "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
+              "terms": "Up to $750 off any stone chimney job booked by Feb 28, 2027.", "code": "THANKS10",
+              "btn": "Claim 10% off", "ribbon": "Winter booking: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% before spring fills up"}},
+  "kicker": "Stone chimney repair · Montgomery County, PA",
+  "h1": 'Stone chimney repair, <span class="hl">done right the first time</span>',
+  "lede": "Crumbling joints, loose stones, a cracked crown or a leak by the fireplace. We repoint and rebuild fieldstone chimneys in soft lime mortar, the way they were first laid. The mason who prices your chimney is the mason who fixes it.",
+  "ticks": ["Free inspection with roof photos", "Three written options", "Your written price is the price"],
+  "q1": "What's going on with your chimney?",
+  "q1_opts": [("Stone chimney: leak or water stain", "Leak or water stain"), ("Stone chimney: crumbling mortar", "Crumbling mortar"),
+              ("Stone chimney: loose or missing stones", "Loose or missing stones"), ("Stone chimney: cracked crown", "Cracked top (crown)"),
+              ("Stone chimney: leaning", "Chimney is leaning"), ("Stone chimney: not sure", "Not sure, need a look")],
+  "q2": "When was the house built?", "q2_key": "House built", "q2_opts": _ages,
+  "note_ph": "e.g. leak shows after heavy rain",
+  "offers_head": ("This winter only", "Choose your winter booking bonus", "Mortar needs warm weather to cure, so spring fills up fast. Book your inspection now and pick one bonus. It's written onto your price."),
+  "always": ["Free inspection with photos", "Three written options", f"{FIN_LINE}, with approved credit", "No deposit to claim"],
+  "anno_photo": "lehigh-oven", "anno_caption": 'A fieldstone chimney at Rodale Farm, Lehigh County. <a href="photo-credits.html">Photo credit</a>',
+  "pins": [(43, 9), (53, 26), (42, 45), (36, 69)],
+  "fails_head": ("Where stone chimneys fail", "Four places we check on every chimney"),
+  "fails": [("The crown", "The cap on top takes the most weather. A cracked crown lets water straight into the stack."),
+            ("Flashing at the roof", "Where the roof meets stone is the most common leak. We set metal flashing into the joints."),
+            ("Mortar joints", "Once joints wash out, stones loosen. Repointing fills them deep and tight again."),
+            ("Loose or shifted stones", "We reset loose stones and rebuild only the courses that need it, matched to your stone.")],
+  "why": ("Why it matters who does it", "Old stone needs soft mortar",
+          "Most stone chimneys around here were laid before 1940 in soft lime mortar. Patch them with hard cement mortar and water gets trapped, freezes, and pushes the stone faces off. We repoint with lime, matched in colour, so the joints wear instead of your stone."),
+  "why_photo": "mont-trappe", "why_caption": "Stone chimneys on the Muhlenberg House, Trappe, Montgomery County",
+  "cost_title": "What stone chimney work costs",
+  "prices": [("Chimney repointing", _PRICE["Chimney repointing"]), ("New chimney crown", _PRICE["Chimney crown replacement"]), ("Rebuild, roofline up", _PRICE["Chimney rebuild (roofline up)"].replace("foot", "ft"))],
+  "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We go up and look", "A free inspection on the roof. You get the photos either way."),
+            ("You get three prices", "Repair, restore or rebuild, in writing, with your bonus applied.")],
+  "done": ["We call you within one business day to set a time.", "We inspect the chimney and take photos.", "You get three written prices with your bonus applied."],
+  "cta_label": "Ends February 28", "cta_lede": "Free inspection, photos and three written prices. No cost, no pressure.",
+  "ended": {"big": "Free inspection", "sub": "with roof photos and three written prices", "ribbon": "Free stone chimney inspection with photos.",
+            "title": "Book a free stone chimney inspection", "btn": "Request my free inspection"},
+  "faqs": [
+   ("How much does stone chimney repair cost?", f"It depends on height, access and how deep the joints have worn. In our area, chimney repointing runs {_p('Chimney repointing')}, a new crown {_p('Chimney crown replacement')}, and a rebuild from the roofline up {_p('Chimney rebuild (roofline up)')}. Your free inspection comes with a firm written price."),
+   ("Can you repair a stone chimney in winter?", "We inspect and price all winter. Mortar needs several days above about 40°F to cure, so repointing is scheduled for spring. Booking now gets you an early spot and this winter's bonus."),
+   ("Do I have to pay anything to claim the offer?", "No. Claiming is free and there's no deposit to hold your bonus. It is written onto your price, and you only sign if you want the work done."),
+   ("Repair or rebuild?", "Most stone chimneys only need repointing and a few stones reset. A rebuild is only needed when the stack leans or the stones have come loose deep inside. We show you photos either way."),
+   ("Do you clean chimneys or install liners?", "No. We are masons. Your chimney sweep handles cleaning and liners, and we handle the stone, mortar and crown."),
+   ("Where do you work?", "We're based on Main Street in Linfield and work all over Montgomery County, plus Bucks, Lehigh and Berks County."),
+   ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}")]},
+
+ {"slug": "step-stoop-repair", "name": "Step and stoop repair", "page": "Steps and stoops landing page",
+  "title": "Brick & Stone Step and Stoop Repair in Montgomery County, PA | Winter Offer | Lomonaco Masonry",
+  "desc": "Brick and stone step and stoop repair and rebuilds across Montgomery County, PA, built on solid footings so they stop cracking. Free inspection and written price. Book this winter and save on spring work.",
+  "default": "lock",
+  "offers": {
+   "lock":   {"tag": "Spring price lock", "big": "$250 off", "sub": "any step or stoop job over $2,000",
+              "terms": "Book by Feb 28, 2027 for work March to June. Your winter price is held.", "code": "STEP250",
+              "btn": "Claim $250 off", "ribbon": "Winter booking: $250 off spring step and stoop work.", "cta": "Lock in $250 off before spring fills up"},
+   "rail":   {"tag": "Free railing reset", "big": "Free", "sub": "iron railing re-set solid in the new masonry with any step rebuild",
+              "terms": "A $350 value, added to any step or stoop rebuild booked by Feb 28, 2027.", "code": "RAIL350",
+              "btn": "Claim my free railing reset", "ribbon": "Winter booking: free railing reset with any step rebuild.", "cta": "Get a solid railing free this spring"},
+   "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for seniors 65+, veterans, first responders and teachers",
+              "terms": "Up to $500 off any step or stoop job booked by Feb 28, 2027.", "code": "STEPS10",
+              "btn": "Claim 10% off", "ribbon": "Winter booking: 10% off steps for seniors, veterans, first responders and teachers.", "cta": "Claim your 10% before spring fills up"}},
+  "kicker": "Step and stoop repair · Montgomery County, PA",
+  "h1": 'Front steps that are <span class="hl">solid underfoot again</span>',
+  "lede": "Loose bricks, wobbly treads, cracks that grow every winter, or steps pulling away from the house. We fix the cause, not just the surface: a solid footing, a slope that sheds water, and brick or stone matched to your home.",
+  "ticks": ["Free inspection, no pressure", "We fix the cause, not just the cracks", "Your written price is the price"],
+  "q1": "What's going on with your steps?",
+  "q1_opts": [("Steps: loose or wobbly bricks or stones", "Loose or wobbly bricks"), ("Steps: cracks getting worse", "Cracks getting worse"),
+              ("Steps: pulling away from the house", "Pulling away from house"), ("Steps: sinking or uneven", "Sinking or uneven"),
+              ("Steps: loose railing", "Loose railing"), ("Steps: want them rebuilt", "Want them rebuilt"), ("Steps: not sure", "Not sure, need a look")],
+  "q2": "What are the steps made of?", "q2_key": "Steps made of",
+  "q2_opts": [(x, x) for x in ("Brick", "Stone", "Concrete with brick or stone on top", "Not sure")],
+  "note_ph": "e.g. 4 front steps, top step is loose",
+  "offers_head": ("This winter only", "Choose your winter booking bonus", "Mortar needs warm weather to cure, so step work is built from March on and spring books up fast. Book your inspection now and pick one bonus. It's written onto your price."),
+  "always": ["Free inspection", "A firm written price", f"{FIN_LINE}, with approved credit", "No deposit to claim"],
+  "anno_photo": "berks-kenhorst", "anno_caption": 'Stone steps up a front lawn in Kenhorst, Berks County. <a href="photo-credits.html">Photo credit</a>',
+  "pins": [(22, 68), (13, 74), (31, 73), (20, 81)], "zoom": (1.8, 0, 94),  # zoom the photo onto the steps (scale, origin x %, origin y %)
+  "fails_head": ("Why steps fail", "Four things we check on every set of steps"),
+  "fails": [("The treads", "The top of each step takes rain and snow. Treads that are flat or tip back hold water, and frost lifts them."),
+            ("The ends and sides", "Side walls and end bricks loosen first. Once one goes, water gets behind the rest."),
+            ("Mortar joints", "Worn joints let water into the steps. It freezes, swells and cracks the masonry apart."),
+            ("The footing", "Steps that sink or pull away from the house usually sit on a weak base. A real footing stops it.")],
+  "why": ("Why they keep cracking", "Fix the cause, not just the cracks",
+          "Patching cracks with fresh mortar looks fine for a season, then frost opens them again. Lasting step repairs start underneath: a footing deep enough that frost can't lift it, treads sloped so water runs off, and joints packed solid. Then the brick or stone goes back on, matched to your home."),
+  "why_photo": "craft2", "why_caption": "Masons setting stone",
+  "cost_title": "What step and stoop work costs",
+  "prices": [("Brick or stone step rebuild", _PRICE["Brick or stone steps"]), ("Brick repointing", _PRICE["Brick repointing"]), ("Smallest job we take", "$750")],
+  "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We look at the steps", "A free inspection. We check the treads, the joints and what's underneath."),
+            ("You get a firm price", "Repair or rebuild, in writing, with your bonus applied.")],
+  "done": ["We call you within one business day to set a time.", "We inspect the steps and what's underneath them.", "You get a firm written price with your bonus applied."],
+  "cta_label": "Ends February 28", "cta_lede": "Free inspection and a firm written price. No cost, no pressure.",
+  "ended": {"big": "Free inspection", "sub": "and a firm written price", "ribbon": "Free step and stoop inspection.",
+            "title": "Book a free step and stoop inspection", "btn": "Request my free inspection"},
+  "faqs": [
+   ("How much does step repair cost?", f"Rebuilding brick or stone steps in our area runs {_p('Brick or stone steps')}, depending on size, material and what's underneath. Smaller repairs start at our $750 minimum. Your free inspection comes with a firm written price."),
+   ("Can you fix my steps in winter?", "We inspect and price all winter. Mortar needs several days above about 40°F to cure, so step work is built from March on. Booking now gets you an early spring spot and this winter's bonus. If a step is loose now, tell us and we'll advise you on keeping it safe until then."),
+   ("Do I have to pay anything to claim the offer?", "No. Claiming is free and there's no deposit to hold your bonus. It is written onto your price, and you only sign if you want the work done."),
+   ("Repair or rebuild?", "If the footing is sound and only the top layer is loose, we can often reset the treads and repoint. If the steps are sinking or pulling away from the house, they need a new base, and we'll show you why."),
+   ("Can you match the brick or stone on my house?", "Usually, yes. We find matching new brick or stone, or reuse the good pieces from the old steps."),
+   ("Do you build big retaining walls or patios?", "We build steps, stoops and smaller garden walls. For big walls and patios, we can recommend a hardscaper we trust."),
+   ("Where do you work?", "We're based on Main Street in Linfield and work all over Montgomery County, plus Bucks, Lehigh and Berks County."),
+   ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}")]},
+
+ {"slug": "fireplace-indoor-stone", "name": "Stone fireplaces", "page": "Fireplace landing page",
+  "title": "Stone Fireplace Surrounds & Refacing in Montgomery County, PA | Winter Offer | Lomonaco Masonry",
+  "desc": "Stone fireplace surrounds, hearths and refacing over old or painted brick across Montgomery County, PA. Indoor work we can build this winter. Free design visit and written price.",
+  "default": "now",
+  "offers": {
+   "now":    {"tag": "Winter install", "big": "$500 off", "sub": "any stone fireplace surround over $5,000",
+              "terms": "Book by Feb 28, 2027. Indoor work, so we can build it this winter.", "code": "FIRE500",
+              "btn": "Claim $500 off", "ribbon": "Winter install: $500 off a new stone fireplace.", "cta": "Get $500 off your stone fireplace this winter"},
+   "hearth": {"tag": "Free hearth upgrade", "big": "Free", "sub": "upgrade to a solid bluestone hearth with any full stone surround",
+              "terms": "A $400 value, added to any full surround booked by Feb 28, 2027.", "code": "HEARTH400",
+              "btn": "Claim my free hearth upgrade", "ribbon": "Winter install: free bluestone hearth upgrade with any stone surround.", "cta": "Get a bluestone hearth free this winter"},
+   "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
+              "terms": "Up to $750 off any stone fireplace job booked by Feb 28, 2027.", "code": "FIRE10",
+              "btn": "Claim 10% off", "ribbon": "Winter install: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% this winter"}},
+  "kicker": "Stone fireplaces · Montgomery County, PA",
+  "h1": 'A stone fireplace, <span class="hl">built this winter</span>',
+  "lede": "Reface a dated or painted brick fireplace in stone, build a new surround and hearth, or repair an old stone fireplace. It's indoor work, so the cold doesn't stop us. We set every stone by hand and keep your home clean while we work.",
+  "ticks": ["Free design visit in your home", "Natural and manufactured stone samples", "Your written price is the price"],
+  "q1": "What would you like done?",
+  "q1_opts": [("Fireplace: reface brick with stone", "Cover brick with stone"), ("Fireplace: new stone surround", "New stone surround"),
+              ("Fireplace: repair loose or cracked stone", "Repair loose or cracked stone"), ("Fireplace: new or bigger hearth", "New or bigger hearth"),
+              ("Fireplace: stone around an insert or stove", "Stone around an insert or stove"), ("Fireplace: not sure yet", "Not sure yet")],
+  "q2": "What's there now?", "q2_key": "There now",
+  "q2_opts": [(x, x) for x in ("Brick", "Painted brick", "Old stone", "Drywall or nothing yet")],
+  "note_ph": "e.g. painted brick, want floor-to-ceiling stone",
+  "offers_head": ("This winter only", "Choose your winter install bonus", "Fireplace work is done indoors, so winter is a good time to build it. Book your design visit now and pick one bonus. It's written onto your price."),
+  "always": ["Free design visit", "Stone samples in your own room", f"{FIN_LINE}, with approved credit", "No deposit to claim"],
+  "anno_photo": "fireplace", "anno_caption": 'A stone fireplace with a raised hearth. <a href="photo-credits.html">Photo credit</a>',
+  "pins": [(50, 14), (45, 30), (66, 46), (50, 70)],
+  "fails_head": ("What we look at", "Four parts of every stone fireplace"),
+  "fails": [("The surround", "The stone face around and above the opening. We pick the stone with you and set each piece solid."),
+            ("The mantel", "A stone shelf, a timber beam or none at all. Whatever you pick is set level and solid, and kept clear of the heat."),
+            ("The firebox edge", "Stone nearest the fire takes the most heat, so we keep to safe clearances around the opening."),
+            ("The hearth", "The floor in front of the fire. We size it for your opening so sparks land on stone, not your floor.")],
+  "why": ("Built safe, not just good looking", "Real masonry, set to last",
+          "A stone fireplace is heavy and sits right next to fire. Over clean brick we set stone straight on. Over painted brick or drywall we add metal lath and a scratch coat first, so the stone has something to grip. Clearances and hearth size follow code and your insert maker's instructions."),
+  "why_photo": "craft2", "why_caption": "Masons setting stone",
+  "cost_title": "What a stone fireplace costs",
+  "prices": [("Stone fireplace surround", _PRICE["Indoor stone fireplace surround"]), ("Stone veneer, new", _PRICE["Stone veneer, new"]), ("Stone repair", _PRICE["Stone veneer repair"])],
+  "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We visit and measure", "A free design visit. We bring stone samples to see in your own room."),
+            ("You get a firm price", "In writing, with your bonus applied. Then we book your install date.")],
+  "done": ["We call you within one business day to set a time.", "We visit, measure and bring stone samples.", "You get a firm written price with your bonus applied."],
+  "cta_label": "Ends February 28", "cta_lede": "Free design visit, stone samples and a firm written price. No cost, no pressure.",
+  "ended": {"big": "Free design visit", "sub": "with stone samples and a firm written price", "ribbon": "Free stone fireplace design visit.",
+            "title": "Book a free fireplace design visit", "btn": "Request my free design visit"},
+  "faqs": [
+   ("How much does a stone fireplace cost?", f"A stone fireplace surround in our area usually runs {_p('Indoor stone fireplace surround')}. Size, the stone you pick and what's there now make the difference. Your free design visit ends with a firm written price."),
+   ("Can you really do this in winter?", "Yes. It's indoor work in a heated house, so the mortar cures properly. That makes winter a good time to get it done."),
+   ("Do I have to pay anything to claim the offer?", "No. Claiming is free and there's no deposit to hold your bonus. It is written onto your price, and you only sign if you want the work done."),
+   ("Can you put stone over my brick fireplace?", "Usually, yes. Clean, unpainted brick can take stone directly. Painted or sealed brick needs metal lath and a scratch coat of mortar first, so the stone has something to grip."),
+   ("Natural or manufactured stone: which is better?", "Both look great when they're set well. Natural stone is heavier, costs more, and every piece is real rock. Manufactured stone is lighter and comes in many shapes and colors. We'll show you both."),
+   ("How messy is it?", "We cover your floors and furniture, and cut stone outside when we can to keep dust down. Then we clean up and walk you through the finished fireplace."),
+   ("Do you install gas inserts or wood stoves?", "No. Your hearth dealer or chimney sweep installs the insert or stove, the liner and any gas line. We build the stone around it, keeping to the maker's clearances."),
+   ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}")]},
 ]
 
-def build_stone_chimney_landing():
-    o = OFFERS["lock"]
+def build_offer_landing(L):
+    offers, k0 = L["offers"], L["default"]
+    o = offers[k0]
     days = max(0, (OFFER_END - datetime.date.today()).days)
+    end_label = OFFER_END.strftime("%b %-d")
     tiles = lambda name, kind, vals: "".join(f'<label class="tile"><input type="{kind}" name="{name}" value="{esc(v)}"> {esc(t)}</label>' for v, t in vals)
-    problems = tiles("service", "checkbox", [("Stone chimney: leak or water stain", "Leak or water stain"), ("Stone chimney: crumbling mortar", "Crumbling mortar"),
-        ("Stone chimney: loose or missing stones", "Loose or missing stones"), ("Stone chimney: cracked crown", "Cracked top (crown)"),
-        ("Stone chimney: leaning", "Chimney is leaning"), ("Stone chimney: not sure", "Not sure, need a look")])
-    built = tiles("built", "radio", [(x, x) for x in ("Before 1940", "1940 to 1980", "After 1980", "Not sure")])
+    problems = tiles("service", "checkbox", L["q1_opts"])
+    q2 = tiles("q2", "radio", L["q2_opts"])
     cur_attr = ' aria-current="true"'
-    cards = "".join(f'<div class="ocard rv" data-k="{k}"{cur_attr if k == "lock" else ""}><p class="t-tag">{esc(x["tag"])}</p><p class="o-big">{esc(x["big"])}</p>'
-                    f'<p>{esc(x["sub"])}. {esc(x["terms"])}</p><button class="btn btn-primary" type="button" data-pick="{k}">{"Selected ✓" if k == "lock" else "Choose this bonus"}</button></div>'
-                    for k, x in OFFERS.items())
-    fails = [("The crown", "The cap on top takes the most weather. A cracked crown lets water straight into the stack."),
-             ("Flashing at the roof", "Where the roof meets stone is the most common leak. We set metal flashing into the joints."),
-             ("Mortar joints", "Once joints wash out, stones loosen. Repointing fills them deep and tight again."),
-             ("Loose or shifted stones", "We reset loose stones and rebuild only the courses that need it, matched to your stone.")]
-    fails_html = "".join(f'<li><span class="n">{i}</span><div><h3>{esc(h)}</h3><p>{esc(p)}</p></div></li>' for i, (h, p) in enumerate(fails, 1))
-    pins = "".join(f'<span class="apin" style="left:{x}%;top:{y}%">{i}</span>' for i, (x, y) in enumerate([(43, 9), (53, 26), (42, 45), (36, 69)], 1))
-    prices = "".join(f"<li><span>{esc(a)}</span><b>{esc(b)}</b></li>" for a, b in [("Chimney repointing", PRICE_TABLE[1][1]), ("New chimney crown", PRICE_TABLE[0][1]), ("Rebuild, roofline up", PRICE_TABLE[2][1].replace("foot", "ft"))])
-    offers_json = json.dumps({"end": OFFER_END.isoformat(), "offers": OFFERS}, ensure_ascii=False).replace("</", "<\\/")
-    body = f"""<p class="ribbon"><b id="r-text">{esc(o['ribbon'])}</b> <span id="r-days">Ends Feb 28, {days} days left.</span> <a href="#claim">Claim it →</a></p>
-<section class="lp-hero" aria-label="Stone chimney repair offer"><div class="wrap lp-grid">
+    cards = "".join(f'<div class="ocard rv" data-k="{k}"{cur_attr if k == k0 else ""}><p class="t-tag">{esc(x["tag"])}</p><p class="o-big">{esc(x["big"])}</p>'
+                    f'<p>{esc(x["sub"])}. {esc(x["terms"])}</p><button class="btn btn-primary" type="button" data-pick="{k}">{"Selected ✓" if k == k0 else "Choose this bonus"}</button></div>'
+                    for k, x in offers.items())
+    fails_html = "".join(f'<li><span class="n">{i}</span><div><h3>{esc(h)}</h3><p>{esc(p)}</p></div></li>' for i, (h, p) in enumerate(L["fails"], 1))
+    zs, zx, zy = L.get("zoom", (1, 50, 50))
+    pins = "".join(f'<span class="apin" style="left:{zx + (x - zx) * zs:.0f}%;top:{zy + (y - zy) * zs:.0f}%">{i}</span>' for i, (x, y) in enumerate(L["pins"], 1))
+    anno_img = img(L['anno_photo'], sizes="(max-width: 900px) 100vw, 560px")
+    if zs != 1: anno_img = anno_img.replace("<img ", f'<img style="transform:scale({zs});transform-origin:{zx}% {zy}%" ', 1)
+    prices = "".join(f"<li><span>{esc(a)}</span><b>{esc(b)}</b></li>" for a, b in L["prices"])
+    steps = "".join(f'<div class="step3 rv"><span class="num">{n}</span><h3>{esc(h)}</h3><p>{esc(p)}</p></div>' for n, (h, p) in zip(("I", "II", "III"), L["steps"]))
+    ticks = "".join(f"<li>{esc(t)}</li>" for t in L["ticks"] + [FIN_LINE])
+    always = "".join(f"<span>{esc(t)}</span>" for t in L["always"])
+    oh, wl, wh, wt = L["offers_head"], *L["why"][:2], L["why"][2]
+    js = {"end": OFFER_END.isoformat(), "endLabel": end_label, "default": k0, "offers": offers, "page": L["page"], "q2": L["q2_key"],
+          "ended": L["ended"], "done": L["done"]}
+    offers_json = json.dumps(js, ensure_ascii=False).replace("</", "<\\/")
+    body = f"""<p class="ribbon"><b id="r-text">{esc(o['ribbon'])}</b> <span id="r-days">Ends {end_label}, {days} days left.</span> <a href="#claim">Claim it →</a></p>
+<section class="lp-hero" aria-label="{esc(L['name'])} offer"><div class="wrap lp-grid">
  <div>
-  <p class="kicker">Stone chimney repair · Montgomery County, PA</p>
-  <h1>Stone chimney repair, <span class="hl">done right the first time</span></h1>
-  <p class="lede">Crumbling joints, loose stones, a cracked crown or a leak by the fireplace. We repoint and rebuild fieldstone chimneys in soft lime mortar, the way they were first laid. The mason who prices your chimney is the mason who fixes it.</p>
+  <p class="kicker">{esc(L['kicker'])}</p>
+  <h1>{L['h1']}</h1>
+  <p class="lede">{esc(L['lede'])}</p>
   <div class="ticket" id="coupon" aria-live="polite">
    <div class="ticket-main"><p class="t-tag" id="c-tag">{esc(o['tag'])}</p><p class="t-big" id="c-big">{esc(o['big'])}</p><p class="t-sub" id="c-sub">{esc(o['sub'])}</p><p class="t-terms" id="c-terms">{esc(o['terms'])}</p></div>
    <div class="ticket-stub"><span class="t-days" id="c-days">{days}</span><span class="t-dlabel">days left</span><span class="t-code" id="c-code">{esc(o['code'])}</span></div>
   </div>
-  <ul class="ticks"><li>Free inspection with roof photos</li><li>Three written options</li><li>Your written price is the price</li><li>{esc(FIN_LINE)}</li></ul>
+  <ul class="ticks">{ticks}</ul>
  </div>
  <div class="lpform" id="claim">
   <form id="lp-form" data-lp-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}" novalidate>
@@ -1036,22 +1193,22 @@ def build_stone_chimney_landing():
    <p class="sub">Three quick steps. Under a minute. No obligation.</p>
    <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
    <p class="prog-l" id="prog-l">Step 1 of 3</p>
-   <fieldset class="fstep" data-step="1"><legend>What's going on with your chimney?</legend>
+   <fieldset class="fstep" data-step="1"><legend>{esc(L['q1'])}</legend>
     <div class="tiles">{problems}</div><p class="ferr" data-err></p>
     <div class="frow"><button class="btn btn-primary" type="button" data-next>Next step →</button></div></fieldset>
-   <fieldset class="fstep" data-step="2" hidden><legend>About your house</legend>
+   <fieldset class="fstep" data-step="2" hidden><legend>About your home</legend>
     <div class="fgrid"><div class="full"><label class="l" for="f-town">Town or ZIP</label><input type="text" id="f-town" name="town" autocomplete="address-level2" placeholder="e.g. Limerick or 19468" required></div>
-     <div class="full"><span class="l" id="age-l">When was the house built?</span><div class="tiles" role="group" aria-labelledby="age-l">{built}</div></div></div>
+     <div class="full"><span class="l" id="q2-l">{esc(L['q2'])}</span><div class="tiles" role="group" aria-labelledby="q2-l">{q2}</div></div></div>
     <p class="ferr" data-err></p>
     <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Next step →</button></div></fieldset>
-   <fieldset class="fstep" data-step="3" hidden><legend>Where should we send your options?</legend>
+   <fieldset class="fstep" data-step="3" hidden><legend>Where should we send your price?</legend>
     <div class="fgrid"><div><label class="l" for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
      <div><label class="l" for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
      <div class="full"><label class="l" for="f-email">Email (optional)</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
-     <div class="full"><label class="l" for="f-msg">Anything else we should know? (optional)</label><input type="text" id="f-msg" name="note" placeholder="e.g. leak shows after heavy rain"></div></div>
+     <div class="full"><label class="l" for="f-msg">Anything else we should know? (optional)</label><input type="text" id="f-msg" name="note" placeholder="{esc(L['note_ph'])}"></div></div>
     <p class="ferr" data-err></p>
     <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="submit" id="f-submit">{esc(o['btn'])}</button></div></fieldset>
-   <input type="hidden" name="message" id="f-message"><input type="hidden" name="offer" id="f-offer" value="lock"><input type="hidden" name="offer_code" id="f-code" value="{esc(o['code'])}">
+   <input type="hidden" name="message" id="f-message"><input type="hidden" name="offer" id="f-offer" value="{k0}"><input type="hidden" name="offer_code" id="f-code" value="{esc(o['code'])}">
    <p class="lp-fine"><b>We reply within one business day.</b> Prefer to talk? Call <a href="tel:{TEL}" data-track="call_form">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
    </div>
    <div class="form-status" role="status" aria-live="polite"></div>
@@ -1059,44 +1216,43 @@ def build_stone_chimney_landing():
  </div>
 </div></section>
 <section class="band" id="offers"><div class="wrap">
- {section_head("This winter only", "Choose your winter booking bonus", "Mortar needs warm weather to cure, so spring fills up fast. Book your inspection now and pick one bonus. It's written onto your price.")}
+ {section_head(*oh)}
  <div class="offers">{cards}</div>
- <div class="always"><span>Free inspection with photos</span><span>Three written options</span><span>{esc(FIN_LINE)}, with approved credit</span><span>No deposit to claim</span></div>
+ <div class="always">{always}</div>
 </div></section>
 <section class="band light"><div class="wrap anno">
- <figure class="anno-fig rv"><div class="anno-img">{img("lehigh-oven", sizes="(max-width: 900px) 100vw, 560px")}{pins}</div>
-  <figcaption>A fieldstone chimney at Rodale Farm, Lehigh County. <a href="photo-credits.html">Photo credit</a></figcaption></figure>
- <div class="rv">{section_head("Where stone chimneys fail", "Four places we check on every chimney")}<ol class="fails">{fails_html}</ol></div>
+ <figure class="anno-fig rv"><div class="anno-img{' zoom' if zs != 1 else ''}">{anno_img}{pins}</div>
+  <figcaption>{L['anno_caption']}</figcaption></figure>
+ <div class="rv">{section_head(*L['fails_head'])}<ol class="fails">{fails_html}</ol></div>
 </div></section>
 <section class="band"><div class="wrap limebox">
- <div class="rv"><p class="label">Why it matters who does it</p><h2>Old stone needs soft mortar</h2><span class="mline" aria-hidden="true"><i></i></span>
-  <p class="lede muted" style="margin-top:18px">Most stone chimneys around here were laid before 1940 in soft lime mortar. Patch them with hard cement mortar and water gets trapped, freezes, and pushes the stone faces off. We repoint with lime, matched in colour, so the joints wear instead of your stone.</p>
+ <div class="rv"><p class="label">{esc(wl)}</p><h2>{esc(wh)}</h2><span class="mline" aria-hidden="true"><i></i></span>
+  <p class="lede muted" style="margin-top:18px">{esc(wt)}</p>
   <div class="promise"><b>Your written price is the price.</b><p>If we find hidden damage once we start, we stop, show you photos and agree on any change in writing first.</p></div></div>
- <figure class="rv">{img("mont-trappe", sizes="(max-width: 900px) 100vw, 480px")}<figcaption>Stone chimneys on the Muhlenberg House, Trappe, Montgomery County</figcaption></figure>
+ <figure class="rv">{img(L['why_photo'], sizes="(max-width: 900px) 100vw, 480px")}<figcaption>{esc(L['why_caption'])}</figcaption></figure>
 </div></section>
 <section class="band light tight"><div class="wrap costmini">
- <div class="rv"><p class="label">Straight answers on price</p><h2>What stone chimney work costs</h2><p class="muted">Typical prices in our area. Your inspection ends with a firm written price, with your bonus already taken off.</p>
+ <div class="rv"><p class="label">Straight answers on price</p><h2>{esc(L['cost_title'])}</h2><p class="muted">Typical prices in our area. You get a firm written price, with your bonus already taken off.</p>
   <a class="btn btn-primary" href="#claim" style="margin-top:6px">Get my firm price</a></div>
  <div class="est rv"><div class="est-head"><span>Estimate</span><span>typical prices, 2026</span></div><ul class="pricelist">{prices}</ul>
   <p class="est-foot">$750 minimum · {esc(FIN_LINE)}</p></div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("After you send the form", "Simple from start to finish", center=True)}
- <div class="g3"><div class="step3 rv"><span class="num">I</span><h3>We call you back</h3><p>Within one business day, to set a time that suits you.</p></div><div class="step3 rv"><span class="num">II</span><h3>We go up and look</h3><p>A free inspection on the roof. You get the photos either way.</p></div><div class="step3 rv"><span class="num">III</span><h3>You get three prices</h3><p>Repair, restore or rebuild, in writing, with your bonus applied.</p></div></div>
+ <div class="g3">{steps}</div>
 </div></section>
-{faq_block(STONE_CHIMNEY_FAQS)}
+{faq_block(L['faqs'])}
 <section class="band keycta"><div class="wrap">
- <div class="rv"><p class="label">Ends February 28</p><h2 id="k-title">{esc(o['cta'])}</h2><p class="lede">Free inspection, photos and three written prices. No cost, no pressure.</p>
+ <div class="rv"><p class="label">{esc(L['cta_label'])}</p><h2 id="k-title">{esc(o['cta'])}</h2><p class="lede">{esc(L['cta_lede'])}</p>
  <div class="btns"><a class="btn btn-primary" href="#claim">Claim my offer</a><a class="btn btn-ghost" href="tel:{TEL}" data-track="call_cta">Call {esc(C['phone'])}</a></div></div>
  <div class="bench" aria-hidden="true">{art.level("inkline b-level")}{art.brick("inkline b-brick")}{art.trowel("inkline b-trowel")}</div>
 </div></section>
 <script type="application/json" id="lp-offers">{offers_json}</script>"""
-    slug = "chimney-stone-repair"
-    desc = "Fieldstone and stone chimney repair across Montgomery County, PA: repointing in lime mortar, crowns, loose stones and flashing. Free inspection with photos. Book this winter and save on spring work."
-    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Stone Chimney Repair", "serviceType": "Stone chimney repair",
-              "provider": {"@id": C["site_url"] + "/#business"}, "url": f'{C["site_url"]}/{slug}.html', "description": desc,
+    slug = L["slug"]
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": L["name"].title(), "serviceType": L["name"],
+              "provider": {"@id": C["site_url"] + "/#business"}, "url": f'{C["site_url"]}/{slug}.html', "description": L["desc"],
               "areaServed": ["Montgomery County, PA", "Bucks County, PA", "Lehigh County, PA", "Berks County, PA"]}
-    return page(f"{slug}.html", "Stone Chimney Repair in Montgomery County, PA | Winter Offer | Lomonaco Masonry", desc, body,
-                schemas=[svc_ld, faq_schema(STONE_CHIMNEY_FAQS), crumbs_schema([("Home", ""), ("Stone chimney repair", slug + ".html")])])
+    return page(f"{slug}.html", L["title"], L["desc"], body,
+                schemas=[svc_ld, faq_schema(L["faqs"]), crumbs_schema([("Home", ""), (L["name"], slug + ".html")])])
 
 def build_dist():
     """Copy only the public files into dist/, ready to upload to the host (sources and notes stay behind)."""
@@ -1158,7 +1314,7 @@ Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "assets/img"), exist_ok=True)
-    built = [build_home()] + [build_service(s) for s in SERVICES] + [build_service(s) for s in LANDING] + [build_stone_chimney_landing()]
+    built = [build_home()] + [build_service(s) for s in SERVICES] + [build_offer_landing(L) for L in OFFER_PAGES]
     built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
     built += [build_town(t) for t in TOWNS] + [build_credits()]
     build_extras(built)

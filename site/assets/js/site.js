@@ -70,19 +70,19 @@
   const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 }
 
-// offer landing page (chimney-stone-repair): pick an offer, three-step form
+// offer landing pages (chimney-stone-repair, step-stoop-repair, fireplace-indoor-stone): pick an offer, three-step form
 {
   const form = document.getElementById('lp-form');
   const data = document.getElementById('lp-offers');
   if (form && data) {
-    const {end, offers: OFFERS} = JSON.parse(data.textContent);
+    const cfg = JSON.parse(data.textContent), {end, offers: OFFERS} = cfg, E = cfg.ended;
     const $ = id => document.getElementById(id);
     const track = (event, d) => { (window.dataLayer = window.dataLayer || []).push(Object.assign({event}, d || {})); };
     const [ey, em, ed] = end.split('-').map(Number);
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const days = Math.max(0, Math.round((new Date(ey, em - 1, ed) - today) / 864e5));
     const ended = days === 0;
-    let cur = 'lock';
+    let cur = cfg.default;
 
     const setOffer = (k, user) => {
       if (!OFFERS[k] || ended) return;
@@ -108,13 +108,13 @@
     window.addEventListener('hashchange', () => { if (OFFERS[fromUrl()]) setOffer(fromUrl()); });
 
     $('c-days').textContent = days;
-    $('r-days').textContent = days === 1 ? 'Ends tomorrow.' : 'Ends Feb 28, ' + days + ' days left.';
+    $('r-days').textContent = days === 1 ? 'Ends tomorrow.' : 'Ends ' + cfg.endLabel + ', ' + days + ' days left.';
     if (ended) { // after the end date: the free inspection alone
-      $('c-tag').textContent = 'Always free'; $('c-big').textContent = 'Free inspection'; $('c-sub').textContent = 'with roof photos and three written prices';
+      $('c-tag').textContent = 'Always free'; $('c-big').textContent = E.big; $('c-sub').textContent = E.sub;
       $('c-terms').textContent = 'The winter bonus has ended.'; document.querySelector('.ticket-stub').style.display = 'none';
-      $('r-text').textContent = 'Free stone chimney inspection with photos.'; $('r-days').textContent = '';
-      $('offers').hidden = true; $('k-title').textContent = 'Book a free stone chimney inspection';
-      $('f-submit').textContent = 'Request my free inspection'; $('f-offer').value = 'none'; $('f-code').value = '';
+      $('r-text').textContent = E.ribbon; $('r-days').textContent = '';
+      $('offers').hidden = true; $('k-title').textContent = E.title;
+      $('f-submit').textContent = E.btn; $('f-offer').value = 'none'; $('f-code').value = '';
     }
 
     const steps = [...form.querySelectorAll('.fstep')], bars = form.querySelectorAll('.prog i');
@@ -149,12 +149,12 @@
       const m = check(2); err(m); if (m) return;
       const st = form.querySelector('.form-status'), body = form.querySelector('.fbody'), btn = $('f-submit');
       const show = t => { st.textContent = t; st.classList.add('show'); };
-      const o = OFFERS[cur], built = form.querySelector('input[name=built]:checked');
+      const o = OFFERS[cur], q2 = form.querySelector('input[name=q2]:checked');
       const src = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid'].map(n => qs.get(n) ? n + '=' + qs.get(n) : '').filter(Boolean).join(', ');
       $('f-message').value = [
-        'Stone chimney landing page',
+        cfg.page,
         ended ? 'Offer: none (ended)' : 'Offer: ' + o.tag + ' (code ' + o.code + ')',
-        'House built: ' + (built ? built.value : 'not given'),
+        cfg.q2 + ': ' + (q2 ? q2.value : 'not given'),
         $('f-msg').value.trim() ? 'Note: ' + $('f-msg').value.trim() : '',
         src ? 'Ad source: ' + src : ''
       ].filter(Boolean).join('\n');
@@ -165,11 +165,12 @@
         const res = await fetch(ep, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
         if (!res.ok) throw new Error(res.status);
         track('lp_lead', {offer: cur});
-        body.innerHTML = '<div class="lp-done"><h2>You’re booked in.</h2><p></p><ol><li>We call you within one business day to set a time.</li><li>We inspect the chimney and take photos.</li><li>You get three written prices with your bonus applied.</li></ol></div>';
-        body.querySelector('p').textContent = ended ? 'Your free inspection request is in.' : 'Your ' + o.tag.toLowerCase() + ' (code ' + o.code + ') is saved with your request.';
+        body.innerHTML = '<div class="lp-done"><h2>Your request is in.</h2><p></p><ol></ol></div>';
+        cfg.done.forEach(t => { const li = document.createElement('li'); li.textContent = t; body.querySelector('ol').appendChild(li); });
+        body.querySelector('p').textContent = ended ? 'We have your details and will call you soon.' : 'Your ' + o.tag.toLowerCase() + ' (code ' + o.code + ') is saved with your request.';
         $('claim').scrollIntoView({block: 'nearest'});
       } catch (er) {
-        btn.disabled = false; btn.textContent = ended ? 'Request my free inspection' : o.btn;
+        btn.disabled = false; btn.textContent = ended ? E.btn : o.btn;
         show('That did not go through. Please call ' + form.dataset.phone + ' instead.');
       }
     });
