@@ -146,12 +146,14 @@ PLACE_LEFT = {"Lansdale", "Ambler", "Souderton", "Royersford", "Pottstown"}
 PLACES = {"Linfield": (-75.575, 40.21), "Lansdale": (-75.28, 40.24), "Doylestown": (-75.13, 40.31),
           "Allentown": (-75.49, 40.60), "Reading": (-75.93, 40.34), "Collegeville": (-75.45, 40.19), "Ambler": (-75.22, 40.155),
           "Souderton": (-75.325, 40.31), "Perkasie": (-75.29, 40.37), "Pottstown": (-75.65, 40.245), "Emmaus": (-75.50, 40.54),
-          "Boyertown": (-75.64, 40.335), "Royersford": (-75.54, 40.185)}
+          "Boyertown": (-75.64, 40.335), "Royersford": (-75.54, 40.185), "Limerick": (-75.52, 40.235),
+          "North Wales": (-75.278, 40.211), "Telford": (-75.328, 40.322)}
+FEATURE_POS = {"Pottstown": "left", "Souderton": "left", "Lansdale": "above", "North Wales": "below"}  # label side, default right
 
 def _xy(lon, lat):
     return round((lon + 76.45) * 400, 1), round((40.85 - lat) * 520, 1)
 
-def county_map(highlight="montgomery", places=("Lansdale", "Doylestown", "Allentown", "Reading"), links=None):
+def county_map(highlight="montgomery", places=("Lansdale", "Doylestown", "Allentown", "Reading"), links=None, feature=None):
     """A stone-wall map: each county is a stone, the joints are mortar, home county in terracotta."""
     links = links or {}
     out = ['<svg class="cmap" viewBox="-6 14 712 450" role="img" aria-label="Sketch map of Montgomery, Bucks, Lehigh and Berks County, with Linfield marked">',
@@ -174,6 +176,13 @@ def county_map(highlight="montgomery", places=("Lansdale", "Doylestown", "Allent
         left = name in PLACE_LEFT
         out.append(f'<circle class="town" cx="{x}" cy="{y}" r="4"/><text class="town-name" x="{x - 8 if left else x + 8}" y="{y + 4}"'
                    f'{" text-anchor=\"end\"" if left else ""}>{name}</text>')
+    if feature and feature != "Linfield":   # the town a page is about: a terracotta stone, labelled, shown on phones too
+        x, y = _xy(*PLACES[feature])
+        pos = FEATURE_POS.get(feature, "right")
+        tx, ty, anchor = {"left": (x - 14, y + 5, "end"), "right": (x + 14, y + 5, "start"),
+                          "above": (x, y - 14, "middle"), "below": (x, y + 26, "middle")}[pos]
+        out.append(f'<rect class="feat" x="{x - 7}" y="{y - 7}" width="14" height="14" transform="rotate(45 {x} {y})"/>'
+                   f'<text class="feat-name" x="{tx}" y="{ty}" text-anchor="{anchor}">{feature.upper()}</text>')
     x, y = _xy(*PLACES["Linfield"])
     out.append(f'<g class="pin" transform="translate({x} {y})"><path d="M0 0 C-11 -14 -14 -20 -14 -27 A14 14 0 0 1 14 -27 C14 -20 11 -14 0 0 Z"/>'
                f'<circle cy="-27" r="5" class="pin-dot"/></g>'

@@ -3,7 +3,7 @@
 A static site: plain HTML, CSS and JS. It needs no framework and runs on any host (Netlify, Cloudflare Pages, GitHub Pages, WordPress static import).
 
 ## Edit and rebuild
-Most of the copy, pricing, towns and FAQs live in `build.py`. The long homeowner's guides on the six service pages (at a glance, guide topics, options, hiring questions, care tips, extra FAQs) live in `content_services.py`. The financing offer and its fine print are in `CONFIG` (`fin_rate`, `fin_term`, `fin_fine`) and appear everywhere from there. Change them, then run:
+Most of the copy, pricing, towns and FAQs live in `build.py`. The long homeowner's guides on the six service pages (at a glance, guide topics, options, hiring questions, care tips, extra FAQs) live in `content_services.py`. The local content on the 17 town and county pages (local history, the kinds of homes there, local notes and town FAQs) lives in `content_locations.py`; keep its facts to what local sources confirm. The financing offer and its fine print are in `CONFIG` (`fin_rate`, `fin_term`, `fin_fine`) and appear everywhere from there. Change them, then run:
 
     python3 build.py
 

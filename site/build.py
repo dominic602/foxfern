@@ -330,6 +330,9 @@ TOWNS = [
    "intro": "More than a quarter of homes in Berks County were built before 1940. That's a lot of soft brick and fieldstone that needs lime, not cement.",
    "note": "Boyertown is just up the road from Linfield. Across Berks we take on larger repointing and chimney projects."},
 ]
+from content_locations import LOC
+for _t in TOWNS:
+    _t.update(LOC[_t["slug"]])
 COUNTY_HUB = {t["ckey"]: t for t in TOWNS if t.get("hub")}
 COUNTY_LINKS = {k: v["slug"] + ".html" for k, v in COUNTY_HUB.items()}
 
@@ -732,39 +735,61 @@ def build_town(t):
     hub = t.get("hub")
     place = t["name"] if hub else f'{t["name"]}, PA'
     near = ", ".join(t["nearby"])
-    faqs = [(f"Do you work in {t['name']}?", f"Yes. We're based in Linfield and work in {t['name']} and nearby {near}."),
+    faqs = t["faqs"] + [
+            (f"Do you work in {t['name']}?", f"Yes. We're based in Linfield and work in {t['name']} and nearby {near}."),
             ("How soon can you come out?", "Usually within a week. Faster if a home sale is waiting on it."),
-            ("What will it cost?", 'Every job is different. The inspection is free and comes with a firm written price. Our <a href="masonry-cost-guide.html">cost guide</a> shows typical ranges.'),
+            ("What will it cost?", 'Every job is different. The inspection is free and comes with a firm written price. Our [cost guide](masonry-cost-guide.html) shows typical ranges.'),
             FIN_FAQ]
     others = "".join(f'<a class="chip" href="{x["slug"]}.html">{esc(x["name"])}</a>' for x in TOWNS if x["slug"] != t["slug"])
     lede = (f"Chimney repair, repointing and stone work for homes across {t['name']}." if hub
             else f"Chimney repair, repointing and stone work for homes in {t['name']} and nearby {near}.")
-    body = phero(f"Masonry in {esc(t['name'])}", lede,
-                 [("Home", "index.html"), ("Service areas", "service-areas.html"), (t["name"], "")], t["photo"], fin="#financing")
-    body += f"""
-<section class="band light"><div class="wrap split even">
- <div class="rv"><p class="label">{esc(t['county'])}</p><h2>Homes in {esc(t['name'])}</h2><span class="mline" aria-hidden="true"><i></i></span></div>
- <div class="rv"><p class="lede">{esc(t['intro'])}</p><p class="muted">{esc(t['note'])}</p></div>
-</div></section>"""
+    notes = [n for n in t["notes"] if t["note"][:40] not in n]   # the callout already shows this one
+    def svc_link(x):
+        return f'<a href="{x}.html">{esc(SVC[x]["nav"].split(" (")[0])}</a>'
+    homes = "".join(
+        f'<div class="hcard rv"><p class="era">{esc(era)}</p><h3>{esc(h)}</h3><p>{esc(txt)}</p>'
+        f'<p class="needs"><span>Usually needs</span>{"".join(svc_link(x) for x in svcs)}</p></div>'
+        for h, era, txt, svcs in t["homes"])
     if hub:
         towns = [x for x in TOWNS if not x.get("hub") and x["ckey"] == t["ckey"]]
         tl = "".join(f'<a class="chip" href="{x["slug"]}.html">{esc(x["name"])}</a>' for x in towns)
-        body += f"""
-<section class="band"><div class="wrap areas">
- <div class="areas-map rv">{art.county_map(highlight=t["ckey"], links=COUNTY_LINKS)}</div>
- <div class="rv">{section_head("On the map", f"Where we work in {esc(t['name'])}", "Linfield, our home base, is marked on the map.")}
-  {f'<div class="chips" style="justify-content:flex-start">{tl}</div>' if tl else f'<p class="muted">{esc(t["county"])} and the towns around them.</p>'}</div>
-</div></section>"""
+        cmap = art.county_map(highlight=t["ckey"], links=COUNTY_LINKS)
+        map_note = "Linfield, our home base, is marked on the map."
+        extra = (f'<p class="label" style="margin-top:28px">Towns with their own page</p><div class="chips" style="justify-content:flex-start">{tl}</div>'
+                 if tl else f'<p class="muted" style="margin-top:22px">We work in {esc(t["county"])} and the towns around them.</p>')
+    else:
+        cmap = art.county_map(highlight=t["ckey"], links=COUNTY_LINKS, places=(), feature=t["feature"])
+        map_note = f"{t['name']} and Linfield, our home base, on our sketch map."
+        extra = ""
+    body = phero(f"Masonry in {esc(place)}", lede,
+                 [("Home", "index.html"), ("Service areas", "service-areas.html"), (t["name"], "")], t["photo"], fin="#financing")
     body += f"""
-<section class="band{' light' if hub else ''}"><div class="wrap">{section_head("Most requested", f"What we do most in {esc(t['name'])}")}<div class="g3">{service_cards(t['work'])}</div></div></section>
+<section class="band light"><div class="wrap split even">
+ <div class="rv"><p class="label">{esc(t['county'])}</p><h2>Homes in {esc(t['name'])}</h2><span class="mline" aria-hidden="true"><i></i></span>
+  <p class="lede" style="margin-top:22px">{esc(t['intro'])}</p></div>
+ <div class="rv prose">{"".join(f"<p>{rich(x)}</p>" for x in t["local"])}<div class="callout"><p class="label">Local note</p><p>{esc(t['note'])}</p></div></div>
+</div></section>
+<section class="band"><div class="wrap">{section_head("Local homes", f"What we see on {esc(t['name'])} homes", "Every age of house needs its own kind of care. Here's what we usually find, and the work that fits.")}
+ <div class="g3">{homes}</div></div></section>
+<section class="band light"><div class="wrap areas">
+ <div class="areas-map rv">{cmap}<p class="note">{esc(map_note)} A sketch, not to scale.</p></div>
+ <div class="rv">{section_head("Good to know", f"Masonry in {esc(t['name'])}: local notes")}{checks(notes)}{extra}</div>
+</div></section>
+<section class="band"><div class="wrap">{section_head("Most requested", f"What we do most in {esc(t['name'])}", "Each service page has a homeowner's guide: warning signs, your options, costs and questions to ask.")}<div class="g3">{service_cards(t['work'])}</div></div></section>
 {fin_band(lede=f"Homeowners in {t['name']} can fix it now, before water does more damage, and spread the cost over two years.")}
-{faq_block(faqs, dark=bool(hub))}
-<section class="band tight{' light' if hub else ''}"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><span class="mline" aria-hidden="true"><i></i></span><div class="chips" style="margin-top:28px">{others}</div></div></section>
+{faq_block([(q, rich(a)) for q, a in faqs], title=f"Masonry questions from {esc(t['name'])}")}
+<section class="band tight"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><span class="mline" aria-hidden="true"><i></i></span>
+ <p class="lede" style="margin-top:18px">Near {esc(t['name'])}, we also work in {esc(near)}.</p><div class="chips" style="margin-top:24px">{others}</div></div></section>
 {cta(title=f"Free inspection in {t['name']}")}
 """
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": f"Masonry in {place}", "serviceType": "Masonry contractor",
+              "provider": {"@id": C["site_url"] + "/#business"}, "url": f'{C["site_url"]}/{t["slug"]}.html',
+              "areaServed": {"@type": "AdministrativeArea" if hub else "City", "name": place if hub else f'{t["name"]}, PA'},
+              "description": f"Chimney repair, brick and lime mortar repointing, stone veneer and steps for homes in {place}."}
     return page(f'{t["slug"]}.html', f"Masonry Contractor in {place} | Chimney, Repointing & Stone | Lomonaco Masonry",
                 f"Family-owned masonry from Linfield, PA serving {place}: chimney repair, brick and lime repointing, stone veneer and steps. Free inspection, 0% financing.",
-                body, active="areas", schemas=[faq_schema(faqs), crumbs_schema([("Home", ""), ("Service areas", "service-areas.html"), (t["name"], t["slug"] + ".html")])])
+                body, active="areas", schemas=[svc_ld, faq_schema([(q, plain(a)) for q, a in faqs]),
+                                                crumbs_schema([("Home", ""), ("Service areas", "service-areas.html"), (t["name"], t["slug"] + ".html")])])
 
 def build_areas():
     body = phero("Where we work", "Based in Linfield, working all over Montgomery County, and in Bucks, Lehigh and Berks County too.",
