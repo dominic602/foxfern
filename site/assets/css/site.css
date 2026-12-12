@@ -281,7 +281,7 @@ a:hover .arrow{transform:translateX(4px)}
 /* prices */
 .pricelist{list-style:none;margin:0;padding:0}
 .pricelist li{display:flex;align-items:baseline;gap:10px;padding:13px 0;font-size:17px}
-.pricelist li span{flex:none;max-width:70%}
+.pricelist li span{flex:0 1 auto;min-width:0;max-width:70%}
 .pricelist li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--line-2);transform:translateY(-4px);min-width:24px}
 .pricelist a{color:inherit;text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:2px;text-underline-offset:4px}
 .pricelist a:hover{color:var(--terra-d)}
@@ -289,7 +289,7 @@ a:hover .arrow{transform:translateX(4px)}
 .pricelist.big li{font-size:18px;padding:15px 0}
 @media(max-width:480px){.pricelist li{flex-wrap:wrap}.pricelist li::after{display:none}.pricelist li span{max-width:none;flex:1 1 100%}}
 .costmini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
-@media(max-width:860px){.costmini{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.costmini{grid-template-columns:minmax(0,1fr)}}
 /* an estimate slip off the pad */
 .est{background:#fff;background-image:linear-gradient(90deg,transparent 46px,rgba(217,120,90,.45) 46px,rgba(217,120,90,.45) 48px,transparent 48px);border:1px solid var(--line-2);box-shadow:8px 8px 0 var(--ink);padding:24px 26px 20px 66px;transform:rotate(-.6deg)}
 .est-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:4px;font:700 14px/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase}
@@ -532,6 +532,30 @@ a:hover .arrow{transform:translateX(4px)}
 .finchip small{font:italic 500 17px/1.1 var(--hand);color:var(--muted)}
 .finchip:hover span{text-decoration:underline;text-underline-offset:4px}
 .fine{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;max-width:62ch}
+.coupons{background:var(--ink);background-image:var(--brick);color:var(--lime)}
+.coupons .label{color:var(--terra)}.coupons h2{color:#fff}.coupons .shead .lede{color:var(--lime)}
+.cgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+.cg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--terra);padding-bottom:10px;margin-bottom:16px}
+.cg-head h3{color:#fff;font-size:20px;margin:0}
+.cg-head a{font:700 12px/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--terra);text-decoration:none;white-space:nowrap}
+.cg-head a:hover{color:var(--lime)}
+.cg-list{display:flex;flex-direction:column;gap:16px}
+.coupon{display:grid;grid-template-columns:minmax(0,1fr) 112px;background:var(--cream);color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--terra-d);transition:transform .15s,box-shadow .15s}
+.coupon:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--terra)}
+.cp-main{padding:14px 16px 13px;display:flex;flex-direction:column;min-width:0}
+.coupon .t-tag{font-size:11px;margin:0 0 5px}
+.cp-big{font:700 30px/1 var(--serif);color:var(--ink)}
+.cp-sub{font:600 14.5px/1.35 var(--sans);color:var(--ink-2);margin:6px 0 5px}
+.cp-terms{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.cp-stub{border-left:2px dashed var(--ink);background:var(--terra-l);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;position:relative;text-align:center}
+.cp-stub::before,.cp-stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;background:var(--ink);border-radius:50%}
+.cp-stub::before{top:-8px}.cp-stub::after{bottom:-8px}
+.cp-code{font:700 12px/1.15 var(--serif);letter-spacing:.08em;color:var(--ink);overflow-wrap:anywhere}
+.cp-claim{font:700 11px/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--terra-d)}
+.c-fine{margin:clamp(26px,3vw,38px) 0 0;color:var(--sand);font-size:14.5px;text-align:center}
+.c-fine a{color:var(--lime);font-weight:600}
+/* Below 1000px each group becomes a swipe row, with the next coupon peeking in so it reads as scrollable. */
+@media(max-width:1000px){.cgroups{grid-template-columns:minmax(0,1fr)}.cg-list{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:8px 8px 14px 0;margin-top:-8px;scrollbar-width:thin;scrollbar-color:var(--terra) transparent}.cg-list .coupon{flex:0 0 min(360px,86%);scroll-snap-align:start}.coupon{grid-template-columns:minmax(0,1fr) 100px}.cp-code{letter-spacing:.04em}}
 .finband{background:var(--ink);background-image:var(--brick);color:var(--lime)}
 .fin-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(28px,4vw,60px);align-items:center}
 .finband h2{color:#fff;margin:0 0 .35em;max-width:20ch}

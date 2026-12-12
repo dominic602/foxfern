@@ -9,6 +9,9 @@
   onScroll();
   window.addEventListener('scroll', onScroll, {passive: true});
 
+  // Coupons end on their date even if the site hasn't been rebuilt since.
+  document.querySelectorAll('[data-offer-end]').forEach(s => { if (new Date() > new Date(s.dataset.offerEnd + 'T23:59:59')) s.hidden = true; });
+
   if (burger) burger.addEventListener('click', () => {
     const open = hdr.classList.toggle('open');
     burger.setAttribute('aria-expanded', open);

@@ -635,6 +635,26 @@ def county_list(link_hubs=True):
         rows.append(f'<div class="cl{" home" if key == "montgomery" else ""}"><h3><a href="{hub["slug"]}.html">{esc(hub["name"])}</a>{tag}</h3><p>{links}</p></div>')
     return '<div class="counties">' + "".join(rows) + "</div>"
 
+def coupon_band():
+    """Every offer from the ad landing pages, as tear-off coupons on the home page. Each links to its landing page
+    with that offer picked. Left out once OFFER_END has passed; site.js also hides it then, in case no rebuild runs."""
+    if datetime.date.today() > OFFER_END:
+        return ""
+    end = OFFER_END.strftime("%b %-d, %Y")
+    def coupon(L, k, o):
+        return (f'<a class="coupon" href="{L["slug"]}.html#offer-{k}"><span class="cp-main"><span class="t-tag">{esc(o["tag"])}</span>'
+                f'<span class="cp-big">{esc(o["big"])}</span><span class="cp-sub">{esc(o["sub"])}</span><span class="cp-terms">{esc(o["terms"])}</span></span>'
+                f'<span class="cp-stub"><span class="cp-code">{esc(o["code"])}</span><span class="cp-claim">Claim <span class="arrow">→</span></span></span></a>')
+    groups = "".join(
+        f'<div class="cgroup rv"><div class="cg-head"><h3>{esc(L["name"])}</h3><a href="{L["slug"]}.html">Details <span class="arrow">→</span></a></div>'
+        f'<div class="cg-list">{"".join(coupon(L, k, o) for k, o in L["offers"].items())}</div></div>' for L in OFFER_PAGES)
+    return f"""<section class="band coupons" id="coupons" data-offer-end="{OFFER_END.isoformat()}">
+ <div class="wrap">{section_head("This winter only", "Coupons and winter booking bonuses", f"Book by {end} and pick one coupon for your job. Tap a coupon to claim it online, or mention the code when you call. It's written onto your price.")}
+  <div class="cgroups">{groups}</div>
+  <p class="c-fine">One coupon per job. Book by {end}. Call <a href="tel:{TEL}">{esc(C['phone'])}</a> and mention the code, or tap a coupon to claim it online.</p>
+ </div>
+</section>"""
+
 def build_home():
     prices = "".join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in HOME_PRICES)
     picks = "".join(f'<a class="pick" href="{u}"><span class="ic">{PICK_ICONS[i]}</span><span class="t">{esc(t)}</span><span class="arrow" aria-hidden="true">→</span></a>' for i, t, u in PICKS)
@@ -671,7 +691,7 @@ def build_home():
  </div>
 </section>
 <div class="rule-band">{art.folding_rule()}</div>
-
+{coupon_band()}
 <section class="band" id="services">
  <div class="wrap">{section_head("What we do", "Our services", "Chimneys, mortar and stone. The work that takes real skill, laid course by course.")}
   <div class="wall">{wall}</div></div>
