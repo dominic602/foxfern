@@ -32,7 +32,7 @@ def site_url():
 def rw_links(s):
     """Static file links -> WordPress page addresses and theme file paths."""
     s = re.sub(r'(href|action)="index\.html(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2] or ""}"', s)
-    s = re.sub(r'(href|action)="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2]}/{m[3] or ""}"', s)
+    s = re.sub(r'(href|action)="([a-z0-9-]+)\.html(\?[^"#]*)?(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2]}/{m[3] or ""}{m[4] or ""}"', s)
     s = re.sub(r'(?<=["\s,])assets/', BASE + "/assets/", s)
     # Version every image address by its content, so a changed photo shows at once even though
     # browsers and Hostinger's CDN keep images for up to a year.

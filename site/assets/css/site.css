@@ -552,6 +552,15 @@ a:hover .arrow{transform:translateX(4px)}
 .cp-stub::before{top:-8px}.cp-stub::after{bottom:-8px}
 .cp-code{font:700 12px/1.15 var(--serif);letter-spacing:.08em;color:var(--ink);overflow-wrap:anywhere}
 .cp-claim{font:700 11px/1 var(--serif);letter-spacing:.1em;text-transform:uppercase;color:var(--terra-d)}
+.cthanks{margin-top:clamp(26px,3vw,38px)}
+.coupon.wide{grid-template-columns:minmax(0,1fr) 140px}
+.coupon.wide .cp-main{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:32px;padding:18px 26px}
+.coupon.wide .t-tag{grid-column:1;grid-row:1;align-self:end}
+.coupon.wide .cp-big{grid-column:1;grid-row:2;align-self:start;font-size:40px}
+.coupon.wide .cp-sub{grid-column:2;grid-row:1;align-self:end;margin:0 0 4px;font-size:17px}
+.coupon.wide .cp-terms{grid-column:2;grid-row:2;align-self:start;font-size:13.5px}
+@media(max-width:700px){.coupon.wide{grid-template-columns:minmax(0,1fr) 100px}.coupon.wide .cp-main{display:flex;flex-direction:column;padding:14px 16px 13px}.coupon.wide .cp-main>*{align-self:auto}.coupon.wide .cp-big{font-size:30px}.coupon.wide .cp-sub{margin:6px 0 5px;font-size:14.5px}.coupon.wide .cp-terms{font-size:12.5px}}
+.coupon-note{margin:0;padding:10px 14px;background:var(--terra-l);border-left:4px solid var(--terra);font:600 14.5px/1.45 var(--sans);color:var(--ink)}
 .c-fine{margin:clamp(26px,3vw,38px) 0 0;color:var(--sand);font-size:14.5px;text-align:center}
 .c-fine a{color:var(--lime);font-weight:600}
 /* Below 1000px each group becomes a swipe row, with the next coupon peeking in so it reads as scrollable. */

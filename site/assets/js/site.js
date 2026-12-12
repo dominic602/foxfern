@@ -50,6 +50,19 @@
     g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
   });
 
+  // A coupon opened from the home page (?code=THANKS10) rides along with the inspection request. Known codes only.
+  const cp = document.getElementById('f-coupon');
+  if (cp) {
+    const code = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+    const codes = JSON.parse(cp.dataset.codes || '{}');
+    if (Object.hasOwn(codes, code) && new Date() <= new Date(cp.dataset.end + 'T23:59:59')) {
+      cp.value = cp.defaultValue = code;
+      const n = document.getElementById('f-coupon-note');
+      n.textContent = 'Coupon ' + code + ' is on your request: ' + codes[code] + '.';
+      n.hidden = false;
+    }
+  }
+
   // inspection request form
   document.querySelectorAll('form[data-endpoint]').forEach(f => {
     const st = f.querySelector('.form-status');

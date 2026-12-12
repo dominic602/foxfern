@@ -612,11 +612,17 @@ def inspection_form(partner=False):
     who = ('<div><label for="f-role">You are a</label><select id="f-role" name="role" required><option value="">Choose one</option>'
            '<option>Chimney sweep</option><option>Home inspector</option><option>Moisture tester</option><option>Realtor</option><option>Roofer</option><option>Other</option></select></div>'
            if partner else '<div><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2" placeholder="e.g. Lansdale" required></div>')
+    # A coupon opened from the home page (?code=THANKS10) rides along with the request. site.js accepts only these codes.
+    codes = {THANKS["code"]: f'{THANKS["big"]} {THANKS["sub"]}'}
+    coupon = ("" if partner else
+              f'\n <input type="hidden" name="offer_code" id="f-coupon" value="" data-end="{OFFER_END.isoformat()}" data-codes="{esc(json.dumps(codes))}">'
+              f'\n <p class="coupon-note full" id="f-coupon-note" hidden></p>')
     return f"""<form class="form" data-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}" novalidate>
  <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
  <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
  <div><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
  {who}
+{coupon}
  <div class="full"><label>What needs a look?</label><div class="opts">{opts}</div></div>
  <div class="full"><label for="f-msg">{'Address and deadline' if partner else 'What are you seeing? (optional)'}</label><textarea id="f-msg" name="message" placeholder="{'Address, closing date, what the report flagged' if partner else 'Cracked chimney cap, leak in the attic, loose step…'}"></textarea></div>
  <div class="full"><button class="btn btn-primary" type="submit">{'Send the job' if partner else 'Request my free inspection'}</button>
@@ -637,7 +643,7 @@ def county_list(link_hubs=True):
 
 def coupon_band():
     """Every offer from the ad landing pages, as tear-off coupons on the home page. Each links to its landing page
-    with that offer picked. Left out once OFFER_END has passed; site.js also hides it then, in case no rebuild runs."""
+    with that offer picked; the thank-you discount shows once and links to the inspection form. Left out once OFFER_END has passed; site.js also hides it then, in case no rebuild runs."""
     if datetime.date.today() > OFFER_END:
         return ""
     end = OFFER_END.strftime("%b %-d, %Y")
@@ -647,10 +653,17 @@ def coupon_band():
                 f'<span class="cp-stub"><span class="cp-code">{esc(o["code"])}</span><span class="cp-claim">Claim <span class="arrow">→</span></span></span></a>')
     groups = "".join(
         f'<div class="cgroup rv"><div class="cg-head"><h3>{esc(L["name"])}</h3><a href="{L["slug"]}.html">Details <span class="arrow">→</span></a></div>'
-        f'<div class="cg-list">{"".join(coupon(L, k, o) for k, o in L["offers"].items())}</div></div>' for L in OFFER_PAGES)
+        f'<div class="cg-list">{"".join(coupon(L, k, o) for k, o in L["offers"].items() if k != "thanks")}</div></div>' for L in OFFER_PAGES)
+    # The thank-you discount is the same on every page, so it shows once, for any job, and claims through the inspection form.
+    t = THANKS
+    thanks = (f'<div class="cthanks rv"><div class="cg-head"><h3>Any masonry job</h3><a href="free-masonry-inspection.html">Free inspection <span class="arrow">→</span></a></div>'
+              f'<a class="coupon wide" href="free-masonry-inspection.html?code={t["code"]}#request"><span class="cp-main"><span class="t-tag">{esc(t["tag"])}</span>'
+              f'<span class="cp-big">{esc(t["big"])}</span><span class="cp-sub">{esc(t["sub"])}</span><span class="cp-terms">{esc(t["terms"])}</span></span>'
+              f'<span class="cp-stub"><span class="cp-code">{esc(t["code"])}</span><span class="cp-claim">Claim <span class="arrow">→</span></span></span></a></div>')
     return f"""<section class="band coupons" id="coupons" data-offer-end="{OFFER_END.isoformat()}">
  <div class="wrap">{section_head("This winter only", "Coupons and winter booking bonuses", f"Book by {end} and pick one coupon for your job. Tap a coupon to claim it online, or mention the code when you call. It's written onto your price.")}
   <div class="cgroups">{groups}</div>
+  {thanks}
   <p class="c-fine">One coupon per job. Book by {end}. Call <a href="tel:{TEL}">{esc(C['phone'])}</a> and mention the code, or tap a coupon to claim it online.</p>
  </div>
 </section>"""
@@ -957,7 +970,7 @@ def build_inspection():
   {checks(["Chimney cap and top bricks", "Mortar between bricks and stones", "Cracked, loose or flaking brick", "Stone veneer and the flashing around it", "Steps and walls"])}
   <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p>
   {finchip("masonry-cost-guide.html#financing")}<p class="fine" style="margin-top:10px">{esc(C['fin_fine'])}</p></div>
- <div class="rv formcard">{callbox()}<h2>Request your inspection</h2>{inspection_form()}</div>
+ <div class="rv formcard" id="request">{callbox()}<h2>Request your inspection</h2>{inspection_form()}</div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>
 """
@@ -1009,6 +1022,10 @@ OFFER_END = datetime.date(2027, 2, 28)
 _p = lambda k: _PRICE[k].replace("–", " to ")
 _ages = [(x, x) for x in ("Before 1940", "1940 to 1980", "After 1980", "Not sure")]
 
+# One thank-you discount for any job: the same code on the home page, every landing page and the inspection form.
+THANKS = {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
+          "terms": "Up to $750 off any masonry job booked by Feb 28, 2027.", "code": "THANKS10", "btn": "Claim 10% off"}
+
 OFFER_PAGES = [
  {"slug": "chimney-stone-repair", "name": "Stone chimney repair", "page": "Stone chimney landing page",
   "title": "Stone Chimney Repair in Montgomery County, PA | Winter Offer | Lomonaco Masonry",
@@ -1021,9 +1038,7 @@ OFFER_PAGES = [
    "seal":   {"tag": "Free crown seal", "big": "Free", "sub": "crown crack-seal and flashing reseal with any chimney repointing",
               "terms": "A $450 value, added to any repointing job booked by Feb 28, 2027.", "code": "SEAL450",
               "btn": "Claim my free crown seal", "ribbon": "Winter booking: free crown seal with any stone chimney repointing.", "cta": "Get your crown sealed free this spring"},
-   "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
-              "terms": "Up to $750 off any stone chimney job booked by Feb 28, 2027.", "code": "THANKS10",
-              "btn": "Claim 10% off", "ribbon": "Winter booking: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% before spring fills up"}},
+   "thanks": dict(THANKS, ribbon="Winter booking: 10% off for veterans, first responders, teachers and seniors.", cta="Claim your 10% before spring fills up")},
   "kicker": "Stone chimney repair · Montgomery County, PA",
   "h1": 'Stone chimney repair, <span class="hl">done right the first time</span>',
   "lede": "Crumbling joints, loose stones, a cracked crown or a leak by the fireplace. We repoint and rebuild fieldstone chimneys in soft lime mortar, the way they were first laid. The mason who prices your chimney is the mason who fixes it.",
@@ -1074,9 +1089,7 @@ OFFER_PAGES = [
    "rail":   {"tag": "Free railing reset", "big": "Free", "sub": "iron railing re-set solid in the new masonry with any step rebuild",
               "terms": "A $350 value, added to any step or stoop rebuild booked by Feb 28, 2027.", "code": "RAIL350",
               "btn": "Claim my free railing reset", "ribbon": "Winter booking: free railing reset with any step rebuild.", "cta": "Get a solid railing free this spring"},
-   "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for seniors 65+, veterans, first responders and teachers",
-              "terms": "Up to $500 off any step or stoop job booked by Feb 28, 2027.", "code": "STEPS10",
-              "btn": "Claim 10% off", "ribbon": "Winter booking: 10% off steps for seniors, veterans, first responders and teachers.", "cta": "Claim your 10% before spring fills up"}},
+   "thanks": dict(THANKS, ribbon="Winter booking: 10% off for veterans, first responders, teachers and seniors.", cta="Claim your 10% before spring fills up")},
   "kicker": "Step and stoop repair · Montgomery County, PA",
   "h1": 'Front steps that are <span class="hl">solid underfoot again</span>',
   "lede": "Loose bricks, wobbly treads, cracks that grow every winter, or steps pulling away from the house. We fix the cause, not just the surface: a solid footing, a slope that sheds water, and brick or stone matched to your home.",
@@ -1129,9 +1142,7 @@ OFFER_PAGES = [
    "hearth": {"tag": "Free hearth upgrade", "big": "Free", "sub": "upgrade to a solid bluestone hearth with any full stone surround",
               "terms": "A $400 value, added to any full surround booked by Feb 28, 2027.", "code": "HEARTH400",
               "btn": "Claim my free hearth upgrade", "ribbon": "Winter install: free bluestone hearth upgrade with any stone surround.", "cta": "Get a bluestone hearth free this winter"},
-   "thanks": {"tag": "Thank-you discount", "big": "10% off", "sub": "for veterans, first responders, teachers and seniors 65+",
-              "terms": "Up to $750 off any stone fireplace job booked by Feb 28, 2027.", "code": "FIRE10",
-              "btn": "Claim 10% off", "ribbon": "Winter install: 10% off for veterans, first responders, teachers and seniors.", "cta": "Claim your 10% this winter"}},
+   "thanks": dict(THANKS, ribbon="Winter install: 10% off for veterans, first responders, teachers and seniors.", cta="Claim your 10% this winter")},
   "kicker": "Fireplaces & indoor stone · Montgomery County, PA",
   "h1": 'A stone fireplace, <span class="hl">built this winter</span>',
   "lede": "Reface a dated or painted brick fireplace in stone, build a new surround and hearth, or add a stone accent wall. It's indoor work, so the cold doesn't stop us. We set every stone by hand and keep your home clean while we work.",
