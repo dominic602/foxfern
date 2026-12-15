@@ -633,10 +633,11 @@ XMARK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 
 def flags(items):
     return '<ul class="flags">' + "".join(f"<li>{XMARK}<span>{rich(i)}</span></li>" for i in items) + "</ul>"
 
-def phero(h1, lede, crumbs, photo, buttons=True, fin=None):
+def phero(h1, lede, crumbs, photo, buttons=True, fin=None, extra=""):
     cr = '<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in crumbs)
     b = f'<div class="btns"><a class="btn btn-primary" href="{BOOK}">Free inspection</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C["phone"])}</a></div>' if buttons else ""
     if fin: b += finchip(fin)
+    b += extra
     return f"""<section class="phero"><div class="wrap phero-grid">
  <div><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav><h1>{h1}</h1><p class="lede">{esc(lede)}</p>{b}</div>
  <div class="phero-img">{img(photo, eager=True)}</div></div></section>"""
@@ -999,28 +1000,27 @@ CHAT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5H
 PHONE_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3h3.1l1.6 4.4-2.1 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.1 4.4 1.6v3.1a2 2 0 0 1-2.2 2'
              'A17.6 17.6 0 0 1 4.2 5.2 2 2 0 0 1 6.2 3z"/></svg>')
 
-def textbox():
-    """Top of the inspection form: text us (the big option), call if you'd rather, or use the form any time."""
-    return f"""<div class="callbox textbox">
-  <span class="cb-ico">{CHAT_SVG}</span>
-  <div><p class="label">Prefer texting?</p><h2 class="cb-head">Send us a text</h2>
-   <p class="cb-text">No phone call needed. Text us a photo of the problem and your town, and we'll text you back to set up your free inspection.</p>
-   <a class="btn btn-primary cb-btn" href="{SMS}" data-track="text_form">Text {esc(C['phone'])}</a>
-   <p class="cb-desk">On a computer? Text the number from your phone.</p></div>
+def contact_big():
+    """Top of the free inspection page: big Text and Call buttons, before the form. Texting leads (most homeowners
+    would rather text), calling is just as big here, and the form is one tap further down (#request)."""
+    ph = esc(C['phone'])
+    return f"""<div class="bigcta">
+  <a class="bc bc-text" href="{SMS}" data-track="text_hero"><span class="bc-ico">{CHAT_SVG}</span><span><small>Text us</small><strong>{ph}</strong></span></a>
+  <a class="bc bc-call" href="tel:{TEL}" data-track="call_hero"><span class="bc-ico">{PHONE_SVG}</span><span><small>Call us</small><strong>{ph}</strong></span></a>
  </div>
- <p class="cb-call">Rather talk? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
- <p class="cb-or"><span>Or request it online, any time</span></p>"""
+ <p class="bc-note">Text us a photo of the problem and your town any time. Office hours {esc(C['hours'])}.<span class="bc-desk"> On a computer? Text the number from your phone.</span></p>
+ <p class="bc-form"><a href="#request">Or request it online <span aria-hidden="true">&darr;</span></a></p>"""
 
 def build_inspection():
     body = phero("Free masonry inspection", "We look at your chimney, brick, stone and mortar, then send photos and three written options.",
-                 [("Home", "index.html"), ("Free inspection", "")], "chimney", buttons=False)
+                 [("Home", "index.html"), ("Free inspection", "")], "chimney", buttons=False, extra=contact_big())
     body += f"""
 <section class="band light"><div class="wrap split">
  <div class="rv"><p class="label">What we check</p><h2>A real inspection, not a sales visit</h2>
   {checks(["Chimney cap and top bricks", "Mortar between bricks and stones", "Cracked, loose or flaking brick", "Stone veneer and the flashing around it", "Steps and walls"])}
   <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p>
   {finchip("masonry-cost-guide.html#financing")}<p class="fine" style="margin-top:10px">{esc(C['fin_fine'])}</p></div>
- <div class="rv formcard" id="request">{textbox()}<h2>Request your inspection</h2>{inspection_form()}</div>
+ <div class="rv formcard" id="request"><h2>Request your inspection</h2>{inspection_form()}</div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>
 """
