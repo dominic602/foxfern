@@ -33,7 +33,7 @@ def site_url():
 def rw_links(s):
     """Static file links -> WordPress page addresses and theme file paths."""
     s = re.sub(r'(href|action)="index\.html(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2] or ""}"', s)
-    s = re.sub(r'(href|action)="([a-z0-9-]+)\.html(\?[^"#]*)?(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2]}/{m[3] or ""}{m[4] or ""}"', s)
+    s = re.sub(r'(href|action|data-thanks)="([a-z0-9-]+)\.html(\?[^"#]*)?(#[^"]*)?"', lambda m: f'{m[1]}="/{m[2]}/{m[3] or ""}{m[4] or ""}"', s)
     s = re.sub(r'(?<=["\s,])assets/', BASE + "/assets/", s)
     # Version every image address by its content, so a changed photo shows at once even though
     # browsers and Hostinger's CDN keep images for up to a year.
@@ -126,7 +126,8 @@ def parse(path):
 
 
 def clean_head(head, site):
-    drop = (r'<meta name="robots"[^>]*>', r'<base [^>]*>', r'<link rel="icon"[^>]*>', r'<link rel="apple-touch-icon"[^>]*>', r'<link rel="preconnect"[^>]*>',
+    drop = (r'<meta name="robots"[^>]*>', r'<base [^>]*>', r'<link rel="icon"[^>]*>', r'<link rel="apple-touch-icon"[^>]*>',
+            r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\n?', r'<script>window\.dataLayer=[^<]*</script>\n?', r'<link rel="preconnect"[^>]*>',
             r'<link href="https://fonts\.googleapis\.com[^>]*>', r'<link rel="stylesheet" href="assets/css/site\.css">')
     for d in drop:
         head = re.sub(d, "", head)
@@ -152,6 +153,8 @@ def build():
     # page order: the sitemap's order (home first)
     locs = re.findall(r"<loc>([^<]+)</loc>", open(os.path.join(HERE, "sitemap.xml")).read())
     order = ["index" if l.rstrip("/") == site else l.rsplit("/", 1)[1][:-5] for l in locs]
+    import build
+    order += [p[:-5] for p in sorted(build.NOINDEX) if p != "404.html"]   # real pages kept out of the sitemap (thank-you)
 
     home = parse(os.path.join(HERE, "index.html"))
     open(os.path.join(OUT, "parts", "nav.html"), "w").write(rw_links(home["nav"]) + "\n")
@@ -170,7 +173,8 @@ def build():
                       "title": doc_title_to_page_title(p["title"], key), "doc_title": html.unescape(p["title"]),
                       "nav": rw_links(f'href="{cur[1]}"')[6:-1] if cur else ""})
     import build
-    site_info = {"email": build.C["email"], "placeholder_emails": [build.PLACEHOLDERS["email"]], "public": not build.C["prelaunch"]}
+    site_info = {"email": build.C["email"], "placeholder_emails": [build.PLACEHOLDERS["email"]], "public": not build.C["prelaunch"],
+                 "noindex": [p[:-5] for p in sorted(build.NOINDEX) if p != "404.html"]}
     open(os.path.join(OUT, "content", "pages.json"), "w").write(
         json.dumps({"site": site_info, "pages": pages, "retired": build.RETIRED}, indent=1, ensure_ascii=False) + "\n")
 
@@ -185,7 +189,9 @@ def build():
         "<?php\n// Written by site/wp_theme.py. LM_SETUP_VERSION changes when page content changes, which updates the pages.\n"
         f"define( 'LM_VERSION', '{asset_v}' );\ndefine( 'LM_SETUP_VERSION', '{setup_v}' );\n"
         "// Every lead form on the site emails this address (CONFIG email in build.py), whatever is set in WordPress.\n"
-        f"define( 'LM_LEAD_EMAIL', '{build.C['email']}' );\n")
+        f"define( 'LM_LEAD_EMAIL', '{build.C['email']}' );\n"
+        "// Google Ads tag on every page (CONFIG gads_id), and the phone-tap conversion's send_to (gads_call), if any.\n"
+        f"define( 'LM_GADS_ID', '{build.C['gads_id']}' );\ndefine( 'LM_GADS_CALL', '{build.C['gads_call']}' );\n")
     open(os.path.join(OUT, "style.css"), "w").write(f"""/*
 Theme Name: Lomonaco Masonry
 Description: The Lomonaco Masonry website design. Made to be leaned on. Built from site/build.py and site/wp_theme.py; styles live in assets/css/site.css.

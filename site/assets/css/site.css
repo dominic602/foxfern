@@ -474,6 +474,8 @@ a:hover .arrow{transform:translateX(4px)}
 .prose p{color:var(--ink-2)}
 .prose a{color:var(--terra-d);text-underline-offset:3px}
 .prose b{font-weight:600;color:var(--ink)}
+.prose h2{font-size:clamp(22px,2.4vw,27px);margin:36px 0 10px}
+#t-code{margin:0 0 18px}
 .topic{padding-top:40px;margin-top:40px;border-top:1px solid var(--line-2)}
 .topic h2{font-size:clamp(24px,2.3vw,31px);margin-bottom:16px;max-width:26ch}
 .topic p:last-child{margin-bottom:0}

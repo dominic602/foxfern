@@ -125,6 +125,47 @@ add_action( 'wp_head', function () {
 	echo '<meta name="theme-color" content="#1A1817">' . "\n";
 }, 1 );
 
+// Google Ads tag on every page. Sent forms land on /thank-you/, which Google Ads counts as a lead
+// (a page load whose URL contains "thank-you"). LM_GADS_CALL, once set, counts taps on the phone number.
+add_action( 'wp_head', function () {
+	$id = defined( 'LM_GADS_ID' ) ? preg_replace( '/[^A-Za-z0-9-]/', '', LM_GADS_ID ) : '';
+	if ( ! $id ) {
+		return;
+	}
+	$call = defined( 'LM_GADS_CALL' ) ? preg_replace( '#[^A-Za-z0-9/_-]#', '', LM_GADS_CALL ) : '';
+	echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr( $id ) . '"></script>' . "\n";
+	echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" . esc_js( $id ) . "');"
+		. ( $call ? "window.lmAdsCall='" . esc_js( $call ) . "';" : '' ) . "</script>\n";
+}, 3 );
+
+// Pages kept out of search results and the sitemap (the thank-you page): listed by the build in pages.json.
+function lm_noindex_ids() {
+	$ids = array();
+	foreach ( (array) get_option( 'lm_noindex', array() ) as $slug ) {
+		$p = get_page_by_path( $slug );
+		if ( $p ) {
+			$ids[] = (int) $p->ID;
+		}
+	}
+	return $ids;
+}
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_page() && in_array( (int) get_queried_object_id(), lm_noindex_ids(), true ) ) {
+		$robots['noindex']  = true;
+		$robots['nofollow'] = true;
+	}
+	return $robots;
+} );
+add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
+	if ( 'page' === $post_type ) {
+		$ids = lm_noindex_ids();
+		if ( $ids ) {
+			$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $ids );
+		}
+	}
+	return $args;
+}, 10, 2 );
+
 // Tab and home-screen icons, unless one is chosen in WordPress (Appearance > Customize > Site Identity).
 // Each address carries the file's date, so browsers that keep icons a long time pick up a new one.
 add_action( 'wp_head', function () {
@@ -298,6 +339,7 @@ function lm_setup() {
 	update_option( 'lm_retired', $retired, true );
 	lm_apply_site_email( isset( $data['site'] ) ? $data['site'] : array() );
 	lm_apply_launch( isset( $data['site'] ) ? $data['site'] : array() );
+	update_option( 'lm_noindex', isset( $data['site']['noindex'] ) ? array_map( 'sanitize_title', (array) $data['site']['noindex'] ) : array(), true );
 	flush_rewrite_rules( false );
 	update_option( 'lm_setup_kept', $kept, false );
 	update_option( 'lm_setup_version', LM_SETUP_VERSION );

@@ -27,6 +27,10 @@ CONFIG = {
     "booking_url": "",    # TODO: Housecall Pro online-booking link; blank = use the site's inspection form
     "form_endpoint": "",  # static copy only (Formspree etc.); on WordPress the theme saves and emails requests itself
     "google_profile": "", # TODO: Google Business Profile URL (adds sameAs)
+    # Google Ads tag on every page. A sent form lands on thank-you.html: in Google Ads, count a page load whose URL
+    # contains "thank-you" as the lead conversion. gads_call: the send_to of a "phone number clicks" conversion
+    # (like AW-18629465350/AbC123); blank = phone taps are not counted.
+    "gads_id": "AW-18629465350", "gads_call": "",
     # Financing offer, shown on the home, service, area and cost pages. Fine print: TODO replace with the lender's approved wording.
     "fin_rate": "0%", "fin_term": "24 months",
     "fin_fine": "With approved credit through our lending partner. Not everyone qualifies. Ask us for the full terms before you sign.",
@@ -488,7 +492,7 @@ def footer():
     <li><a href="our-craft.html">Our craft</a></li><li><a href="masonry-cost-guide.html">Cost guide</a></li>
     <li><a href="free-masonry-inspection.html">Free inspection</a></li><li><a href="trade-partners.html">For the trades</a></li></ul></div>
   </div>
-  <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Insured · Based in Linfield, Montgomery County · <a href="photo-credits.html">Photo credits</a></span></div>
+  <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Insured · Based in Linfield, Montgomery County · <a href="privacy.html">Privacy</a> · <a href="photo-credits.html">Photo credits</a></span></div>
  </div>
 </footer>
 <div class="callbar"><a class="btn btn-ghost" href="tel:{TEL}">Call us</a><a class="btn btn-primary not-lp" href="{BOOK}">Free inspection</a><a class="btn btn-primary lp-only" href="#claim">Get my price</a></div>"""
@@ -519,6 +523,17 @@ def crumbs_schema(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f'{C["site_url"]}/{u}'} for i, (n, u) in enumerate(items)]}
 
+NOINDEX = {"404.html", "thank-you.html"}   # kept out of search results and the sitemap
+
+def gtag_snippet():
+    """The Google Ads tag (gtag.js), as Google gives it, plus the phone-tap conversion when one is set."""
+    if not C["gads_id"]:
+        return ""
+    call = f"window.lmAdsCall='{C['gads_call']}';" if C["gads_call"] else ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={C["gads_id"]}"></script>\n'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());"
+            f"gtag('config','{C['gads_id']}');{call}</script>\n")
+
 def page(path, title, desc, body, active="", schemas=(), preload=""):
     canon = C["site_url"] + "/" + ("" if path == "index.html" else path)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
@@ -528,7 +543,7 @@ def page(path, title, desc, body, active="", schemas=(), preload=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
-{'<meta name="robots" content="noindex, nofollow">' + chr(10) if C["prelaunch"] or path == "404.html" else ""}{'<base href="/">' + chr(10) if path == "404.html" else ""}<title>{esc(title)}</title>
+{'<meta name="robots" content="noindex, nofollow">' + chr(10) if C["prelaunch"] or path in NOINDEX else ""}{'<base href="/">' + chr(10) if path == "404.html" else ""}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(C['brand'])}">
@@ -536,7 +551,7 @@ def page(path, title, desc, body, active="", schemas=(), preload=""):
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{C['site_url']}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1A1817">
-<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+{gtag_snippet()}<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -630,7 +645,8 @@ def inspection_form(partner=False):
     coupon = ("" if partner else
               f'\n <input type="hidden" name="offer_code" id="f-coupon" value="" data-end="{OFFER_END.isoformat()}" data-codes="{esc(json.dumps(codes))}">'
               f'\n <p class="coupon-note full" id="f-coupon-note" hidden></p>')
-    return f"""<form class="form" data-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}" novalidate>
+    thanks = "" if partner else ' data-thanks="thank-you.html?form=inspection"'
+    return f"""<form class="form" data-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}"{thanks} novalidate>
  <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
  <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
  <div><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
@@ -1009,6 +1025,41 @@ def build_partners():
                 "Masonry partner for chimney sweeps, home inspectors, realtors and roofers in SE PA. Written prices within 48 hours for pre-sale repairs.",
                 body, active="partners", schemas=[crumbs_schema([("Home", ""), ("For the trades", "trade-partners.html")])])
 
+def build_thanks():
+    """Where every customer form lands once it is sent. Google Ads counts a visit here as a lead (URL contains
+    "thank-you"), so keep the address. Not in the menu, the sitemap or search results."""
+    codes = sorted({o["code"] for L in OFFER_PAGES for o in L["offers"].values()} | {THANKS["code"]})
+    body = f"""<section class="band"><div class="wrap narrow">
+ <p class="label">Request received</p>
+ <h1>Thank you. Your request is in.</h1>
+ <p class="lede">We reply within one business day, usually much sooner.</p>
+ <p class="coupon-note" id="t-code" data-codes="{esc(" ".join(codes))}" hidden></p>
+ <p>Need us sooner? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
+ <div class="btns"><a class="btn btn-primary" href="index.html">Back to the home page</a></div>
+</div></section>
+<section class="band light"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>"""
+    return page("thank-you.html", "Thank You | Lomonaco Masonry", "Your request is in. We reply within one business day.", body)
+
+def build_privacy():
+    body = f"""<section class="band"><div class="wrap narrow prose">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Privacy</span></nav>
+ <h1>Privacy</h1>
+ <p class="lede">What this website collects, and what we do with it. In short: we use your details to answer you and do your job, and we don't sell them.</p>
+ <h2>When you send a request</h2>
+ <p>Our forms send us what you type: your name, phone number, email if you give it, town, and any notes. It goes to our office email and is saved in our website's admin so we can reply and keep track of your job. We use it only to talk with you about your project.</p>
+ <h2>When you call or email</h2>
+ <p>We keep your number or address so we can stay in touch about your project.</p>
+ <h2>Advertising cookies</h2>
+ <p>We advertise on Google. This site uses Google's advertising tag, which sets cookies so we can see which ads lead to requests and calls. Google may also use it to show our ads to people who have visited this site. You can turn off personalized ads in <a href="https://myadcenter.google.com/" rel="nofollow">Google's ad settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</p>
+ <h2>Fonts and hosting</h2>
+ <p>Pages load their fonts from Google Fonts, and our web host keeps standard server logs. Both see your IP address when a page loads.</p>
+ <h2>Questions</h2>
+ <p>Email <a href="mailto:{C['email']}">{C['email']}</a> or call <a href="tel:{TEL}">{esc(C['phone'])}</a>. We'll tell you what we have and delete it if you ask, unless we need to keep it for a job or by law.</p>
+ <p class="muted">Last updated {datetime.date(2026, 12, 15).strftime("%B %-d, %Y")}.</p>
+</div></section>"""
+    return page("privacy.html", "Privacy | Lomonaco Masonry", "What the Lomonaco Masonry website collects and how we use it.", body,
+                schemas=[crumbs_schema([("Home", ""), ("Privacy", "privacy.html")])])
+
 def build_credits():
     used = [k for k in PHOTOS if k in USED]
     rows = "".join(f'<li>{img(k, sizes="120px")}<div><b>{esc(PHOTOS[k][1])}</b><br>Photo: {esc(PHOTOS[k][2])} · {esc(PHOTOS[k][3])} · <a href="{esc(PHOTOS[k][4])}" rel="nofollow">Source on Wikimedia Commons</a></div></li>' for k in used)
@@ -1237,7 +1288,7 @@ def build_offer_landing(L):
   <ul class="ticks">{ticks}</ul>
  </div>
  <div class="lpform" id="claim">
-  <form id="lp-form" data-lp-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}" novalidate>
+  <form id="lp-form" data-lp-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}" data-thanks="thank-you.html?form=offer" novalidate>
    <div class="fbody">
    <h2>Claim your offer</h2>
    <p class="sub">Three quick steps. Under a minute. No obligation.</p>
@@ -1316,7 +1367,7 @@ def build_dist():
 
 def build_extras(paths):
     today = datetime.date.today().isoformat()
-    urls = "".join(f'<url><loc>{C["site_url"]}/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod></url>\n' for p in paths)
+    urls = "".join(f'<url><loc>{C["site_url"]}/{"" if p == "index.html" else p}</loc><lastmod>{today}</lastmod></url>\n' for p in paths if p not in NOINDEX)
     open(os.path.join(HERE, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     # Before launch the pages carry a noindex tag; crawlers must still be allowed in to see it, so no Disallow here.
     sitemap_line = "" if C["prelaunch"] else f"\nSitemap: {C['site_url']}/sitemap.xml\n"
@@ -1366,7 +1417,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "assets/img"), exist_ok=True)
     built = [build_home()] + [build_service(s) for s in SERVICES] + [build_offer_landing(L) for L in OFFER_PAGES]
     built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
-    built += [build_town(t) for t in TOWNS] + [build_credits()]
+    built += [build_town(t) for t in TOWNS] + [build_credits(), build_privacy(), build_thanks()]
     build_extras(built)
     build_404()
     print(f"Built {len(built)} pages, plus 404.html. {build_dist()} files ready to upload in dist/.")

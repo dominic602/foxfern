@@ -75,12 +75,28 @@
       try {
         const res = await fetch(ep, {method: 'POST', body: new FormData(f), headers: {Accept: 'application/json'}});
         if (!res.ok) throw new Error(res.status);
+        // Customer forms go on to the thank-you page, which Google Ads counts as a lead.
+        if (f.dataset.thanks) { location.href = f.dataset.thanks + (cp && cp.value ? '&code=' + encodeURIComponent(cp.value) : ''); return; }
         f.reset();
         show('Thank you. Your request is in. We reply within one business day, usually much sooner.');
       } catch (err) {
         show('That did not go through. Please call ' + f.dataset.phone + ' instead.');
       }
     });
+  });
+
+  // Thank-you page: name the coupon that came with the request (known codes only).
+  const tc = document.getElementById('t-code');
+  if (tc) {
+    const c = (new URLSearchParams(location.search).get('code') || '').toUpperCase();
+    if (tc.dataset.codes.split(' ').includes(c)) { tc.textContent = 'Coupon ' + c + ' is saved with your request.'; tc.hidden = false; }
+  }
+
+  // Google Ads: count taps on the phone number once a phone-click conversion is set (gads_call in build.py).
+  document.addEventListener('click', e => {
+    if (window.lmAdsCall && typeof window.gtag === 'function' && e.target.closest && e.target.closest('a[href^="tel:"]')) {
+      window.gtag('event', 'conversion', {send_to: window.lmAdsCall});
+    }
   });
 
   const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
@@ -181,6 +197,7 @@
         const res = await fetch(ep, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
         if (!res.ok) throw new Error(res.status);
         track('lp_lead', {offer: cur});
+        if (form.dataset.thanks) { location.href = form.dataset.thanks + (ended ? '' : '&code=' + encodeURIComponent(o.code)); return; }
         body.innerHTML = '<div class="lp-done"><h2>Your request is in.</h2><p></p><ol></ol></div>';
         cfg.done.forEach(t => { const li = document.createElement('li'); li.textContent = t; body.querySelector('ol').appendChild(li); });
         body.querySelector('p').textContent = ended ? 'We have your details and will call you soon.' : 'Your ' + o.tag.toLowerCase() + ' (code ' + o.code + ') is saved with your request.';
