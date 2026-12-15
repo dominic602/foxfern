@@ -151,8 +151,7 @@ function lm_noindex_ids() {
 }
 add_filter( 'wp_robots', function ( $robots ) {
 	if ( is_page() && in_array( (int) get_queried_object_id(), lm_noindex_ids(), true ) ) {
-		$robots['noindex']  = true;
-		$robots['nofollow'] = true;
+		$robots['noindex'] = true;   // links on the page still count (follow)
 	}
 	return $robots;
 } );
@@ -207,6 +206,14 @@ add_action( 'template_redirect', function () {
 	if ( is_author() ) {
 		wp_safe_redirect( home_url( '/' ), 301 );
 		exit;
+	}
+	// WordPress makes archive pages for categories, tags and dates. This site has no posts, so they would be empty pages
+	// that answer "200 OK" (like /category/uncategorized/). Answer "not found" instead, so search engines skip them.
+	if ( is_category() || is_tag() || is_date() || is_tax() ) {
+		global $wp_query;
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
 	}
 } );
 

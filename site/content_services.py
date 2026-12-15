@@ -154,6 +154,7 @@ EXTRA = {
 },
 # ------------------------------------------------------------------ LIME
 "historic-lime-repointing": {
+  "related": ["brick-repointing", "lintel-repair", "chimney-restoration"],
   "tool": "lime",
   "glance": [("Typical cost", "$18–$30 per sq ft"), ("Right for", "Homes built before about 1940"),
              ("Built right, it lasts", "Decades, and it can always be redone"), ("Best season", "Late spring to early fall")],

@@ -165,7 +165,7 @@ IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer
 SERVICES = [
   {"slug": "chimney-restoration", "img": IMG["chimney"], "name": "Chimney Repair & Rebuilds", "nav": "Chimney repair",
    "navsub": "Crowns, loose brick, rebuilds",
-   "title": "Chimney Repair & Rebuilds in Montgomery & Bucks County, PA | Lomonaco Masonry",
+   "title": "Chimney Repair in Montgomery County, PA | Lomonaco Masonry",
    "desc": "Chimney crown replacement, chimney repointing and rebuilds in Lansdale, Doylestown and across Montgomery and Bucks County, PA. Free inspection with photos.",
    "h1": "Chimney repair and rebuilds",
    "lede": "We fix cracked crowns, loose brick and worn mortar, so your chimney stops leaking and stands strong for decades.",
@@ -184,7 +184,7 @@ SERVICES = [
             ("Do you clean chimneys or install liners?", "No. We are masons. Your chimney sweep handles cleaning and liners, and we handle the brick and mortar.")]},
   {"slug": "indoor-stone-fireplaces", "img": IMG["fireplace"], "name": "Indoor Stone Fireplaces", "nav": "Stone fireplaces",
    "navsub": "Stone surrounds, hearths, refacing",
-   "title": "Indoor Stone Fireplaces in Montgomery & Bucks County, PA | Lomonaco Masonry",
+   "title": "Indoor Stone Fireplaces, Montgomery County PA | Lomonaco Masonry",
    "desc": "",
    "h1": "Indoor stone fireplaces",
    "lede": "We build stone fireplace surrounds and hearths, reface tired or painted brick with stone, and repair old stone fireplaces, right inside your home.",
@@ -203,7 +203,7 @@ SERVICES = [
             ("Do you install gas inserts or wood stoves?", "No. Your hearth dealer or chimney sweep installs the insert or stove, the liner and any gas line. We build the stone around it, keeping to the maker's clearances.")]},
   {"slug": "brick-repointing", "img": IMG["repoint"], "name": "Brick & Stone Repointing", "nav": "Brick repointing",
    "navsub": "Replacing worn mortar joints",
-   "title": "Brick Repointing & Tuckpointing in Montgomery County, PA | Lomonaco Masonry",
+   "title": "Brick Repointing in Montgomery County, PA | Lomonaco Masonry",
    "desc": "Brick and stone repointing (tuckpointing) for homes in Montgomery, Bucks, Berks and Lehigh counties. Mortar matched to your wall. Free inspection.",
    "h1": "Brick and stone repointing",
    "lede": "Repointing replaces the worn-out mortar between your bricks before water gets in and damages the wall.",
@@ -221,7 +221,7 @@ SERVICES = [
             ("Can you match my mortar color?", "Yes. We mix test batches and let them dry on your wall before we start, because wet mortar always looks darker.")]},
   {"slug": "historic-lime-repointing", "img": IMG["lime"], "name": "Lime Mortar for Older Homes", "nav": "Lime mortar (older homes)",
    "navsub": "For homes built before 1940",
-   "title": "Lime Mortar Repointing for Older Homes in SE PA | Lomonaco Masonry",
+   "title": "Historic Lime Mortar Repointing in PA | Lomonaco Masonry",
    "desc": "Lime mortar repointing for pre-1940 brick and fieldstone homes in Bucks, Montgomery, Berks and Lehigh counties. The right mortar protects old brick.",
    "h1": "Lime mortar for older homes",
    "lede": "If your home was built before about 1940, its brick is softer than today's. It needs soft lime mortar, not hard cement.",
@@ -240,7 +240,7 @@ SERVICES = [
             ("Can you fix old repairs done with cement?", "Often, yes. We carefully cut out the hard mortar and replace it with lime. It's slower work, and we check the brick first.")]},
   {"slug": "stone-veneer", "img": IMG["veneer"], "name": "Stone Veneer", "nav": "Stone veneer",
    "navsub": "Natural and manufactured stone",
-   "title": "Stone Veneer Installation in Bucks & Montgomery County, PA | Lomonaco Masonry",
+   "title": "Stone Veneer Installers, Montgomery County PA | Lomonaco Masonry",
    "desc": "Natural and manufactured stone veneer installed with proper drainage and flashing so your walls stay dry. Serving Doylestown, Collegeville and SE PA.",
    "h1": "Stone veneer, built to stay dry",
    "lede": "Stone veneer looks great when it's done right. The secret is what's behind it: layers that let water drain out instead of soaking into your walls.",
@@ -259,7 +259,7 @@ SERVICES = [
             ("Do you do indoor stone and fireplaces?", "Yes. Indoor work is a good winter project and is often easier to schedule.")]},
   {"slug": "stone-veneer-repair", "img": IMG["veneer-repair"], "name": "Stone Veneer Repair", "nav": "Stone veneer repair",
    "navsub": "After a failed moisture test",
-   "title": "Stone Veneer Repair After Failed Moisture Tests, SE PA | Lomonaco Masonry",
+   "title": "Stone Veneer Repair, Failed Moisture Tests | Lomonaco Masonry",
    "desc": "Stone veneer repair after a failed moisture test: wet wall repair, new drainage and flashing, stone re-set. Bucks, Montgomery, Berks and Lehigh counties.",
    "h1": "Stone veneer repair",
    "lede": "Failed a moisture test? Water is likely trapped behind the stone. We open the wall, fix the damage and rebuild it so it stays dry.",
@@ -277,7 +277,7 @@ SERVICES = [
             ("How fast can you price it before a sale?", "We aim for a written price within 48 hours.")]},
   {"slug": "steps-stoops-walls", "img": IMG["steps"], "name": "Steps, Stoops & Walls", "nav": "Steps & walls",
    "navsub": "Front steps, stoops, garden walls",
-   "title": "Brick & Stone Steps, Stoops and Walls in Montgomery County, PA | Lomonaco Masonry",
+   "title": "Step & Stoop Repair in Montgomery County, PA | Lomonaco Masonry",
    "desc": "Brick and stone step repair and rebuilds, stoops and garden walls in Montgomery and Bucks County, PA. Built on solid footings to last.",
    "h1": "Steps, stoops and garden walls",
    "lede": "We rebuild front steps, stoops and garden walls on solid footings, sloped so water runs off instead of freezing and cracking them.",
@@ -295,7 +295,7 @@ SERVICES = [
   # Not in the menu, footer, form or home page: a page for search, linked from related pages.
   {"slug": "lintel-repair", "img": IMG["lintel"], "menu": False, "name": "Lintel Repair & Replacement", "nav": "Lintel repair",
    "navsub": "Steel lintels over windows and doors",
-   "title": "Lintel Repair & Replacement in Montgomery County, PA | Lomonaco Masonry",
+   "title": "Lintel Repair in Montgomery County, PA | Lomonaco Masonry",
    "desc": "",
    "h1": "Lintel repair and replacement",
    "lede": "We replace rusted steel lintels and rebuild the cracked brick above windows and doors, so the cracks stop spreading and the wall stays solid.",
@@ -523,7 +523,7 @@ def crumbs_schema(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": f'{C["site_url"]}/{u}'} for i, (n, u) in enumerate(items)]}
 
-NOINDEX = {"404.html", "thank-you.html"}   # kept out of search results and the sitemap
+NOINDEX = {"404.html", "thank-you.html"}   # kept out of search results and the sitemap (the ad landing pages join it below)
 
 def gtag_snippet():
     """The Google Ads tag (gtag.js), as Google gives it, plus the phone-tap conversion when one is set."""
@@ -543,7 +543,7 @@ def page(path, title, desc, body, active="", schemas=(), preload=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
-{'<meta name="robots" content="noindex, nofollow">' + chr(10) if C["prelaunch"] or path in NOINDEX else ""}{'<base href="/">' + chr(10) if path == "404.html" else ""}<title>{esc(title)}</title>
+{'<meta name="robots" content="noindex, nofollow">' + chr(10) if C["prelaunch"] else '<meta name="robots" content="noindex, follow">' + chr(10) if path in NOINDEX else ""}{'<base href="/">' + chr(10) if path == "404.html" else ""}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{esc(C['brand'])}">
@@ -736,7 +736,8 @@ def build_home():
 {coupon_band()}
 <section class="band" id="services">
  <div class="wrap">{section_head("What we do", "Our services", "Chimneys, mortar and stone. The work that takes real skill, laid course by course.")}
-  <div class="wall">{wall}</div></div>
+  <div class="wall">{wall}</div>
+  <p class="also rv">Cracked brick above a window or door? It's often a rusting steel lintel. See <a href="lintel-repair.html">lintel repair and replacement</a>.</p></div>
 </section>
 
 <section class="band light">
@@ -781,8 +782,8 @@ def build_home():
 {faq_block(HOME_FAQ, dark=True)}
 {cta()}
 """
-    return page("index.html", "Masonry Contractor in Montgomery County, PA | Chimney, Brick & Stone | Lomonaco Masonry",
-                "Family-owned masonry based in Linfield, PA. Chimney repair, brick and lime repointing and stone work across Montgomery County, plus Bucks, Lehigh and Berks County. Free inspection.",
+    return page("index.html", "Masonry Contractor in Montgomery County, PA | Lomonaco Masonry",
+                "Family-owned masonry in Linfield, PA. Chimney repair, repointing and stone work in Montgomery County, plus Bucks, Lehigh and Berks. Free inspection.",
                 body, schemas=[business_schema(), faq_schema(HOME_FAQ)],
                 preload='<link rel="preload" as="image" href="assets/img/mont-pottsgrove.jpg" imagesrcset="assets/img/mont-pottsgrove-800.jpg 800w, assets/img/mont-pottsgrove.jpg 1600w" imagesizes="(max-width: 860px) 100vw, 50vw">\n')
 
@@ -894,7 +895,8 @@ def build_town(t):
  <div class="areas-map rv">{cmap}<p class="note">{esc(map_note)} A sketch, not to scale.</p></div>
  <div class="rv">{section_head("Good to know", f"Masonry in {esc(t['name'])}: local notes")}{checks(notes)}{extra}</div>
 </div></section>
-<section class="band"><div class="wrap">{section_head("Most requested", f"What we do most in {esc(t['name'])}", "Each service page has a homeowner's guide: warning signs, your options, costs and questions to ask.")}<div class="g3">{service_cards(t['work'])}</div></div></section>
+<section class="band"><div class="wrap">{section_head("Most requested", f"What we do most in {esc(t['name'])}", "Each service page has a homeowner's guide: warning signs, your options, costs and questions to ask.")}<div class="g3">{service_cards(t['work'])}</div>
+ <p class="also rv">Also in {esc(t['name'])}: <a href="lintel-repair.html">lintel repair</a> for cracked brick above windows and doors, and <a href="indoor-stone-fireplaces.html">indoor stone fireplaces</a>.</p></div></section>
 {fin_band(lede=f"Homeowners in {t['name']} can fix it now, before water does more damage, and spread the cost over two years.")}
 {faq_block([(q, rich(a)) for q, a in faqs], title=f"Masonry questions from {esc(t['name'])}")}
 <section class="band tight"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><span class="mline" aria-hidden="true"><i></i></span>
@@ -905,8 +907,8 @@ def build_town(t):
               "provider": {"@id": C["site_url"] + "/#business"}, "url": f'{C["site_url"]}/{t["slug"]}.html',
               "areaServed": {"@type": "AdministrativeArea" if hub else "City", "name": place if hub else f'{t["name"]}, PA'},
               "description": f"Chimney repair, brick and lime mortar repointing, stone veneer and steps for homes in {place}."}
-    return page(f'{t["slug"]}.html', f"Masonry Contractor in {place} | Chimney, Repointing & Stone | Lomonaco Masonry",
-                f"Family-owned masonry from Linfield, PA serving {place}: chimney repair, brick and lime repointing, stone veneer and steps. Free inspection, 0% financing.",
+    return page(f'{t["slug"]}.html', f"Masonry Contractor in {place if place.endswith('PA') else place + ', PA'} | Lomonaco Masonry",
+                f"Family-owned masonry from Linfield, PA serving {place}: chimney repair, repointing, stone veneer and steps. Free inspection, 0% financing.",
                 body, active="areas", schemas=[svc_ld, faq_schema([(q, plain(a)) for q, a in faqs]),
                                                 crumbs_schema([("Home", ""), ("Service areas", "service-areas.html"), (t["name"], t["slug"] + ".html")])])
 
@@ -922,8 +924,8 @@ def build_areas():
 {fin_band()}
 {cta()}
 """
-    return page("service-areas.html", "Masonry Service Areas: Montgomery, Bucks, Lehigh & Berks County, PA | Lomonaco Masonry",
-                "Lomonaco Masonry is based in Linfield, PA and serves Montgomery County, including Limerick, Royersford, Pottstown, Collegeville, Lansdale and Souderton, plus Bucks, Lehigh and Berks County.",
+    return page("service-areas.html", "Masonry Service Areas in Southeastern PA | Lomonaco Masonry",
+                "Based in Linfield, PA, serving Montgomery County (Limerick, Royersford, Pottstown, Collegeville, Lansdale, Souderton) plus Bucks, Lehigh and Berks County.",
                 body, active="areas", schemas=[crumbs_schema([("Home", ""), ("Service areas", "service-areas.html")])])
 
 def build_cost():
@@ -953,8 +955,8 @@ def build_cost():
 {faq_block(faqs)}
 {cta(title="Get your firm price, free")}
 """
-    return page("masonry-cost-guide.html", "Masonry Cost Guide 2026: Chimney, Repointing & Stone Prices in SE PA | Lomonaco Masonry",
-                "What chimney repair, brick repointing, lime mortar work and stone veneer cost in Montgomery, Bucks, Berks and Lehigh County, PA, what changes the price, and 0% financing.",
+    return page("masonry-cost-guide.html", "Masonry Cost Guide for SE PA (2026) | Lomonaco Masonry",
+                "What chimney repair, repointing, lime mortar and stone veneer work cost in Montgomery, Bucks, Berks and Lehigh County, PA, and what changes the price.",
                 body, active="cost", schemas=[faq_schema(faqs), crumbs_schema([("Home", ""), ("Cost guide", "masonry-cost-guide.html")])])
 
 def build_craft():
@@ -973,7 +975,7 @@ def build_craft():
  {materials()}</div></section>
 {cta()}
 """
-    return page("our-craft.html", "Our Craft & Values | Family-Owned Masonry in Southeastern PA | Lomonaco Masonry",
+    return page("our-craft.html", "Our Craft | Family-Owned Masonry in PA | Lomonaco Masonry",
                 "Lomonaco Masonry is family owned. Matched mortar, real stone, proper flashing, and the mason who prices your job on every job.",
                 body, active="our-craft", schemas=[crumbs_schema([("Home", ""), ("Our craft", "our-craft.html")])])
 
@@ -1003,7 +1005,7 @@ def build_inspection():
 </div></section>
 <section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>
 """
-    return page("free-masonry-inspection.html", "Free Masonry Inspection | Montgomery & Bucks County, PA | Lomonaco Masonry",
+    return page("free-masonry-inspection.html", "Free Masonry Inspection, Montgomery County PA | Lomonaco Masonry",
                 "Book a free masonry inspection: chimney, brick, stone and mortar checked, with photos and three written options.",
                 body, schemas=[crumbs_schema([("Home", ""), ("Free inspection", "free-masonry-inspection.html")])])
 
@@ -1249,6 +1251,9 @@ OFFER_PAGES = [
    ("Do you install gas inserts or wood stoves?", "No. Your hearth dealer or chimney sweep installs the insert or stove, the liner and any gas line. We build the stone around it, keeping to the maker's clearances."),
    ("Can I pay over time?", f"Yes. {FIN_LINE}. {C['fin_fine']}")]},
 ]
+# The ad landing pages are for Google Ads only. They stay out of search results and the sitemap, so they don't compete
+# with the service pages for the same searches. Noindex doesn't stop ads: Google Ads still sends visitors to them.
+NOINDEX |= {f'{_L["slug"]}.html' for _L in OFFER_PAGES}
 
 def build_offer_landing(L):
     offers, k0 = L["offers"], L["default"]
