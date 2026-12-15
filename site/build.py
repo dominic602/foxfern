@@ -47,6 +47,7 @@ BOOK = C["booking_url"] or "free-masonry-inspection.html"
 YEAR = datetime.date.today().year
 esc = html.escape
 SMS = sms()   # the default "text us" link
+OWNER_TEXT = "Text anytime. It goes right to the owner."   # texts reach the owner's own phone (the owner said so, 2026-12-15)
 ADDRESS = f'{C["street"]}, {C["city"]}, {C["region"]}' + (f' {C["zip"]}' if C["zip"] else "")
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(ADDRESS)
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
@@ -591,7 +592,7 @@ def cta(title="Book a free masonry inspection", lede="We'll take a look, take ph
     return f"""<section class="band keycta"><div class="wrap">
  <div class="rv"><p class="label">Free inspection</p><h2>{esc(title)}</h2><p class="lede">{esc(lede)}</p>
  <div class="btns"><a class="btn btn-primary" href="{BOOK}">Book your free inspection</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C['phone'])}</a></div>
- <p class="alt-call">Rather talk? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p></div>
+ <p class="alt-call"><b>{OWNER_TEXT}</b> Rather talk? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p></div>
  <div class="bench" aria-hidden="true">{art.level("inkline b-level")}{art.brick("inkline b-brick")}{art.trowel("inkline b-trowel")}</div>
 </div></section>"""
 
@@ -1008,7 +1009,7 @@ def contact_big():
   <a class="bc bc-text" href="{SMS}" data-track="text_hero"><span class="bc-ico">{CHAT_SVG}</span><span><small>Text us</small><strong>{ph}</strong></span></a>
   <a class="bc bc-call" href="tel:{TEL}" data-track="call_hero"><span class="bc-ico">{PHONE_SVG}</span><span><small>Call us</small><strong>{ph}</strong></span></a>
  </div>
- <p class="bc-note">Text us a photo of the problem and your town any time. Office hours {esc(C['hours'])}.<span class="bc-desk"> On a computer? Text the number from your phone.</span></p>
+ <p class="bc-note"><b>{OWNER_TEXT}</b> Send a photo of the problem and your town. Office hours {esc(C['hours'])}.<span class="bc-desk"> On a computer? Text the number from your phone.</span></p>
  <p class="bc-form"><a href="#request">Or request it online <span aria-hidden="true">&darr;</span></a></p>"""
 
 def build_inspection():
@@ -1055,7 +1056,7 @@ def build_thanks():
  <h1>Thank you. Your request is in.</h1>
  <p class="lede">We reply within one business day, usually much sooner.</p>
  <p class="coupon-note" id="t-code" data-codes="{esc(" ".join(codes))}" hidden></p>
- <p>Need us sooner? Text <a href="{SMS}">{esc(C['phone'])}</a> any time, or call {esc(C['hours'])}.</p>
+ <p>Need us sooner? Text <a href="{SMS}">{esc(C['phone'])}</a> anytime. It goes right to the owner. Or call during office hours, {esc(C['hours'])}.</p>
  <div class="btns"><a class="btn btn-primary" href="index.html">Back to the home page</a></div>
 </div></section>
 <section class="band light"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>"""
@@ -1337,7 +1338,7 @@ def build_offer_landing(L):
     <p class="ferr" data-err></p>
     <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="submit" id="f-submit">{esc(o['btn'])}</button></div></fieldset>
    <input type="hidden" name="message" id="f-message"><input type="hidden" name="offer" id="f-offer" value="{k0}"><input type="hidden" name="offer_code" id="f-code" value="{esc(o['code'])}">
-   <p class="lp-fine"><b>We reply within one business day.</b> Prefer texting? Text <a href="{SMS}" data-track="text_form">{esc(C['phone'])}</a>. Rather talk? <a href="tel:{TEL}" data-track="call_form">Call</a>, {esc(C['hours'])}.</p>
+   <p class="lp-fine"><b>We reply within one business day.</b> Prefer texting? Text <a href="{SMS}" data-track="text_form">{esc(C['phone'])}</a> anytime. It goes right to the owner. Rather talk? <a href="tel:{TEL}" data-track="call_form">Call</a>, {esc(C['hours'])}.</p>
    </div>
    <div class="form-status" role="status" aria-live="polite"></div>
   </form>

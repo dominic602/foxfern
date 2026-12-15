@@ -406,6 +406,7 @@ a:hover .arrow{transform:translateX(4px)}
 .bc-form a{color:var(--terra-d);text-decoration:none;border-bottom:1px solid currentColor}
 .alt-call{margin:16px 0 0;font-size:15px;color:var(--muted)}
 .alt-call a{color:var(--ink);font-weight:600;white-space:nowrap}
+.alt-call b,.bc-note b{color:var(--ink)}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .form .full{grid-column:1/-1}
 .form label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
