@@ -39,9 +39,14 @@ PLACEHOLDERS = {"phone": "555-", "email": "hello@lomonacomasonry.com"}  # warns 
 
 C = CONFIG
 TEL = "+1" + "".join(ch for ch in C["phone"] if ch.isdigit())
+# Text first: most homeowners would rather text than talk. An sms: link opens the phone's messages app with the
+# number and a first line filled in ("?&body=" works on both iPhone and Android). Calling stays, as a smaller link.
+def sms(body="Hi, I'd like a free masonry inspection. My town is "):
+    return esc(f"sms:{TEL}?&body={urllib.parse.quote(body)}")
 BOOK = C["booking_url"] or "free-masonry-inspection.html"
 YEAR = datetime.date.today().year
 esc = html.escape
+SMS = sms()   # the default "text us" link
 ADDRESS = f'{C["street"]}, {C["city"]}, {C["region"]}' + (f' {C["zip"]}' if C["zip"] else "")
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(ADDRESS)
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
@@ -455,7 +460,7 @@ def nav(active=""):
     svc_links = "".join(f'<a href="{s["slug"]}.html"{cur(s["slug"])}>{esc(s["nav"])}<small>{esc(s["navsub"])}</small></a>' for s in MENU_SERVICES)
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
- <div class="topbar"><div class="hdr-in"><span class="motto">{esc(C['motto'])}</span><span class="tb-r"><span class="tb-area">Linfield, PA · Montgomery · Bucks · Lehigh · Berks</span><a href="tel:{TEL}">{esc(C['phone'])}</a></span></div></div>
+ <div class="topbar"><div class="hdr-in"><span class="motto">{esc(C['motto'])}</span><span class="tb-r"><span class="tb-area">Linfield, PA · Montgomery · Bucks · Lehigh · Berks</span><a href="{SMS}" data-track="text_topbar">Text {esc(C['phone'])}</a></span></div></div>
  <div class="mainbar"><div class="hdr-in">
   {lockup(light=True)}
   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
@@ -468,7 +473,7 @@ def nav(active=""):
    <a href="trade-partners.html"{cur("partners")}>For the trades</a>
    <a class="btn btn-primary nav-cta" href="{BOOK}">Free inspection</a>
   </nav>
-  <div class="lp-hdr"><a class="btn btn-ghost" href="tel:{TEL}" data-track="call_header">Call {esc(C['phone'])}</a><a class="btn btn-primary" href="#claim">Get my price</a></div>
+  <div class="lp-hdr"><a class="btn btn-ghost" href="{SMS}" data-track="text_header">Text {esc(C['phone'])}</a><a class="btn btn-primary" href="#claim">Get my price</a></div>
  </div></div>
  <div class="course" aria-hidden="true"></div>
 </header>"""
@@ -483,7 +488,7 @@ def footer():
   <div class="ftr-top">{lockup()}<p class="ftr-motto">{esc(C['motto'])}.</p><a class="btn btn-primary" href="{BOOK}">Free inspection</a></div>
   <div class="ftr-grid">
    <div><h4>Contact</h4><ul>
-    <li><a href="tel:{TEL}">{esc(C['phone'])}</a></li><li><a href="mailto:{esc(C['email'])}">{esc(C['email'])}</a></li>
+    <li><a href="{SMS}">Text {esc(C['phone'])}</a> · <a href="tel:{TEL}">Call</a></li><li><a href="mailto:{esc(C['email'])}">{esc(C['email'])}</a></li>
     <li><a href="{MAPS}" rel="noopener"><address>{esc(C['street'])}<br>{esc(C['city'])}, {esc(C['region'])} {esc(C['zip'])}</address></a></li>
     <li class="plain">{esc(C['hours'])}</li></ul></div>
    <div><h4>Services</h4><ul>{svc}</ul></div>
@@ -495,7 +500,7 @@ def footer():
   <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Insured · Based in Linfield, Montgomery County · <a href="privacy.html">Privacy</a> · <a href="photo-credits.html">Photo credits</a></span></div>
  </div>
 </footer>
-<div class="callbar"><a class="btn btn-ghost" href="tel:{TEL}">Call us</a><a class="btn btn-primary not-lp" href="{BOOK}">Free inspection</a><a class="btn btn-primary lp-only" href="#claim">Get my price</a></div>"""
+<div class="callbar"><a class="btn btn-primary" href="{SMS}" data-track="text_bar">Text us</a><a class="btn btn-ghost not-lp" href="{BOOK}">Free inspection</a><a class="btn btn-ghost lp-only" href="#claim">Get my price</a></div>"""
 
 def business_schema():
     areas = [{"@type": "City", "name": f"{t['name']}, PA"} for t in TOWNS if not t.get("hub")]
@@ -585,7 +590,8 @@ def faq_block(faqs, title="Common questions", dark=False, sid=""):
 def cta(title="Book a free masonry inspection", lede="We'll take a look, take photos and give you three written options. No cost, no pressure."):
     return f"""<section class="band keycta"><div class="wrap">
  <div class="rv"><p class="label">Free inspection</p><h2>{esc(title)}</h2><p class="lede">{esc(lede)}</p>
- <div class="btns"><a class="btn btn-primary" href="{BOOK}">Book your free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div></div>
+ <div class="btns"><a class="btn btn-primary" href="{BOOK}">Book your free inspection</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C['phone'])}</a></div>
+ <p class="alt-call">Rather talk? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p></div>
  <div class="bench" aria-hidden="true">{art.level("inkline b-level")}{art.brick("inkline b-brick")}{art.trowel("inkline b-trowel")}</div>
 </div></section>"""
 
@@ -615,7 +621,7 @@ def fin_band(sid="financing", lede="Masonry problems grow while they wait. Fix i
     return f"""<section class="band finband" id="{sid}"><div class="wrap fin-in">
  <div class="fin-badge rv" aria-hidden="true"><span class="fin-top">Financing</span><b>{esc(C['fin_rate'])}</b><span class="fin-term">for {esc(C['fin_term'])}</span></div>
  <div class="rv"><p class="label">Pay over time</p><h2>{esc(FIN_LINE)}</h2><p class="lede">{esc(lede)}</p><p class="fine">{esc(C['fin_fine'])}</p></div>
- <div class="fin-btns rv"><a class="btn btn-primary" href="{BOOK}">Book a free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Ask about financing</a></div>
+ <div class="fin-btns rv"><a class="btn btn-primary" href="{BOOK}">Book a free inspection</a><a class="btn btn-ghost" href="{sms("Hi, I have a question about 0% financing. ")}">Text about financing</a></div>
 </div></section>"""
 
 def fincard():
@@ -629,7 +635,7 @@ def flags(items):
 
 def phero(h1, lede, crumbs, photo, buttons=True, fin=None):
     cr = '<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{esc(n)}</a>' if u else f'<span>{esc(n)}</span>' for n, u in crumbs)
-    b = f'<div class="btns"><a class="btn btn-primary" href="{BOOK}">Free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C["phone"])}</a></div>' if buttons else ""
+    b = f'<div class="btns"><a class="btn btn-primary" href="{BOOK}">Free inspection</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C["phone"])}</a></div>' if buttons else ""
     if fin: b += finchip(fin)
     return f"""<section class="phero"><div class="wrap phero-grid">
  <div><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav><h1>{h1}</h1><p class="lede">{esc(lede)}</p>{b}</div>
@@ -646,18 +652,28 @@ def inspection_form(partner=False):
               f'\n <input type="hidden" name="offer_code" id="f-coupon" value="" data-end="{OFFER_END.isoformat()}" data-codes="{esc(json.dumps(codes))}">'
               f'\n <p class="coupon-note full" id="f-coupon-note" hidden></p>')
     thanks = "" if partner else ' data-thanks="thank-you.html?form=inspection"'
+    # How to reply, and when suits them for the visit (optional). site.js fills the day list with the next ten weekdays.
+    when = ("" if partner else
+            '\n <fieldset class="full reach"><legend>How should we reach you?</legend><div class="opts">'
+            + "".join(f'<label><input type="radio" name="contact_pref" value="{v}"{" checked" if v == "Text" else ""}> {v} me</label>' for v in ("Text", "Call", "Email"))
+            + '</div></fieldset>'
+            f'\n <div><label for="f-day">Preferred day (optional)</label><select id="f-day" name="pref_day" data-days="10">{DAY_OPTS}</select></div>'
+            f'\n <div><label for="f-time">Preferred time (optional)</label><select id="f-time" name="pref_time">{TIME_OPTS}</select></div>')
     return f"""<form class="form" data-endpoint="{esc(C['form_endpoint'])}" data-phone="{esc(C['phone'])}"{thanks} novalidate>
  <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
  <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
  <div><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
- {who}
+ {who}{when}
 {coupon}
  <div class="full"><label>What needs a look?</label><div class="opts">{opts}</div></div>
  <div class="full"><label for="f-msg">{'Address and deadline' if partner else 'What are you seeing? (optional)'}</label><textarea id="f-msg" name="message" placeholder="{'Address, closing date, what the report flagged' if partner else 'Cracked chimney cap, leak in the attic, loose step…'}"></textarea></div>
  <div class="full"><button class="btn btn-primary" type="submit">{'Send the job' if partner else 'Request my free inspection'}</button>
- <p class="form-note">We reply within one business day.</p></div>
+ <p class="form-note">{'We reply within one business day.' if partner else 'We reply within one business day to confirm a time.'}</p></div>
  <div class="form-status" role="status" aria-live="polite"></div>
 </form>"""
+
+DAY_OPTS = '<option value="">Any weekday works</option>'
+TIME_OPTS = '<option value="">Any time</option><option>Morning (8–11am)</option><option>Midday (11am–2pm)</option><option>Afternoon (2–5:30pm)</option>'
 
 # ------------------------------------------------------------------ PAGES
 def county_list(link_hubs=True):
@@ -690,10 +706,10 @@ def coupon_band():
               f'<span class="cp-big">{esc(t["big"])}</span><span class="cp-sub">{esc(t["sub"])}</span><span class="cp-terms">{esc(t["terms"])}</span></span>'
               f'<span class="cp-stub"><span class="cp-code">{esc(t["code"])}</span><span class="cp-claim">Claim <span class="arrow">→</span></span></span></a></div>')
     return f"""<section class="band coupons" id="coupons" data-offer-end="{OFFER_END.isoformat()}">
- <div class="wrap">{section_head("This winter only", "Coupons and winter booking bonuses", f"Book by {end} and pick one coupon for your job. Tap a coupon to claim it online, or mention the code when you call. It's written onto your price.")}
+ <div class="wrap">{section_head("This winter only", "Coupons and winter booking bonuses", f"Book by {end} and pick one coupon for your job. Tap a coupon to claim it online, or text us the code. It's written onto your price.")}
   <div class="cgroups">{groups}</div>
   {thanks}
-  <p class="c-fine">One coupon per job. Book by {end}. Call <a href="tel:{TEL}">{esc(C['phone'])}</a> and mention the code, or tap a coupon to claim it online.</p>
+  <p class="c-fine">One coupon per job. Book by {end}. Text <a href="{sms("Hi, I'd like to use coupon code ")}">{esc(C['phone'])}</a> with the code, or tap a coupon to claim it online.</p>
  </div>
 </section>"""
 
@@ -721,7 +737,7 @@ def build_home():
     <h1>Chimney, brick &amp; stone masonry in <span class="hl">Montgomery County</span></h1>
     <p class="motto-line">Made to be leaned on.</p>
     <p class="lede">We repair chimneys, repoint brick and rebuild stone on homes across Montgomery County, and in Bucks, Lehigh and Berks County too. The mason who looks at your house is the mason who does the work.</p>
-    <div class="btns"><a class="btn btn-primary" href="{BOOK}">Get a free inspection</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div>
+    <div class="btns"><a class="btn btn-primary" href="{BOOK}">Get a free inspection</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C['phone'])}</a></div>
     <ul class="trust">{trust}</ul>
    </div>
    <figure class="hero-photo">{img("mont-pottsgrove", eager=True)}
@@ -979,17 +995,20 @@ def build_craft():
                 "Lomonaco Masonry is family owned. Matched mortar, real stone, proper flashing, and the mason who prices your job on every job.",
                 body, active="our-craft", schemas=[crumbs_schema([("Home", ""), ("Our craft", "our-craft.html")])])
 
+CHAT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5H10l-6 4.5z"/><path d="M8 9h8M8 12h5"/></svg>'
 PHONE_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3h3.1l1.6 4.4-2.1 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.1 4.4 1.6v3.1a2 2 0 0 1-2.2 2'
              'A17.6 17.6 0 0 1 4.2 5.2 2 2 0 0 1 6.2 3z"/></svg>')
 
-def callbox():
-    """Top of the inspection form: call us during office hours, or use the form any time."""
-    return f"""<div class="callbox">
-  <span class="cb-ico">{PHONE_SVG}</span>
-  <div><p class="label">Prefer to talk?</p><a class="cb-phone" href="tel:{TEL}">{esc(C['phone'])}</a>
-   <p class="cb-text">Feel free to call us. We're happy to answer questions or book your inspection over the phone.</p></div>
+def textbox():
+    """Top of the inspection form: text us (the big option), call if you'd rather, or use the form any time."""
+    return f"""<div class="callbox textbox">
+  <span class="cb-ico">{CHAT_SVG}</span>
+  <div><p class="label">Prefer texting?</p><h2 class="cb-head">Send us a text</h2>
+   <p class="cb-text">No phone call needed. Text us a photo of the problem and your town, and we'll text you back to set up your free inspection.</p>
+   <a class="btn btn-primary cb-btn" href="{SMS}" data-track="text_form">Text {esc(C['phone'])}</a>
+   <p class="cb-desk">On a computer? Text the number from your phone.</p></div>
  </div>
- <dl class="cb-hours"><dt>Office hours</dt><dd>{esc(C['hours'])}</dd></dl>
+ <p class="cb-call">Rather talk? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
  <p class="cb-or"><span>Or request it online, any time</span></p>"""
 
 def build_inspection():
@@ -1001,7 +1020,7 @@ def build_inspection():
   {checks(["Chimney cap and top bricks", "Mortar between bricks and stones", "Cracked, loose or flaking brick", "Stone veneer and the flashing around it", "Steps and walls"])}
   <p class="muted" style="margin-top:20px">You get the photos either way. If nothing needs doing yet, we'll tell you.</p>
   {finchip("masonry-cost-guide.html#financing")}<p class="fine" style="margin-top:10px">{esc(C['fin_fine'])}</p></div>
- <div class="rv formcard" id="request">{callbox()}<h2>Request your inspection</h2>{inspection_form()}</div>
+ <div class="rv formcard" id="request">{textbox()}<h2>Request your inspection</h2>{inspection_form()}</div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>
 """
@@ -1036,7 +1055,7 @@ def build_thanks():
  <h1>Thank you. Your request is in.</h1>
  <p class="lede">We reply within one business day, usually much sooner.</p>
  <p class="coupon-note" id="t-code" data-codes="{esc(" ".join(codes))}" hidden></p>
- <p>Need us sooner? Call <a href="tel:{TEL}">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
+ <p>Need us sooner? Text <a href="{SMS}">{esc(C['phone'])}</a> any time, or call {esc(C['hours'])}.</p>
  <div class="btns"><a class="btn btn-primary" href="index.html">Back to the home page</a></div>
 </div></section>
 <section class="band light"><div class="wrap">{section_head("What happens next", "Simple from start to finish", center=True)}{steps3()}</div></section>"""
@@ -1048,15 +1067,15 @@ def build_privacy():
  <h1>Privacy</h1>
  <p class="lede">What this website collects, and what we do with it. In short: we use your details to answer you and do your job, and we don't sell them.</p>
  <h2>When you send a request</h2>
- <p>Our forms send us what you type: your name, phone number, email if you give it, town, and any notes. It goes to our office email and is saved in our website's admin so we can reply and keep track of your job. We use it only to talk with you about your project.</p>
- <h2>When you call or email</h2>
+ <p>Our forms send us what you type: your name, phone number, email if you give it, town, how you'd like us to reply, the day and time you prefer, and any notes. It goes to our office email and is saved in our website's admin so we can reply and keep track of your job. We use it only to talk with you about your project.</p>
+ <h2>When you text, call or email</h2>
  <p>We keep your number or address so we can stay in touch about your project.</p>
  <h2>Advertising cookies</h2>
  <p>We advertise on Google. This site uses Google's advertising tag, which sets cookies so we can see which ads lead to requests and calls. Google may also use it to show our ads to people who have visited this site. You can turn off personalized ads in <a href="https://myadcenter.google.com/" rel="nofollow">Google's ad settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</p>
  <h2>Fonts and hosting</h2>
  <p>Pages load their fonts from Google Fonts, and our web host keeps standard server logs. Both see your IP address when a page loads.</p>
  <h2>Questions</h2>
- <p>Email <a href="mailto:{C['email']}">{C['email']}</a> or call <a href="tel:{TEL}">{esc(C['phone'])}</a>. We'll tell you what we have and delete it if you ask, unless we need to keep it for a job or by law.</p>
+ <p>Email <a href="mailto:{C['email']}">{C['email']}</a>, or text or call <a href="tel:{TEL}">{esc(C['phone'])}</a>. We'll tell you what we have and delete it if you ask, unless we need to keep it for a job or by law.</p>
  <p class="muted">Last updated {datetime.date(2026, 12, 15).strftime("%B %-d, %Y")}.</p>
 </div></section>"""
     return page("privacy.html", "Privacy | Lomonaco Masonry", "What the Lomonaco Masonry website collects and how we use it.", body,
@@ -1076,7 +1095,7 @@ def build_404():
     body = f"""<section class="band"><div class="wrap narrow center">
  <p class="label">Page not found</p><h1>That page isn't here</h1><span class="mline" aria-hidden="true"><i></i></span>
  <p class="lede" style="margin-top:22px">The link may be old, or the page may have moved. Everything we do is one click away.</p>
- <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-ghost" href="tel:{TEL}">Call {esc(C['phone'])}</a></div>
+ <div class="btns" style="justify-content:center"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C['phone'])}</a></div>
 </div></section>"""
     return page("404.html", "Page not found | Lomonaco Masonry", "This page could not be found.", body)
 
@@ -1129,9 +1148,9 @@ OFFER_PAGES = [
   "why_photo": "mont-trappe", "why_caption": "Stone chimneys on the Muhlenberg House, Trappe, Montgomery County",
   "cost_title": "What stone chimney work costs",
   "prices": [("Chimney repointing", _PRICE["Chimney repointing"]), ("New chimney crown", _PRICE["Chimney crown replacement"]), ("Rebuild, roofline up", _PRICE["Chimney rebuild (roofline up)"].replace("foot", "ft"))],
-  "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We go up and look", "A free inspection on the roof. You get the photos either way."),
+  "steps": [("We get back to you", "Within one business day, by text unless you ask for a call, to set a time that suits you."), ("We go up and look", "A free inspection on the roof. You get the photos either way."),
             ("You get three prices", "Repair, restore or rebuild, in writing, with your bonus applied.")],
-  "done": ["We call you within one business day to set a time.", "We inspect the chimney and take photos.", "You get three written prices with your bonus applied."],
+  "done": ["We reply within one business day, the way you chose, to set a time.", "We inspect the chimney and take photos.", "You get three written prices with your bonus applied."],
   "cta_label": "Ends February 28", "cta_lede": "Free inspection, photos and three written prices. No cost, no pressure.",
   "ended": {"big": "Free inspection", "sub": "with roof photos and three written prices", "ribbon": "Free stone chimney inspection with photos.",
             "title": "Book a free stone chimney inspection", "btn": "Request my free inspection"},
@@ -1181,9 +1200,9 @@ OFFER_PAGES = [
   "why_photo": "craft2", "why_caption": "Masons setting stone",
   "cost_title": "What step and stoop work costs",
   "prices": [("Brick or stone step rebuild", _PRICE["Brick or stone steps"]), ("Brick repointing", _PRICE["Brick repointing"]), ("Smallest job we take", "$750")],
-  "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We look at the steps", "A free inspection. We check the treads, the joints and what's underneath."),
+  "steps": [("We get back to you", "Within one business day, by text unless you ask for a call, to set a time that suits you."), ("We look at the steps", "A free inspection. We check the treads, the joints and what's underneath."),
             ("You get a firm price", "Repair or rebuild, in writing, with your bonus applied.")],
-  "done": ["We call you within one business day to set a time.", "We inspect the steps and what's underneath them.", "You get a firm written price with your bonus applied."],
+  "done": ["We reply within one business day, the way you chose, to set a time.", "We inspect the steps and what's underneath them.", "You get a firm written price with your bonus applied."],
   "cta_label": "Ends February 28", "cta_lede": "Free inspection and a firm written price. No cost, no pressure.",
   "ended": {"big": "Free inspection", "sub": "and a firm written price", "ribbon": "Free step and stoop inspection.",
             "title": "Book a free step and stoop inspection", "btn": "Request my free inspection"},
@@ -1235,9 +1254,9 @@ OFFER_PAGES = [
   "why_photo": "pa-fallingwater-hearth", "why_caption": "Stacked stone hearth at Fallingwater, Pennsylvania",
   "cost_title": "What a stone fireplace costs",
   "prices": [("Stone fireplace surround", _PRICE["Indoor stone fireplace surround"]), ("Stone veneer, new", _PRICE["Stone veneer, new"]), ("Stone repair", _PRICE["Stone veneer repair"])],
-  "steps": [("We call you back", "Within one business day, to set a time that suits you."), ("We visit and measure", "A free design visit. We bring stone samples to see in your own room."),
+  "steps": [("We get back to you", "Within one business day, by text unless you ask for a call, to set a time that suits you."), ("We visit and measure", "A free design visit. We bring stone samples to see in your own room."),
             ("You get a firm price", "In writing, with your bonus applied. Then we book your install date.")],
-  "done": ["We call you within one business day to set a time.", "We visit, measure and bring stone samples.", "You get a firm written price with your bonus applied."],
+  "done": ["We reply within one business day, the way you chose, to set a time.", "We visit, measure and bring stone samples.", "You get a firm written price with your bonus applied."],
   "cta_label": "Ends February 28", "cta_lede": "Free design visit, stone samples and a firm written price. No cost, no pressure.",
   "ended": {"big": "Free design visit", "sub": "with stone samples and a firm written price", "ribbon": "Free stone fireplace design visit.",
             "title": "Book a free fireplace design visit", "btn": "Request my free design visit"},
@@ -1304,18 +1323,21 @@ def build_offer_landing(L):
     <div class="frow"><button class="btn btn-primary" type="button" data-next>Next step →</button></div></fieldset>
    <fieldset class="fstep" data-step="2" hidden><legend>About your home</legend>
     <div class="fgrid"><div class="full"><label class="l" for="f-town">Town or ZIP</label><input type="text" id="f-town" name="town" autocomplete="address-level2" placeholder="e.g. Limerick or 19468" required></div>
-     <div class="full"><span class="l" id="q2-l">{esc(L['q2'])}</span><div class="tiles" role="group" aria-labelledby="q2-l">{q2}</div></div></div>
+     <div class="full"><span class="l" id="q2-l">{esc(L['q2'])}</span><div class="tiles" role="group" aria-labelledby="q2-l">{q2}</div></div>
+     <div><label class="l" for="f-day">Best day for a visit (optional)</label><select id="f-day" name="pref_day" data-days="10">{DAY_OPTS}</select></div>
+     <div><label class="l" for="f-time">Best time (optional)</label><select id="f-time" name="pref_time">{TIME_OPTS}</select></div></div>
     <p class="ferr" data-err></p>
     <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="button" data-next>Next step →</button></div></fieldset>
    <fieldset class="fstep" data-step="3" hidden><legend>Where should we send your price?</legend>
     <div class="fgrid"><div><label class="l" for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
      <div><label class="l" for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+     <div class="full"><span class="l" id="reach-l">How should we reach you?</span><div class="tiles tiles3" role="radiogroup" aria-labelledby="reach-l"><label class="tile"><input type="radio" name="contact_pref" value="Text" checked> Text</label><label class="tile"><input type="radio" name="contact_pref" value="Call"> Call</label><label class="tile"><input type="radio" name="contact_pref" value="Email"> Email</label></div></div>
      <div class="full"><label class="l" for="f-email">Email (optional)</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
      <div class="full"><label class="l" for="f-msg">Anything else we should know? (optional)</label><input type="text" id="f-msg" name="note" placeholder="{esc(L['note_ph'])}"></div></div>
     <p class="ferr" data-err></p>
     <div class="frow"><button class="btn btn-ghost back" type="button" data-back>Back</button><button class="btn btn-primary" type="submit" id="f-submit">{esc(o['btn'])}</button></div></fieldset>
    <input type="hidden" name="message" id="f-message"><input type="hidden" name="offer" id="f-offer" value="{k0}"><input type="hidden" name="offer_code" id="f-code" value="{esc(o['code'])}">
-   <p class="lp-fine"><b>We reply within one business day.</b> Prefer to talk? Call <a href="tel:{TEL}" data-track="call_form">{esc(C['phone'])}</a>, {esc(C['hours'])}.</p>
+   <p class="lp-fine"><b>We reply within one business day.</b> Prefer texting? Text <a href="{SMS}" data-track="text_form">{esc(C['phone'])}</a>. Rather talk? <a href="tel:{TEL}" data-track="call_form">Call</a>, {esc(C['hours'])}.</p>
    </div>
    <div class="form-status" role="status" aria-live="polite"></div>
   </form>
@@ -1349,7 +1371,7 @@ def build_offer_landing(L):
 {faq_block(L['faqs'])}
 <section class="band keycta"><div class="wrap">
  <div class="rv"><p class="label">{esc(L['cta_label'])}</p><h2 id="k-title">{esc(o['cta'])}</h2><p class="lede">{esc(L['cta_lede'])}</p>
- <div class="btns"><a class="btn btn-primary" href="#claim">Claim my offer</a><a class="btn btn-ghost" href="tel:{TEL}" data-track="call_cta">Call {esc(C['phone'])}</a></div></div>
+ <div class="btns"><a class="btn btn-primary" href="#claim">Claim my offer</a><a class="btn btn-ghost" href="{SMS}" data-track="text_cta">Text {esc(C['phone'])}</a></div></div>
  <div class="bench" aria-hidden="true">{art.level("inkline b-level")}{art.brick("inkline b-brick")}{art.trowel("inkline b-trowel")}</div>
 </div></section>
 <script type="application/json" id="lp-offers">{offers_json}</script>"""

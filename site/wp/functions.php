@@ -457,12 +457,21 @@ function lm_request() {
 	$services = isset( $_POST['service'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['service'] ) ) : array();
 	$message  = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 	$from     = isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
+	$reach    = in_array( $v( 'contact_pref' ), array( 'Text', 'Call', 'Email' ), true ) ? $v( 'contact_pref' ) : '';
+	$day      = substr( $v( 'pref_day' ), 0, 60 );
+	$time     = substr( $v( 'pref_time' ), 0, 40 );
 
 	$lines = array(
 		'Name: ' . $name,
 		'Phone: ' . $phone,
 		'Email: ' . ( $email ? $email : '(none)' ),
 	);
+	if ( $reach ) {
+		$lines[] = 'Reply by: ' . $reach;
+	}
+	if ( $day || $time ) {
+		$lines[] = 'Preferred visit: ' . ( $day ? $day : 'any weekday' ) . ', ' . ( $time ? $time : 'any time' );
+	}
 	if ( $v( 'town' ) ) {
 		$lines[] = 'Town: ' . $v( 'town' );
 	}
@@ -486,6 +495,9 @@ function lm_request() {
 		$subject = 'New offer request: ' . $name . ' (' . $page . ', code ' . $offer . ')';
 	} else {
 		$subject = 'New inspection request: ' . $name . ' (' . $page . ')';
+	}
+	if ( $reach ) {
+		$subject .= ' · reply by ' . strtolower( $reach );
 	}
 
 	// Every lead goes to the business inbox (LM_LEAD_EMAIL, set in the site build). An address chosen

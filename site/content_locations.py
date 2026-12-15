@@ -38,7 +38,7 @@ LOC = {
 # ------------------------------------------------------------------ LIMERICK
 "masonry-contractor-limerick-pa": {
   "feature": "Limerick",
-  "local": ["Linfield, our home base, is a village inside Limerick Township. So when you call us from Limerick, you're calling a neighbor.",
+  "local": ["Linfield, our home base, is a village inside Limerick Township. So when you text or call us from Limerick, you're reaching a neighbor.",
             "The township dates to 1726. It once included Royersford, which split off as its own borough in 1879. Old stone farmhouses and the "
             "brick and stone buildings of Linfield village near the Schuylkill River sit alongside the neighborhoods that have grown up along Route 422 since the 1990s."],
   "homes": [FARMHOUSE,
@@ -285,7 +285,7 @@ LOC = {
             "Ask your borough or township whether your project needs a permit."],
   "faqs": [("Which parts of Lehigh County do you serve?", "Mostly Emmaus, Macungie and west Allentown, and the townships around them."),
            ("Do you take small jobs in Lehigh County?", "Because of the drive, we focus on larger repointing and chimney projects there. "
-            "Call us, and we'll tell you honestly whether we're the right fit.")],
+            "Text or call us, and we'll tell you honestly whether we're the right fit.")],
 },
 # ------------------------------------------------------------------ BERKS COUNTY
 "masonry-contractor-berks-county-pa": {

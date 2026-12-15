@@ -63,6 +63,25 @@
     }
   }
 
+  // Preferred visit day: the next weekdays from tomorrow, skipping New Year's Day, July 4 and Christmas. We confirm the time.
+  document.querySelectorAll('select[data-days]').forEach(sel => {
+    const d = new Date(); d.setHours(12, 0, 0, 0);
+    for (let n = +sel.dataset.days; n > 0;) {
+      d.setDate(d.getDate() + 1);
+      const md = (d.getMonth() + 1) + '-' + d.getDate();
+      if (d.getDay() === 0 || d.getDay() === 6 || ['1-1', '7-4', '12-25'].includes(md)) continue;
+      const o = document.createElement('option');
+      o.textContent = d.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+      o.value = d.toLocaleDateString('en-US', {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+      sel.appendChild(o); n--;
+    }
+  });
+  // "Reach me by email" needs an email address.
+  document.querySelectorAll('form').forEach(f => {
+    const em = f.querySelector('input[name=email]');
+    if (em) f.addEventListener('change', e => { if (e.target.name === 'contact_pref') em.required = e.target.value === 'Email'; });
+  });
+
   // inspection request form
   document.querySelectorAll('form[data-endpoint]').forEach(f => {
     const st = f.querySelector('.form-status');
@@ -71,7 +90,7 @@
       const ep = f.dataset.endpoint;
       const show = msg => { st.textContent = msg; st.classList.add('show'); };
       if (!f.reportValidity()) return;
-      if (!ep) { show('Online requests are not connected yet. Please call ' + f.dataset.phone + ' and we will book your inspection.'); return; }
+      if (!ep) { show('Online requests are not connected yet. Please text or call ' + f.dataset.phone + ' and we will book your inspection.'); return; }
       try {
         const res = await fetch(ep, {method: 'POST', body: new FormData(f), headers: {Accept: 'application/json'}});
         if (!res.ok) throw new Error(res.status);
@@ -80,7 +99,7 @@
         f.reset();
         show('Thank you. Your request is in. We reply within one business day, usually much sooner.');
       } catch (err) {
-        show('That did not go through. Please call ' + f.dataset.phone + ' instead.');
+        show('That did not go through. Please text ' + f.dataset.phone + ' instead.');
       }
     });
   });
@@ -92,9 +111,9 @@
     if (tc.dataset.codes.split(' ').includes(c)) { tc.textContent = 'Coupon ' + c + ' is saved with your request.'; tc.hidden = false; }
   }
 
-  // Google Ads: count taps on the phone number once a phone-click conversion is set (gads_call in build.py).
+  // Google Ads: count taps on the number, to text or to call, once a phone-click conversion is set (gads_call in build.py).
   document.addEventListener('click', e => {
-    if (window.lmAdsCall && typeof window.gtag === 'function' && e.target.closest && e.target.closest('a[href^="tel:"]')) {
+    if (window.lmAdsCall && typeof window.gtag === 'function' && e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"]')) {
       window.gtag('event', 'conversion', {send_to: window.lmAdsCall});
     }
   });
@@ -159,6 +178,7 @@
         if (!$('f-name').value.trim()) { $('f-name').focus(); return 'Please add your name.'; }
         if ($('f-phone').value.replace(/\D/g, '').length < 10) { $('f-phone').focus(); return 'Please add a phone number with area code.'; }
         const e = $('f-email'); if (e.value && !e.checkValidity()) { e.focus(); return 'That email address looks incomplete.'; }
+        if (e.required && !e.value.trim()) { e.focus(); return 'Please add your email, or choose text or call.'; }
       }
       return '';
     };
@@ -173,6 +193,7 @@
     form.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => { const m = check(si); err(m); if (!m) go(si + 1); }));
     form.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { err(''); go(si - 1); }));
     steps[0].addEventListener('change', () => err(''));
+    steps[2].addEventListener('change', e => { if (e.target.name === 'contact_pref') err(''); });
     form.addEventListener('keydown', e => { if (e.key === 'Enter' && si < 2 && e.target.tagName === 'INPUT') { e.preventDefault(); steps[si].querySelector('[data-next]').click(); } });
     form.addEventListener('input', () => track('lp_form_start', {offer: cur}), {once: true});
 
@@ -191,7 +212,7 @@
         src ? 'Ad source: ' + src : ''
       ].filter(Boolean).join('\n');
       const ep = form.dataset.lpEndpoint;
-      if (!ep) { show('Online requests are not connected yet. Please call ' + form.dataset.phone + ' and mention code ' + $('f-code').value + '.'); return; }
+      if (!ep) { show('Online requests are not connected yet. Please text ' + form.dataset.phone + ' with code ' + $('f-code').value + '.'); return; }
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
         const res = await fetch(ep, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
@@ -200,11 +221,11 @@
         if (form.dataset.thanks) { location.href = form.dataset.thanks + (ended ? '' : '&code=' + encodeURIComponent(o.code)); return; }
         body.innerHTML = '<div class="lp-done"><h2>Your request is in.</h2><p></p><ol></ol></div>';
         cfg.done.forEach(t => { const li = document.createElement('li'); li.textContent = t; body.querySelector('ol').appendChild(li); });
-        body.querySelector('p').textContent = ended ? 'We have your details and will call you soon.' : 'Your ' + o.tag.toLowerCase() + ' (code ' + o.code + ') is saved with your request.';
+        body.querySelector('p').textContent = ended ? 'We have your details and will be in touch soon.' : 'Your ' + o.tag.toLowerCase() + ' (code ' + o.code + ') is saved with your request.';
         $('claim').scrollIntoView({block: 'nearest'});
       } catch (er) {
         btn.disabled = false; btn.textContent = ended ? E.btn : o.btn;
-        show('That did not go through. Please call ' + form.dataset.phone + ' instead.');
+        show('That did not go through. Please text ' + form.dataset.phone + ' instead.');
       }
     });
     document.querySelectorAll('[data-track]').forEach(a => a.addEventListener('click', () => track('lp_call_click', {where: a.dataset.track, offer: cur})));
