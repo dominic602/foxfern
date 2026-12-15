@@ -125,10 +125,23 @@ add_action( 'wp_head', function () {
 	echo '<meta name="theme-color" content="#1A1817">' . "\n";
 }, 1 );
 
+// Tab and home-screen icons, unless one is chosen in WordPress (Appearance > Customize > Site Identity).
+// Each address carries the file's date, so browsers that keep icons a long time pick up a new one.
 add_action( 'wp_head', function () {
-	if ( ! has_site_icon() ) {
-		echo '<link rel="icon" href="' . esc_url( get_template_directory_uri() . '/assets/img/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+	if ( has_site_icon() ) {
+		return;
 	}
+	$v   = static function ( $file ) {
+		return file_exists( $file ) ? '?v=' . filemtime( $file ) : '';
+	};
+	$dir = get_template_directory() . '/assets/img/';
+	$uri = get_template_directory_uri() . '/assets/img/';
+	$ico = ABSPATH . 'favicon.ico';
+	if ( file_exists( $ico ) ) {
+		echo '<link rel="icon" href="' . esc_url( home_url( '/favicon.ico' ) . $v( $ico ) ) . '" sizes="32x32">' . "\n";
+	}
+	echo '<link rel="icon" href="' . esc_url( $uri . 'favicon.svg' . $v( $dir . 'favicon.svg' ) ) . '" type="image/svg+xml">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $uri . 'apple-touch-icon.png' . $v( $dir . 'apple-touch-icon.png' ) ) . '">' . "\n";
 }, 2 );
 
 add_filter( 'pre_get_document_title', function ( $title ) {

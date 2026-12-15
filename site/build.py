@@ -75,6 +75,18 @@ def mark(size=44, light=False, cls="mark"):
             f'<path d="M49 38L71 38L65.3 64.5L60 73L54.7 64.5Z" fill="{k}" stroke="{gap}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>'
             f'<rect x="57" y="30" width="6" height="7" rx="1" fill="{fg}"/><rect x="55" y="8" width="10" height="21" rx="5" fill="{fg}"/></svg>')
 
+def favicon_svg():
+    """Browser tab icon: the arch in white and the trowel in black on a solid terracotta square, so it shows on
+    light and dark tabs alike. After changing it, run `node make_icons.js` to redraw favicon.ico and
+    apple-touch-icon.png from it, then build again."""
+    W, K, BG = "#FFFFFF", "#1A1817", "#D9785A"
+    paths = "".join(f'<path d="{d}" fill="{W}"/>' for d in VOUS)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 120 120">'
+            f'<rect width="120" height="120" fill="{BG}"/><g transform="translate(60 60) scale(.9) translate(-60 -57)">{paths}'
+            f'<rect x="8" y="96" width="50" height="10" rx="1.5" fill="{W}"/><rect x="62" y="96" width="50" height="10" rx="1.5" fill="{W}"/>'
+            f'<path d="M49 38L71 38L65.3 64.5L60 73L54.7 64.5Z" fill="{K}" stroke="{BG}" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/>'
+            f'<rect x="57" y="30" width="6" height="7" rx="1" fill="{K}"/><rect x="55" y="8" width="10" height="21" rx="5" fill="{K}"/></g></svg>')
+
 def wordmark(light=False):
     fg, acc = ("#1A1817", "#B4532F") if light else ("#F2EBDF", "#D9785A")
     return ('<svg class="word" viewBox="0 0 300 70" aria-hidden="true">'
@@ -524,7 +536,8 @@ def page(path, title, desc, body, active="", schemas=(), preload=""):
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{C['site_url']}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1A1817">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 {preload}<link rel="stylesheet" href="assets/css/site.css">
@@ -1297,7 +1310,7 @@ def build_dist():
     dist = os.path.join(HERE, "dist")
     shutil.rmtree(dist, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, "assets"), os.path.join(dist, "assets"))
-    for f in glob.glob(os.path.join(HERE, "*.html")) + [os.path.join(HERE, n) for n in ("robots.txt", "sitemap.xml", "llms.txt", ".htaccess")]:
+    for f in glob.glob(os.path.join(HERE, "*.html")) + [os.path.join(HERE, n) for n in ("robots.txt", "sitemap.xml", "llms.txt", ".htaccess", "favicon.ico")]:
         shutil.copy2(f, dist)
     return sum(len(fs) for _, _, fs in os.walk(dist))
 
@@ -1345,7 +1358,7 @@ Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 - Financing: {FIN_LINE}. {C['fin_fine']}
 """)
     with open(os.path.join(HERE, "assets/img/favicon.svg"), "w") as f:
-        f.write(mark(64).replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''))
+        f.write(favicon_svg())
     with open(os.path.join(HERE, "assets/img/logo.svg"), "w") as f:
         f.write(mark(240, light=True).replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''))
 

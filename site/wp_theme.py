@@ -4,6 +4,7 @@
 Run after build.py (build.py calls it for you):  python3 wp_theme.py
 Output: wp-theme/lomonaco-masonry/  (upload to public_html/wp-content/themes/lomonaco-masonry/)
         wp-theme/llms.txt           (upload to public_html/llms.txt)
+        wp-theme/favicon.ico        (upload to public_html/favicon.ico)
 
 What goes where:
 - wp/*.php                the theme's own code (hand-written, kept in git)
@@ -125,7 +126,7 @@ def parse(path):
 
 
 def clean_head(head, site):
-    drop = (r'<meta name="robots"[^>]*>', r'<base [^>]*>', r'<link rel="icon"[^>]*>', r'<link rel="preconnect"[^>]*>',
+    drop = (r'<meta name="robots"[^>]*>', r'<base [^>]*>', r'<link rel="icon"[^>]*>', r'<link rel="apple-touch-icon"[^>]*>', r'<link rel="preconnect"[^>]*>',
             r'<link href="https://fonts\.googleapis\.com[^>]*>', r'<link rel="stylesheet" href="assets/css/site\.css">')
     for d in drop:
         head = re.sub(d, "", head)
@@ -196,6 +197,7 @@ Text Domain: {SLUG}
 */
 """)
     llms = open(os.path.join(HERE, "llms.txt"), encoding="utf-8").read()
+    shutil.copy2(os.path.join(HERE, "favicon.ico"), os.path.join(OUT_ROOT, "favicon.ico"))   # for public_html/favicon.ico
     open(os.path.join(OUT_ROOT, "llms.txt"), "w").write(re.sub(re.escape(site) + r"/([a-z0-9-]+)\.html", site + r"/\1/", llms))
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     return n, len(pages)
