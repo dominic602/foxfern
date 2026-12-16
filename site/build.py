@@ -30,7 +30,7 @@ CONFIG = {
     # Google Ads tag on every page. A sent form lands on thank-you.html: in Google Ads, count a page load whose URL
     # contains "thank-you" as the lead conversion. gads_call: the send_to of a "phone number clicks" conversion
     # (like AW-18629465350/AbC123); blank = phone taps are not counted.
-    "gads_id": "AW-18629465350", "gads_call": "",
+    "gads_id": "AW-18629465350", "gads_call": "AW-18629465350/5LPDCNSF980dEIaqnLNF",  # "Phone Call Lead" (phone number clicks), set 2026-12-16
     # Financing offer, shown on the home, service, area and cost pages. Fine print: TODO replace with the lender's approved wording.
     "fin_rate": "0%", "fin_term": "24 months",
     "fin_fine": "With approved credit through our lending partner. Not everyone qualifies. Ask us for the full terms before you sign.",
