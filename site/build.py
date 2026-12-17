@@ -155,17 +155,68 @@ PHOTOS = {  # key: (alt text, caption, photographer, license, source page, where
     "pa-fallingwater-hearth": ("A living room with a stacked stone fireplace and stone hearth at Fallingwater", "Stone hearth, Fallingwater", "Jeffrey Neal", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Fallingwater_sitting_area.jpg", "Fayette County, Pennsylvania"),
     "craft2":        ("A mason setting a cut stone into a wall", "Masons setting stone", "Architect of the Capitol", "Public domain", "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_AOC_Masons.jpg", ""),
 }
+# ------------------------------------------------------------------ OUR WORK
+# Our own project photos, all from jobs in Montgomery County. Each one is assets/img/<key>.jpg plus <key>-800.jpg
+# (800px wide), with the title, caption, keywords and copyright written into the file. To add a photo: save both
+# sizes, then add a line here. It appears on the Our Work page in its group, and anywhere its key is used below.
+WORK_GROUPS = ["Exterior stone veneer", "Fireplaces", "Chimneys"]
+WORK = [  # key, alt text, caption, group
+  ("lomonaco-masonry-stone-arch-entry-front-door-montgomery-county-pa", "Natural stone veneer framing an arched wooden front door with copper lanterns", "Stone arch front entry", "Exterior stone veneer"),
+  ("lomonaco-masonry-stacked-stone-veneer-gable-wall-montgomery-county-pa", "Stacked stone veneer covering a full gable wall up to the roof peak, with a white window", "Stacked stone gable wall", "Exterior stone veneer"),
+  ("lomonaco-masonry-stacked-stone-veneer-entry-addition-montgomery-county-pa", "Stacked stone veneer wrapping a home addition and side entry under a green metal roof", "Stone veneer on a home addition", "Exterior stone veneer"),
+  ("lomonaco-masonry-natural-stone-veneer-covered-porch-montgomery-county-pa", "Natural stone veneer on a covered front porch around a black steel window", "Natural stone on a covered porch", "Exterior stone veneer"),
+  ("lomonaco-masonry-natural-stone-porch-wall-montgomery-county-pa", "A natural stone veneer porch wall with tall black windows and copper lanterns", "Natural stone porch wall", "Exterior stone veneer"),
+  ("lomonaco-masonry-stone-veneer-foundation-wall-montgomery-county-pa", "Stone veneer over a home's foundation wall, with a brick window sill and a black railing", "Stone veneer foundation wall", "Exterior stone veneer"),
+  ("lomonaco-masonry-stone-veneer-wainscot-new-home-montgomery-county-pa", "Gray stone veneer wainscot along the front of a new home with light gray siding", "Stone wainscot on a new home", "Exterior stone veneer"),
+  ("lomonaco-masonry-stone-veneer-window-wainscot-montgomery-county-pa", "Stone veneer wainscot under a large front window, finished with a stone sill", "Stone wainscot under a window", "Exterior stone veneer"),
+  ("lomonaco-masonry-natural-stone-veneer-corner-montgomery-county-pa", "Close-up of a stone veneer outside corner with tight, even mortar joints", "Stone corner detail", "Exterior stone veneer"),
+  ("lomonaco-masonry-stone-fireplace-raised-hearth-montgomery-county-pa", "A stone veneer fireplace with a raised stone hearth and a wood beam mantel", "Stone fireplace and raised hearth", "Fireplaces"),
+  ("lomonaco-masonry-brick-fireplace-hearth-montgomery-county-pa", "A charcoal brick fireplace surround with a raised brick hearth below a white mantel", "Brick fireplace and hearth", "Fireplaces"),
+  ("lomonaco-masonry-stone-veneer-chimney-montgomery-county-pa", "A tall stone veneer chimney with a concrete cap on a house with tan siding", "Stone veneer chimney", "Chimneys"),
+]
+for _k, _alt, _cap, _g in WORK:
+    PHOTOS[_k] = (_alt, _cap, "Lomonaco Masonry", "Our own work", "", "Montgomery County")
+OWN = {w[0] for w in WORK}
+W = {k.replace("lomonaco-masonry-", "").replace("-montgomery-county-pa", ""): k for k in OWN}   # short names, e.g. W["stone-veneer-chimney"]
+FOCUS = {W["stone-veneer-chimney"]: "50% 18%", W["brick-fireplace-hearth"]: "50% 62%"}   # where to crop a photo when a frame cuts it
+
 USED = []  # photos actually placed on a page, in order, for the credits page
+_WIDTH = {}
+def _width(key):
+    """Real width of an own photo's large file, for srcset. The stock photos are all 1600px."""
+    if key not in OWN: return 1600
+    if key not in _WIDTH:
+        try:
+            from PIL import Image
+            _WIDTH[key] = Image.open(os.path.join(HERE, f"assets/img/{key}.jpg")).size[0]
+        except Exception:
+            _WIDTH[key] = 1200
+    return _WIDTH[key]
+
 def img(key, cls="", eager=False, sizes=""):
     alt = PHOTOS[key][0]
     if key not in USED: USED.append(key)
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg 1600w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}>'
+    focus = f' style="object-position:{FOCUS[key]}"' if key in FOCUS else ""
+    return f'<img src="assets/img/{key}.jpg" srcset="assets/img/{key}-800.jpg 800w, assets/img/{key}.jpg {_width(key)}w" sizes="{sizes or "(max-width: 860px) 100vw, 50vw"}" alt="{esc(alt)}" {load}{f" class={cls}" if cls else ""}{focus}>'
+
+def work_grid(keys, title="Recent jobs", lede="Real jobs from homes in Montgomery County. Every photo is our own work.", label="Our work", light=False):
+    """A band of our own project photos, with a link to the Our Work page."""
+    keys = [k for k in keys if os.path.exists(os.path.join(HERE, f"assets/img/{k}.jpg"))]
+    if not keys: return ""
+    figs = "".join(f'<figure class="rv">{img(k, sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 400px")}'
+                   f'<figcaption><b>{esc(PHOTOS[k][1])}</b><span>{esc(PHOTOS[k][5])}</span></figcaption></figure>' for k in keys)
+    return f"""<section class="band{' light' if light else ''}"><div class="wrap">{section_head(label, title, lede)}
+ <div class="wgrid">{figs}</div><a class="textlink rv" href="our-work.html" style="margin-top:22px">See all our work <span class="arrow">→</span></a></div></section>"""
 # Pages that were live once and have been replaced: old slug -> new slug. The theme takes the old page down
 # (unless it was edited in WordPress) and sends visitors and old ad links to the new one with a 301 redirect.
 RETIRED = {"stone-fireplaces": "indoor-stone-fireplaces", "lintel-crack-repair-montgomery-county-pa": "lintel-repair"}
-GALLERY = ["stone-barn", "lehigh-oven", "bucks-springvalley", "mont-pottsgrove2", "berks-oley", "lehigh-a"]
-IMG = {"chimney": "chimney", "repoint": "repoint", "lime": "stone-barn", "veneer": "bucks-makefield", "veneer-repair": "veneer-repair", "steps": "berks-kenhorst", "fireplace": "fireplace", "lintel": "lintel"}
+GALLERY = [W["stacked-stone-veneer-gable-wall"], W["stone-veneer-chimney"], W["stone-fireplace-raised-hearth"], W["stacked-stone-veneer-entry-addition"], W["stone-veneer-foundation-wall"], W["natural-stone-veneer-covered-porch"]]
+IMG = {"chimney": W["stone-veneer-chimney"], "repoint": "repoint", "lime": "stone-barn", "veneer": W["stacked-stone-veneer-entry-addition"], "veneer-repair": W["natural-stone-porch-wall"], "steps": "berks-kenhorst", "fireplace": W["stone-fireplace-raised-hearth"], "lintel": "lintel"}
+# Our own photos shown on each service page, under "Recent jobs" (a page with fewer than two is left without the band)
+SVC_WORK = {"stone-veneer": [W[x] for x in ("stacked-stone-veneer-gable-wall", "stone-veneer-foundation-wall", "stone-veneer-wainscot-new-home", "stone-veneer-window-wainscot", "natural-stone-veneer-covered-porch", "natural-stone-veneer-corner")],
+            "stone-veneer-repair": [W[x] for x in ("natural-stone-veneer-corner", "stone-arch-entry-front-door", "stacked-stone-veneer-gable-wall")],
+            "indoor-stone-fireplaces": [W[x] for x in ("brick-fireplace-hearth", "stone-fireplace-raised-hearth")]}
 
 # ------------------------------------------------------------------ SERVICES
 SERVICES = [
@@ -468,6 +519,7 @@ def nav(active=""):
   <nav class="nav" id="nav" aria-label="Main">
    <div class="dd"><button class="navbtn" aria-expanded="false">Services <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <div class="dd-menu">{svc_links}</div></div>
+   <a href="our-work.html"{cur("our-work")}>Our work</a>
    <a href="our-craft.html"{cur("our-craft")}>Our craft</a>
    <a href="masonry-cost-guide.html"{cur("cost")}>Cost guide</a>
    <a href="service-areas.html"{cur("areas")}>Service areas</a>
@@ -495,7 +547,7 @@ def footer():
    <div><h4>Services</h4><ul>{svc}</ul></div>
    <div><h4>Service areas</h4><ul>{towns}</ul></div>
    <div><h4>Company</h4><ul>
-    <li><a href="our-craft.html">Our craft</a></li><li><a href="masonry-cost-guide.html">Cost guide</a></li>
+    <li><a href="our-work.html">Our work</a></li><li><a href="our-craft.html">Our craft</a></li><li><a href="masonry-cost-guide.html">Cost guide</a></li>
     <li><a href="free-masonry-inspection.html">Free inspection</a></li><li><a href="trade-partners.html">For the trades</a></li></ul></div>
   </div>
   <div class="ftr-base"><span>© <span id="yr">{YEAR}</span> {esc(C['brand'])}</span><span>Family owned · Insured · Based in Linfield, Montgomery County · <a href="privacy.html">Privacy</a> · <a href="photo-credits.html">Photo credits</a></span></div>
@@ -715,6 +767,8 @@ def coupon_band():
  </div>
 </section>"""
 
+HERO = W["stone-arch-entry-front-door"]   # the home page photo; remake og.jpg (1200x630) from it when it changes
+
 def build_home():
     prices = "".join(f'<li><span>{esc(a)}</span><b>{esc(b)}</b></li>' for a, b in HOME_PRICES)
     picks = "".join(f'<a class="pick" href="{u}"><span class="ic">{PICK_ICONS[i]}</span><span class="t">{esc(t)}</span><span class="arrow" aria-hidden="true">→</span></a>' for i, t, u in PICKS)
@@ -742,10 +796,10 @@ def build_home():
     <div class="btns"><a class="btn btn-primary" href="{BOOK}">Get a free inspection</a><a class="btn btn-ghost" href="{SMS}">Text {esc(C['phone'])}</a></div>
     <ul class="trust">{trust}</ul>
    </div>
-   <figure class="hero-photo">{img("mont-pottsgrove", eager=True)}
+   <figure class="hero-photo">{img(HERO, eager=True)}
     {art.stamp(mark(84, light=True))}
     <div class="hero-tool" aria-hidden="true">{art.trowel()}</div>
-    <figcaption>{esc(PHOTOS["mont-pottsgrove"][1])}, {esc(PHOTOS["mont-pottsgrove"][5])}</figcaption></figure>
+    <figcaption>{esc(PHOTOS[HERO][1])}, {esc(PHOTOS[HERO][5])}</figcaption></figure>
   </div>
   <div class="picker"><p class="picker-q">What needs fixing?</p><div class="picks">{picks}</div></div>
  </div>
@@ -773,8 +827,9 @@ def build_home():
 </section>
 
 <section class="band light">
- <div class="wrap">{section_head("Around here", "Montgomery County is built of stone and brick", "Fieldstone farmhouses, brick twins and old chimneys. This is the masonry we look after, from Linfield out to Bucks, Lehigh and Berks.")}
+ <div class="wrap">{section_head("Our work", "Recent jobs in Montgomery County", "Stone veneer, fireplaces and chimneys we've built for homeowners around Linfield. Every photo is our own work.")}
   <div class="collage">{gal_html}</div>
+  <a class="textlink rv" href="our-work.html" style="margin-top:22px">See all our work <span class="arrow">→</span></a>
  </div>
 </section>
 
@@ -837,6 +892,7 @@ def build_service(s):
   <p class="muted">Not sure? A free inspection answers it, with photos of what we find.</p></div>
  <div class="rv">{checks(s['signs'])}</div>
 </div></section>
+{work_grid(SVC_WORK.get(s["slug"], []), title=f"{esc(nav_l)}: recent jobs") if len(SVC_WORK.get(s["slug"], [])) >= 2 else ""}
 <section class="band light"><div class="wrap guide">
  <aside class="toc" aria-label="On this page"><p class="label">On this page</p><ol>{toc}</ol><div class="toc-art" aria-hidden="true">{art.TOOLS[s['tool']]()}</div></aside>
  <article class="prose">
@@ -868,6 +924,15 @@ def build_service(s):
               "areaServed": [f"{t['name']}, PA" for t in TOWNS if not t.get("hub")] + ["Montgomery County, PA", "Bucks County, PA", "Lehigh County, PA", "Berks County, PA"]}
     return page(f'{s["slug"]}.html', s["title"], s["desc"], body, active=s["slug"],
                 schemas=[svc_ld, faq_schema([(q, plain(a)) for q, a in faqs]), crumbs_schema([("Home", ""), (s["name"], s["slug"] + ".html")])])
+
+def town_work(t):
+    """Three of our own Montgomery County photos on that county's hub and town pages, a different three on each."""
+    if t["ckey"] != "montgomery": return ""
+    pool = [w[0] for w in WORK]
+    i = [x["slug"] for x in TOWNS if x["ckey"] == "montgomery"].index(t["slug"])
+    keys = [pool[(i * 3 + j) % len(pool)] for j in range(3)]
+    where = "in Montgomery County" if t.get("hub") else f"near {t['name']}"
+    return work_grid(keys, title=f"Recent jobs {where}", lede="Jobs we've done for homeowners in Montgomery County. Every photo is our own work.", light=True)
 
 def build_town(t):
     hub = t.get("hub")
@@ -915,6 +980,7 @@ def build_town(t):
 </div></section>
 <section class="band"><div class="wrap">{section_head("Most requested", f"What we do most in {esc(t['name'])}", "Each service page has a homeowner's guide: warning signs, your options, costs and questions to ask.")}<div class="g3">{service_cards(t['work'])}</div>
  <p class="also rv">Also in {esc(t['name'])}: <a href="lintel-repair.html">lintel repair</a> for cracked brick above windows and doors, and <a href="indoor-stone-fireplaces.html">indoor stone fireplaces</a>.</p></div></section>
+{town_work(t)}
 {fin_band(lede=f"Homeowners in {t['name']} can fix it now, before water does more damage, and spread the cost over two years.")}
 {faq_block([(q, rich(a)) for q, a in faqs], title=f"Masonry questions from {esc(t['name'])}")}
 <section class="band tight"><div class="wrap center rv"><p class="label">Nearby</p><h2>Other areas we serve</h2><span class="mline" aria-hidden="true"><i></i></span>
@@ -977,10 +1043,32 @@ def build_cost():
                 "What chimney repair, repointing, lime mortar and stone veneer work cost in Montgomery, Bucks, Berks and Lehigh County, PA, and what changes the price.",
                 body, active="cost", schemas=[faq_schema(faqs), crumbs_schema([("Home", ""), ("Cost guide", "masonry-cost-guide.html")])])
 
+def build_work():
+    """The Our Work page: every photo in WORK, by group. New photos in WORK appear here on the next build."""
+    groups, n = "", 0
+    for g in WORK_GROUPS:
+        keys = [w[0] for w in WORK if w[3] == g]
+        if not keys: continue
+        n += 1
+        figs = "".join(f'<figure class="rv"><a href="assets/img/{k}.jpg">{img(k, sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 400px")}</a>'
+                       f'<figcaption><b>{esc(PHOTOS[k][1])}</b><span>{esc(PHOTOS[k][5])}</span></figcaption></figure>' for k in keys)
+        groups += f'<section class="band{" light" if n % 2 == 0 else ""}"><div class="wrap">{section_head(f"{len(keys)} photo" + ("s" if len(keys) != 1 else ""), esc(g))}<div class="wgrid">{figs}</div></div></section>\n'
+    body = phero("Our work", "Stone veneer, fireplaces and chimneys we've built for homeowners in Montgomery County. Every photo here is our own job.",
+                 [("Home", "index.html"), ("Our work", "")], W["stacked-stone-veneer-gable-wall"])
+    body += groups + cta(title="Want work like this on your house?", lede="Book a free inspection. We'll look, take photos and give you three written options. No cost, no pressure.")
+    gallery_ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": "Lomonaco Masonry project photos", "url": f'{C["site_url"]}/our-work.html',
+                  "image": [{"@type": "ImageObject", "contentUrl": f'{C["site_url"]}/assets/img/{k}.jpg', "name": cap, "caption": alt,
+                             "creator": {"@type": "Organization", "name": C["brand"]}, "creditText": C["brand"],
+                             "copyrightNotice": f"© {YEAR} {C['brand']}", "contentLocation": {"@type": "Place", "name": "Montgomery County, PA"}}
+                            for k, alt, cap, g in WORK]}
+    return page("our-work.html", "Our Work | Montgomery County Masonry Projects | Lomonaco Masonry",
+                "Photos of our own masonry jobs in Montgomery County, PA: stone veneer, stone and brick fireplaces, and chimneys. Free inspection.",
+                body, active="our-work", schemas=[gallery_ld, crumbs_schema([("Home", ""), ("Our work", "our-work.html")])])
+
 def build_craft():
     vals = "".join(f'<div class="value rv"><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in VALUES)
     body = phero("Our craft", "Family is the keystone. It's in our logo, and it's how we run every job.",
-                 [("Home", "index.html"), ("Our craft", "")], "mont-pottsgrove2")
+                 [("Home", "index.html"), ("Our craft", "")], W["natural-stone-veneer-covered-porch"])
     body += f"""
 <section class="band light"><div class="wrap split even">
  <div class="rv"><p class="label">Our story</p><h2>Old-world work, done the right way</h2></div>
@@ -988,8 +1076,9 @@ def build_craft():
  <p class="muted">We do it differently. We match mortar to your brick, build chimney crowns that shed water, and photograph the hidden layers. The mason who prices your job is on your job until it's done.</p></div>
 </div></section>
 <section class="band"><div class="wrap">{section_head("What we build on", "Our values", center=True)}<div class="g3 values">{vals}</div></div></section>
+{work_grid([W[x] for x in ("stone-arch-entry-front-door", "stone-fireplace-raised-hearth", "stacked-stone-veneer-gable-wall")], title="Work we're proud of")}
 <section class="band light"><div class="wrap split">
- <div class="rv">{section_head("Quality materials", "The right materials for your house")}<figure class="mat-photo">{img("craft2")}<figcaption>Cut stone, set by hand.</figcaption></figure></div>
+ <div class="rv">{section_head("Quality materials", "The right materials for your house")}<figure class="mat-photo">{img(W["natural-stone-veneer-corner"])}<figcaption>Tight, even joints on a stone corner we laid.</figcaption></figure></div>
  {materials()}</div></section>
 {cta()}
 """
@@ -1083,12 +1172,12 @@ def build_privacy():
                 schemas=[crumbs_schema([("Home", ""), ("Privacy", "privacy.html")])])
 
 def build_credits():
-    used = [k for k in PHOTOS if k in USED]
+    used = [k for k in PHOTOS if k in USED and k not in OWN]
     rows = "".join(f'<li>{img(k, sizes="120px")}<div><b>{esc(PHOTOS[k][1])}</b><br>Photo: {esc(PHOTOS[k][2])} · {esc(PHOTOS[k][3])} · <a href="{esc(PHOTOS[k][4])}" rel="nofollow">Source on Wikimedia Commons</a></div></li>' for k in used)
     body = f"""<section class="band"><div class="wrap narrow">
  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Photo credits</span></nav>
  <h1>Photo credits</h1>
- <p class="lede">Until our own project photos are ready, this site uses real photographs shared under free licenses on Wikimedia Commons. They show the kinds of homes and work we do, not our own projects. Thank you to the photographers.</p>
+ <p class="lede">The project photos on this site, like those on <a href="our-work.html">Our work</a>, are our own jobs in Montgomery County. The other photos below are real photographs shared under free licenses on Wikimedia Commons. They show the kinds of homes we work on, not our own projects. Thank you to the photographers.</p>
  <ul class="credits">{rows}</ul></div></section>"""
     return page("photo-credits.html", "Photo Credits | Lomonaco Masonry", "Credits and licenses for the photographs used on this site.", body)
 
@@ -1146,7 +1235,7 @@ OFFER_PAGES = [
             ("Loose or shifted stones", "We reset loose stones and rebuild only the courses that need it, matched to your stone.")],
   "why": ("Why it matters who does it", "Old stone needs soft mortar",
           "Most stone chimneys around here were laid before 1940 in soft lime mortar. Patch them with hard cement mortar and water gets trapped, freezes, and pushes the stone faces off. We repoint with lime, matched in colour, so the joints wear instead of your stone."),
-  "why_photo": "mont-trappe", "why_caption": "Stone chimneys on the Muhlenberg House, Trappe, Montgomery County",
+  "why_photo": W["stone-veneer-chimney"], "why_caption": "A stone chimney we finished, Montgomery County",
   "cost_title": "What stone chimney work costs",
   "prices": [("Chimney repointing", _PRICE["Chimney repointing"]), ("New chimney crown", _PRICE["Chimney crown replacement"]), ("Rebuild, roofline up", _PRICE["Chimney rebuild (roofline up)"].replace("foot", "ft"))],
   "steps": [("We get back to you", "Within one business day, by text unless you ask for a call, to set a time that suits you."), ("We go up and look", "A free inspection on the roof. You get the photos either way."),
@@ -1197,7 +1286,7 @@ OFFER_PAGES = [
             ("The flashing", "Where the chimney meets the roof. It's the most common leak, and we set metal flashing into the joints.")],
   "why": ("Why a small crack can't wait", "Water never stops at the crown",
           "A hairline crack in the crown looks like nothing, but every rain sends water into the chimney and every freeze widens it. Left a season or two, a cheap crack seal turns into spalled brick, washed-out joints and a leak at the ceiling. We seal it while it's small, or rebuild the crown with a proper overhang and drip edge so water is thrown clear of the brick."),
-  "why_photo": "mont-pennypacker", "why_caption": "Chimneys at Pennypacker Mills, Schwenksville, Montgomery County",
+  "why_photo": W["stone-veneer-chimney"], "why_caption": "A stone chimney with a concrete cap, by Lomonaco Masonry, Montgomery County",
   "cost_title": "What chimney crown repair costs",
   "prices": [("Chimney crown seal / crack repair", "$300–$750"), ("New chimney crown", _PRICE["Chimney crown replacement"]), ("Stainless chimney cap, installed", "$200–$500")],
   "steps": [("We get back to you", "Within one business day, by text unless you ask for a call, to set a time that suits you."), ("We go up and look", "A free inspection on the roof. You get the photos either way."),
@@ -1305,7 +1394,7 @@ OFFER_PAGES = [
             ("The hearth", "The floor in front of the fire. We size it for your opening so sparks land on stone, not your floor.")],
   "why": ("Built safe, not just good looking", "Real masonry, set to last",
           "A stone fireplace is heavy and sits right next to fire. Over clean brick we set stone straight on. Over painted brick or drywall we add metal lath and a scratch coat first, so the stone has something to grip. Clearances and hearth size follow code and your insert maker's instructions."),
-  "why_photo": "pa-fallingwater-hearth", "why_caption": "Stacked stone hearth at Fallingwater, Pennsylvania",
+  "why_photo": W["stone-fireplace-raised-hearth"], "why_caption": "A stone fireplace and raised hearth we built, Montgomery County",
   "cost_title": "What a stone fireplace costs",
   "prices": [("Stone fireplace surround", _PRICE["Indoor stone fireplace surround"]), ("Stone veneer, new", _PRICE["Stone veneer, new"]), ("Stone repair", _PRICE["Stone veneer repair"])],
   "steps": [("We get back to you", "Within one business day, by text unless you ask for a call, to set a time that suits you."), ("We visit and measure", "A free design visit. We bring stone samples to see in your own room."),
@@ -1497,7 +1586,7 @@ Towns: {", ".join(t["name"] for t in TOWNS if not t.get("hub"))}.
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "assets/img"), exist_ok=True)
     built = [build_home()] + [build_service(s) for s in SERVICES] + [build_offer_landing(L) for L in OFFER_PAGES]
-    built += [build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
+    built += [build_work(), build_cost(), build_craft(), build_inspection(), build_partners(), build_areas()]
     built += [build_town(t) for t in TOWNS] + [build_credits(), build_privacy(), build_thanks()]
     build_extras(built)
     build_404()

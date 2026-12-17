@@ -14,6 +14,8 @@ Every photo is a real photograph from Wikimedia Commons under a free license (CC
 
 Local photos come first: Montgomery County (`mont-*`), then Bucks (`bucks-*`), Lehigh (`lehigh-*`) and Berks (`berks-*`). Each caption names the real place, so nothing claims to be our own work. Only photos actually placed on a page are listed on the credits page.
 
+**Our own project photos** (since 2026-12-17) are in the `WORK` table in `build.py`: key, alt text, caption and group. They fill the home hero and "Our work" collage, the Our Work page (`our-work.html`, which lists every `WORK` photo by group), the "Recent jobs" bands on service pages (`SVC_WORK`) and Montgomery County town pages, and some landing-page photos. They are not on the credits page. To add one, save `name.jpg` and `name-800.jpg` in `assets/img/` (with metadata written in), add a line to `WORK`, and rebuild.
+
 Each photo comes in two sizes in `assets/img/`: `name.jpg` (large) and `name-800.jpg` (800px wide). To use your own project photo, save both sizes under the same name, then update its line in `PHOTOS` with a new description and your own credit. The home hero is `mont-pottsgrove.jpg`. Remake `og.jpg` (1200x630) from your new hero for link previews.
 
 ## Drawings

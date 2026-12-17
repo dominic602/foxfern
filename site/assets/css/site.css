@@ -701,3 +701,13 @@ body:has(.lp-hero) .ftr-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-width:620px){body:has(.lp-hero) .lp-hdr .btn-ghost{display:none}body:has(.lp-hero) .lp-hdr .btn{min-height:42px;padding:0 12px;font-size:13px}}
 
 @media(max-width:440px){.tiles.tiles3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Our own project photos: "Recent jobs" bands and the Our Work page */
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,26px)}
+.wgrid figure{margin:0;background:#fff;border:1px solid var(--line);box-shadow:8px 8px 0 var(--line-2)}
+.wgrid a{display:block}
+.wgrid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.wgrid figcaption{padding:10px 14px 12px;line-height:1.25}
+.wgrid figcaption b{display:block;font:700 13px/1.3 var(--serif);letter-spacing:.06em;color:var(--ink)}
+.wgrid figcaption span{font:italic 500 16px/1.2 var(--hand);color:var(--muted)}
+@media(max-width:960px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wgrid{grid-template-columns:minmax(0,1fr)}}
